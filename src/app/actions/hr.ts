@@ -186,7 +186,9 @@ export async function uploadLegacy(fd: FormData) {
     go('/hr/manage', `Imported from the old portal: ${r.staff} staff and ${r.results} yearly results.`);
   } catch (e: any) {
     if (e?.digest?.startsWith?.('NEXT_REDIRECT')) throw e;
-    go('/hr/manage', undefined, 'That file could not be read as the old portal database.');
+    console.error('legacy import failed', e);
+    const bad = /file is not a database|malformed|no such table/i.test(String(e?.message));
+    go('/hr/manage', undefined, bad ? 'That file could not be read as the old portal database. Choose portal\\data\\appraisal.db.' : `Import failed: ${String(e?.message || e).slice(0, 160)}`);
   }
 }
 export async function uploadDirectory(fd: FormData) {

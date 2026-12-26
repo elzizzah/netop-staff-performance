@@ -10,6 +10,8 @@ const securityHeaders = [
 const config: NextConfig = {
   serverExternalPackages: ['@electric-sql/pglite', 'sql.js'],
   experimental: { serverActions: { bodySizeLimit: '10mb' } },
+  // files read at run time that Vercel would otherwise leave out
+  outputFileTracingIncludes: { '/**': ['./node_modules/sql.js/dist/sql-wasm.wasm'] },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

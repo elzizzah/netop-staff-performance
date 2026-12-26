@@ -7,6 +7,7 @@ import { Shell, Head, Flash } from '@/components/ui';
 import { uploadWorkbook, uploadIdLog, confirmIds, uploadLegacy, uploadDirectory, changeCode, saveRules } from '@/app/actions/hr';
 
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60; // imports can take a while on the hosted database
 
 export default async function Manage({ searchParams }: { searchParams: Promise<{ ok?: string; err?: string }> }) {
   const s = await requireHR();

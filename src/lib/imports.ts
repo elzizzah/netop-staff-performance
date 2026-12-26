@@ -210,7 +210,11 @@ export async function confirmIdMatch(pk: number, sid: string) {
 // ---------- the old HR portal's database (data/appraisal.db) ----------
 export async function importLegacyDb(buf: Buffer) {
   const initSqlJs = (await import('sql.js')).default;
-  const SQL = await initSqlJs();
+  // Load the SQLite engine file directly: on Vercel it is not next to the code, so sql.js cannot find it by itself.
+  const { readFile } = await import('node:fs/promises');
+  const { join } = await import('node:path');
+  const wasmBinary = await readFile(join(process.cwd(), 'node_modules/sql.js/dist/sql-wasm.wasm'));
+  const SQL = await initSqlJs({ wasmBinary: wasmBinary.buffer.slice(wasmBinary.byteOffset, wasmBinary.byteOffset + wasmBinary.byteLength) as ArrayBuffer });
   const src = new SQL.Database(new Uint8Array(buf));
   const all = (sql: string) => { const st = src.prepare(sql); const out: any[] = []; while (st.step()) out.push(st.getAsObject()); st.free(); return out; };
   const map = new Map<number, number>();

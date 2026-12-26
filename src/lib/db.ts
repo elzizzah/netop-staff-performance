@@ -8,7 +8,7 @@ import roleForms from './role-forms-2026.json';
 export type Row = Record<string, any>;
 type Runner = { query: (text: string, params?: unknown[]) => Promise<Row[]>; exec: (text: string) => Promise<void> };
 
-const g = globalThis as unknown as { __db?: Promise<Runner>; __ready?: Promise<void> };
+const g = globalThis as unknown as { __db?: Promise<Runner>; __ready?: Promise<void>; __readyFor?: string };
 
 async function connect(): Promise<Runner> {
   const url = process.env.DATABASE_URL;
@@ -39,6 +39,8 @@ function runner() {
 }
 
 async function ready() {
+  // re-check the tables when the app's code brings new columns (no restart needed after an update)
+  if (g.__readyFor !== SCHEMA) { g.__ready = undefined; g.__readyFor = SCHEMA; }
   if (!g.__ready) {
     g.__ready = (async () => {
       const r = await runner();
