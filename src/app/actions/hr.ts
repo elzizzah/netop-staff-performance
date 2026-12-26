@@ -199,7 +199,7 @@ export async function uploadDirectory(fd: FormData) {
   if (!rows.length) go('/hr/manage', undefined, 'No rows found. The sheet needs a "Staff ID" column (see the template).');
   const r = await importDirectory(rows);
   await audit('hr_manager', 'directory_import', `${r.updated} updated, ${r.missing.length} not found`);
-  go('/hr/manage', `${r.updated} staff updated.${r.missing.length ? ` Not found: ${r.missing.slice(0, 15).join(', ')}${r.missing.length > 15 ? '…' : ''}` : ''}`);
+  go('/hr/manage', `${r.updated} staff updated.${r.missing.length ? ` Staff IDs not found: ${r.missing.slice(0, 15).join(', ')}${r.missing.length > 15 ? '…' : ''}.` : ''}${r.unclear.length ? ` Managers not recognised (check spelling, or use the Staff ID): ${r.unclear.slice(0, 10).join(', ')}${r.unclear.length > 10 ? '…' : ''}.` : ''}`);
 }
 
 // ---------- settings ----------

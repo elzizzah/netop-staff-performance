@@ -256,18 +256,31 @@ export function parseDirectory(buf: Buffer) {
     staff_id: normId(pick(r, 'staffid', 'id') || ''), email: pick(r, 'email', 'emailaddress'), unit: pick(r, 'unit', 'department'),
     job_title: pick(r, 'jobtitle', 'title', 'role'), first_line: normId(pick(r, 'firstlinestaffid', 'firstline', 'linemanagerstaffid', 'linemanager') || ''),
     second_line: normId(pick(r, 'secondlinestaffid', 'secondline') || ''), joined: pick(r, 'datejoined', 'joined'),
+    first_line_name: pick(r, 'firstlinename', 'linemanagername', 'firstlinemanager'), second_line_name: pick(r, 'secondlinename', 'secondlinemanager'),
   })).filter((r) => r.staff_id);
 }
 export async function importDirectory(rows: ReturnType<typeof parseDirectory>) {
   const idOf = async (sid: string) => (sid ? (await one<{ id: number }>('SELECT id FROM staff WHERE staff_id=$1 UNION SELECT staff_pk AS id FROM staff_ids WHERE sid=$1', [sid]))?.id ?? null : null);
+  // a manager can also be given by full name (when HR does not know their Staff ID)
+  const everyone = await q<{ id: number; name: string }>('SELECT id, name FROM staff WHERE active');
+  const byName = new Map<string, number | null>();
+  for (const p of everyone) { const k = norm(p.name); byName.set(k, byName.has(k) ? null : p.id); } // null = two people share the name
+  const unclear = new Set<string>();
+  const manager = async (sid: string, name: string | null) => {
+    const byId = await idOf(sid);
+    if (byId || !name) return byId;
+    const id = byName.get(norm(name));
+    if (!id) unclear.add(name);
+    return id ?? null;
+  };
   let updated = 0; const missing: string[] = [];
   for (const r of rows) {
     const pk = await idOf(r.staff_id);
     if (!pk) { missing.push(r.staff_id); continue; }
     await q(`UPDATE staff SET email=COALESCE($2,email), unit=COALESCE($3,unit), job_title=COALESCE($4,job_title),
              first_line_id=COALESCE($5,first_line_id), second_line_id=COALESCE($6,second_line_id), joined=COALESCE($7,joined) WHERE id=$1`,
-      [pk, r.email, r.unit, r.job_title, await idOf(r.first_line), await idOf(r.second_line), r.joined]);
+      [pk, r.email?.toLowerCase() ?? null, r.unit, r.job_title, await manager(r.first_line, r.first_line_name), await manager(r.second_line, r.second_line_name), r.joined]);
     updated++;
   }
-  return { updated, missing };
+  return { updated, missing, unclear: [...unclear] };
 }

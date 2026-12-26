@@ -56,8 +56,13 @@ export default async function Manage({ searchParams }: { searchParams: Promise<{
 
       <form className="card" action={uploadDirectory} id="directory">
         <h2>3. Staff directory: emails, units and managers</h2>
-        <p className="sub">Upload an Excel or CSV sheet with these columns: <b>Staff ID, Email, Unit, Job title, First-line staff ID, Second-line staff ID, Date joined</b>. Only filled cells are changed. This is how each person gets their email address and their first-line and second-line managers.</p>
-        <div className="actions"><File accept=".xlsx,.csv" /><button className="btn" type="submit">Upload staff directory</button><a className="btn o" href="/staff-directory-template.csv" download>Download the template</a></div>
+        <p className="sub">This is how each person gets their email address, unit, job title (which decides their form) and their first-line and second-line managers.</p>
+        <ol className="small" style={{ margin: '4px 0 12px 18px', lineHeight: 1.7 }}>
+          <li><b>Download the list</b> — every staff member is already in it with Staff ID, name and region.</li>
+          <li>Fill the empty cells: <b>Email, Unit, Job title, managers</b>. Managers can be typed by Staff ID or full name.</li>
+          <li><b>Upload it here.</b> Only filled cells are changed, so you can do it in parts.</li>
+        </ol>
+        <div className="actions"><a className="btn g" href="/api/export/directory">Download the staff list (Excel, pre-filled)</a><File accept=".xlsx,.csv" /><button className="btn" type="submit">Upload staff directory</button></div>
       </form>
 
       <form className="card" action={saveRules}>
