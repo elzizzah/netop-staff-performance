@@ -1,0 +1,39 @@
+{
+  "name": "netop-appraisals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NETOP Business Systems staff appraisal portal (Next.js)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@e965/xlsx": "^0.20.3",
+    "@electric-sql/pglite": "^0.6.3",
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.3.1",
+    "next": "^15.5.29",
+    "nodemailer": "^10.6.7",
+    "postgres": "^4.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "sql.js": "^1.17.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.16.1",
+    "typescript": "^5.9.3"
+  }
+}

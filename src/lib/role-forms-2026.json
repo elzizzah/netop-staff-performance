@@ -1,0 +1,2652 @@
+{
+ "source": "NETOP 2026 role appraisal templates",
+ "comp": [
+  {
+   "grp": "Passion for Excellence",
+   "text": "Follows through on assigned tasks to ensure conclusion of same"
+  },
+  {
+   "grp": "Passion for Excellence",
+   "text": "Wants to improve/rework a previous draft/proposal/task done to supercede own performance"
+  },
+  {
+   "grp": "Passion for Excellence",
+   "text": "Pays attention to details and monitors the work to ensure quality standards and thoroughness"
+  },
+  {
+   "grp": "Passion for Excellence",
+   "text": "Displays a high level of effort and commitment towards completing assignments in a timely manner"
+  },
+  {
+   "grp": "Passion for Excellence",
+   "text": "Takes ownership of own projects?"
+  },
+  {
+   "grp": "Passion for Excellence",
+   "text": "Speaks and works with manager to set and deliver high standards and well defined realistic goals for themselves?"
+  },
+  {
+   "grp": "Communication",
+   "text": "Seeks to ensure understanding of communication given"
+  },
+  {
+   "grp": "Communication",
+   "text": "Justifies their points of view as a means to persuade rather than force solutions?"
+  },
+  {
+   "grp": "Communication",
+   "text": "Offers positive and constructive feedback?"
+  },
+  {
+   "grp": "Communication",
+   "text": "Conveys meanings and intentions in a clear and easily understandable manner?"
+  },
+  {
+   "grp": "Communication",
+   "text": "Demonstrates competence in presenting information with confidence and clarity to both internal and external audiences?"
+  },
+  {
+   "grp": "Communication",
+   "text": "Is able to communicate calmly and seek out help in stressful situations?"
+  },
+  {
+   "grp": "Ethics/Values",
+   "text": "Does not compromise NETOP's interests for personal gain - is honest, sincere and trustworthy in all business dealings ?"
+  },
+  {
+   "grp": "Ethics/Values",
+   "text": "Protects the integrity of all documents by not falsifying them?"
+  },
+  {
+   "grp": "Ethics/Values",
+   "text": "Never demands, extorts , offers or receives bribes for any reason whatsoever?"
+  },
+  {
+   "grp": "Ethics/Values",
+   "text": "Does not disclose NETOP's confidential information?"
+  },
+  {
+   "grp": "Ethics/Values",
+   "text": "Keeps the organization’s interest at the forefront of own decision making and actions?"
+  },
+  {
+   "grp": "Self Management",
+   "text": "Manages own time in order to meet timed commitments - arrives timely to events, meetings, etc"
+  },
+  {
+   "grp": "Self Management",
+   "text": "Is reliable and dependable in carrying out assigned tasks"
+  },
+  {
+   "grp": "Self Management",
+   "text": "Makes timely and informed decisions that affect one’s own working environment"
+  },
+  {
+   "grp": "Self Management",
+   "text": "Maintains effective performance under pressure?"
+  },
+  {
+   "grp": "Team work",
+   "text": "Makes an effort to include everyone?"
+  },
+  {
+   "grp": "Team work",
+   "text": "Shares information as appropriate?"
+  },
+  {
+   "grp": "Team work",
+   "text": "Contributes to a united team spirit?"
+  },
+  {
+   "grp": "Team work",
+   "text": "Goes out of own way to assist other team members"
+  },
+  {
+   "grp": "Team work",
+   "text": "Shares responsibility for the team’s mishaps ?"
+  },
+  {
+   "grp": "Service Delivery",
+   "text": "Actively seeks to understand customers to provide tailored solutions?"
+  },
+  {
+   "grp": "Service Delivery",
+   "text": "Follows through on customer's enquiries, requests or complaints and promptly gives feedback to the customer"
+  },
+  {
+   "grp": "Service Delivery",
+   "text": "Identifies and takes advantage of opportunities to make positive impressions on the customer"
+  },
+  {
+   "grp": "Service Delivery",
+   "text": "Recommends changes that will improve service efficiency to existing service delivery systems"
+  },
+  {
+   "grp": "Technical Development",
+   "text": "Makes the effort of keeping self up-to-date with recent changes in their particular field? Understanding of basic industry rules and interaction between the different entities-Switches,Telcos,PTSP's,Banks"
+  },
+  {
+   "grp": "Technical Development",
+   "text": "Displays very good knowledge of trends and dynamics of players, products and regulations within own industry."
+  },
+  {
+   "grp": "Problem Solving",
+   "text": "Resolves simple work issues with little or no assistance."
+  },
+  {
+   "grp": "Problem Solving",
+   "text": "Can select appropriate tools and methods to resolve problems."
+  },
+  {
+   "grp": "Problem Solving",
+   "text": "Resolves most technical issues with colleagues and customers."
+  },
+  {
+   "grp": "Problem Solving",
+   "text": "Develops recommendations for prevention of problem occurrence."
+  },
+  {
+   "grp": "Planning & Organization",
+   "text": "Demonstrates ability to develop a realistic work plan associated with own work."
+  },
+  {
+   "grp": "Planning & Organization",
+   "text": "Demonstrates ability to co-ordinate basic resources or tasks."
+  },
+  {
+   "grp": "Planning & Organization",
+   "text": "Estimates and allocates adequate time and resources for the proper execution of a plan."
+  },
+  {
+   "grp": "Planning & Organization",
+   "text": "Can effectively handle several challenging problems or tasks at once."
+  },
+  {
+   "grp": "Proactivity",
+   "text": "Organizes work, sets priorities in order to determine the sequence of activities needed to achieve goals?"
+  },
+  {
+   "grp": "Proactivity",
+   "text": "Makes efforts to step out of their comfort zone?"
+  },
+  {
+   "grp": "Proactivity",
+   "text": "Achieves goals beyond job requirements?"
+  },
+  {
+   "grp": "Proactivity",
+   "text": "Sets challenging yet achievable goals for self?"
+  }
+ ],
+ "forms": [
+  {
+   "name": "Accountant",
+   "kpi": [
+    {
+     "grp": "Revenue Performance",
+     "text": "1. Maximize income where possible and avoid income linkages 2. Raising of journal entry for revenue recognition. This should include all the income to be recognized on weekly basis, and the posting of the journal on the accounting software (DR Account Receivable and CR Revenue – Agency Banking).",
+     "w": 20.0
+    },
+    {
+     "grp": "Revenue Performance",
+     "text": "3.Tracking of agency banking expenses heads and proper classification of the expenses",
+     "w": 10.0
+    },
+    {
+     "grp": "Revenue Performance",
+     "text": "4. Accuracy of all invoices generated",
+     "w": 5.0
+    },
+    {
+     "grp": "Reporting and Record Keeping",
+     "text": "1. Reconciliation of monthly NIBSS, Inter-switch and Unified Payment reports by obtaining the monthly NIBS comprehensive report detailing all transactions that should have been earned by the Company during the month, compares this to the total revenue recognized in the month and analysis the variance to know which of the switches have short-changed the Company. 2. Weekly & monthly report on department - showing targets achieved. Ensure that all support issues are dealth with within 24 hours 3. Keep track and records of financial transactions, audit, receipts and other transactions for record purpose and future use. 4. Accuracy and completeness of the asset register. 5. Timely resolution on the unsettled transaction",
+     "w": 20.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR: Ability to navigate the software seamlessly, following the expected reuirements a. Logs in consistently on the portal b. Records no absenteesim",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "JIRA: Makes use of JIIRA to complete tasks",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Zoho Software: Navigation of software and ability to swifty attend to issues via the software as the arise. Email: Proper etiquette to email correspondence and responding to requests within the first 15mins.Ensure that all support issues are dealth with within 24 hours. Negligence due to bank or management shall not count against the receiver.",
+     "w": 4.0
+    },
+    {
+     "grp": "Customer",
+     "text": "1. Bank's Retention: No customer Blacklisting, back charge or project loss due to poor response time, survey errors, poor support execution or poor project execution e.t.c. Any default equals zero score. 2. Satisfied Client / Stakeholders: Zero customer complaints, and degree of Customer satisfaction - support services fullfillment and overall services fulffilment delivery.Drive office/adhocs staff target based on approved duties. Any default equals zero.",
+     "w": 10.0
+    },
+    {
+     "grp": "Departmental Process",
+     "text": "Follows through with the procedures/processes for day-to-day activites",
+     "w": 5.0
+    },
+    {
+     "grp": "Departmental Process",
+     "text": "Ability to think outside the box to get this done, regardless of set procedures(examples of task to be given)",
+     "w": 5.0
+    },
+    {
+     "grp": "Departmental Process",
+     "text": "Contributes to the team work and contributes in ensuring the process are reviewed to meet the current realities of the job.(examples of events)",
+     "w": 5.0
+    },
+    {
+     "grp": "Customer Care Process",
+     "text": "1. Average Response Time for all assigned issues. 2. Feedback obtained externally from merchants and banks, and internally from colleagues; number of escalations per month resulting from poor customer interaction. 3. Reinforcement of financial data confidentiality",
+     "w": 10.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Finance"
+  },
+  {
+   "name": "Admin Officer",
+   "kpi": [
+    {
+     "grp": "Cost Saving Measures",
+     "text": "Introduces costs effective measures to be implemented for use. Ensures that the company doenst have repeat purchases that would require additional costs(evidence)",
+     "w": 10.0
+    },
+    {
+     "grp": "Cost Saving Measures",
+     "text": "Records no inexcessive spendings due to negligience.",
+     "w": 5.0
+    },
+    {
+     "grp": "Facility Management",
+     "text": "Ensures prompt payment of all monthloy bills",
+     "w": 5.0
+    },
+    {
+     "grp": "Facility Management",
+     "text": "Generator Management (servicing, diesel/usage maintenance) - Reorder level of 300 must be maintained without fail. Any default for two consecutive times equals zero.",
+     "w": 7.0
+    },
+    {
+     "grp": "Facility Management",
+     "text": "Ensures that the facility is well taken care of and is clean, tidy and conducive. Ensuring Lights, AC and other office equipments are in a good condition. -Ensures that the cleaners do their jobs on time.",
+     "w": 7.0
+    },
+    {
+     "grp": "Facility Management",
+     "text": "Management of Office Consumables: Ensures prompt purchases of toiletries, stationaries etc",
+     "w": 5.0
+    },
+    {
+     "grp": "Facility Management",
+     "text": "Security Management- Ensuring the security personnel are at their stations at all times. Reports cases of absence immediatly to the operation manager.",
+     "w": 5.0
+    },
+    {
+     "grp": "Inventory Management",
+     "text": "Takes proper inventory of all incoming and outgoing terminals. (records zero errors)",
+     "w": 7.0
+    },
+    {
+     "grp": "Inventory Management",
+     "text": "Carries out registration and documentation of terminals being taken out of the facility for deployment. (Evidence of hard/soft copy files must be provided)",
+     "w": 3.0
+    },
+    {
+     "grp": "Inventory Management",
+     "text": "Maintain and manage Delivery Invoice Register for both upcountry Offices invoices and Lagos offices invoices.",
+     "w": 3.0
+    },
+    {
+     "grp": "Inventory Management",
+     "text": "Prompmt distribution of Deployment forms and Delivery Notes. (Evidence of hard/soft copy files must be provided)",
+     "w": 3.0
+    },
+    {
+     "grp": "Reporting/Record keeping",
+     "text": "Consistency in timely delivery of daily/weekly reports; completeness of daily reports.",
+     "w": 5.0
+    },
+    {
+     "grp": "Reporting/Record keeping",
+     "text": "Ensures Vendor Job Completion form are duly filled and filled. Evidence of filed documents to be provided",
+     "w": 5.0
+    },
+    {
+     "grp": "Reporting/Record keeping",
+     "text": "Receive all invoices, document and send invoices to Finance unit on time.",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR: Ability to navigate the software seamlessly, following the expected requirements a. Logs in consistently on the portal b.Clocks In & Out while physical at the office c. Records no absenteesim",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Zoho Software: Navigation of software and ability to swifty attend to issues via the software as the arise. Email: Proper etiquette to email correspondence and responding to requests within the first 15mins.",
+     "w": 5.0
+    },
+    {
+     "grp": "Departmental Process",
+     "text": "Follows through with the procedures/processes for day-to-day activites",
+     "w": 5.0
+    },
+    {
+     "grp": "Departmental Process",
+     "text": "Ability to think outside the box to get this done, regardless of set procedures(Ensuring that the GIG account is funded at every point in time for sending items to Upcountry offices or staff)",
+     "w": 5.0
+    },
+    {
+     "grp": "Departmental Process",
+     "text": "Contributes to the team work and contributes in ensuring the process are reviewed to meet the current realities of the job.(examples of events)",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Admin & HR"
+  },
+  {
+   "name": "Automation Systems Engineer & Project Manager",
+   "kpi": [
+    {
+     "grp": "Project Planning & Scheduling",
+     "text": "Development of detailed project plans for ATG & FCC deployment",
+     "w": 10.0
+    },
+    {
+     "grp": "Project Planning & Scheduling",
+     "text": "Clear definition of scope, timelines, milestones, and deliverables",
+     "w": 3.0
+    },
+    {
+     "grp": "Project Planning & Scheduling",
+     "text": "Effective resource planning (materials, vendors, field teams)",
+     "w": 3.0
+    },
+    {
+     "grp": "Project Planning & Scheduling",
+     "text": "Timely updates and adjustments to project schedules",
+     "w": 4.0
+    },
+    {
+     "grp": "Project Delivery (Time & Budget)",
+     "text": "% of projects delivered on time (target: ≥95–100%)",
+     "w": 10.0
+    },
+    {
+     "grp": "Project Delivery (Time & Budget)",
+     "text": "Budget adherence (≤5% variance)",
+     "w": 2.0
+    },
+    {
+     "grp": "Project Delivery (Time & Budget)",
+     "text": "Ability to manage multiple site rollouts simultaneously",
+     "w": 2.0
+    },
+    {
+     "grp": "Project Delivery (Time & Budget)",
+     "text": "Timely commissioning and handover of sites",
+     "w": 2.0
+    },
+    {
+     "grp": "Vendor Contractor Management",
+     "text": "Selection and coordination of vendors/contractors",
+     "w": 2.0
+    },
+    {
+     "grp": "Vendor Contractor Management",
+     "text": "Monitoring vendor performance against deliverables",
+     "w": 2.0
+    },
+    {
+     "grp": "Vendor Contractor Management",
+     "text": "Timely resolution of vendor-related delays/issues",
+     "w": 3.0
+    },
+    {
+     "grp": "Vendor Contractor Management",
+     "text": "Cost efficiency in vendor engagement",
+     "w": 3.0
+    },
+    {
+     "grp": "Field Coordination & Execution Oversight (FTC)",
+     "text": "Effective coordination of field engineers and site activities",
+     "w": 4.0
+    },
+    {
+     "grp": "Field Coordination & Execution Oversight (FTC)",
+     "text": "% of site activities completed per schedule",
+     "w": 4.0
+    },
+    {
+     "grp": "Field Coordination & Execution Oversight (FTC)",
+     "text": "SLA adherence for installations and issue resolution (≤24–48 hrs)",
+     "w": 2.0
+    },
+    {
+     "grp": "Field Coordination & Execution Oversight (FTC)",
+     "text": "Proper escalation and resolution of field challenges",
+     "w": 2.0
+    },
+    {
+     "grp": "System Deployment Quality (ATG & FCC)",
+     "text": "Successful deployment of ATG and FCC systems with minimal rework",
+     "w": 5.0
+    },
+    {
+     "grp": "System Deployment Quality (ATG & FCC)",
+     "text": "First-time-right installation rate (%)",
+     "w": 2.0
+    },
+    {
+     "grp": "System Deployment Quality (ATG & FCC)",
+     "text": "Ensuring proper testing, validation, and sign-off before go-live",
+     "w": 2.0
+    },
+    {
+     "grp": "System Deployment Quality (ATG & FCC)",
+     "text": "Reduction in post-deployment faults",
+     "w": 2.0
+    },
+    {
+     "grp": "Risk Management & Issue Resolution",
+     "text": "Identification and mitigation of project risks (technical, operational, logistical)",
+     "w": 5.0
+    },
+    {
+     "grp": "Risk Management & Issue Resolution",
+     "text": "Speed and effectiveness of issue resolution",
+     "w": 2.0
+    },
+    {
+     "grp": "Risk Management & Issue Resolution",
+     "text": "Minimal project delays due to unresolved risks",
+     "w": 2.0
+    },
+    {
+     "grp": "Risk Management & Issue Resolution",
+     "text": "Proactive contingency planning",
+     "w": 2.0
+    },
+    {
+     "grp": "Stakeholder & Client Management",
+     "text": "Client satisfaction score (≥90%)",
+     "w": 4.0
+    },
+    {
+     "grp": "Stakeholder & Client Management",
+     "text": "Clear and timely communication with clients and internal stakeholders",
+     "w": 2.0
+    },
+    {
+     "grp": "Stakeholder & Client Management",
+     "text": "Management of client expectations during deployment",
+     "w": 2.0
+    },
+    {
+     "grp": "Stakeholder & Client Management",
+     "text": "Effective handling of escalations and complaints",
+     "w": 2.0
+    },
+    {
+     "grp": "Reporting, Documentation & Compliance",
+     "text": "Timely submission of project reports and updates",
+     "w": 2.0
+    },
+    {
+     "grp": "Reporting, Documentation & Compliance",
+     "text": "Complete documentation (site reports, commissioning reports, handover docs)",
+     "w": 2.0
+    },
+    {
+     "grp": "Reporting, Documentation & Compliance",
+     "text": "Compliance with safety, regulatory, and company standards",
+     "w": 4.0
+    },
+    {
+     "grp": "Reporting, Documentation & Compliance",
+     "text": "Accuracy and clarity of reporting",
+     "w": 2.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Management & Operations"
+  },
+  {
+   "name": "Business Development Manager - UPCOUNTRY",
+   "kpi": [
+    {
+     "grp": "Finance",
+     "text": "Allocation: Get each bank to allocate at least 30% of their monthly deployed terminals to NETOP.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Top transacting: Ensure NETOP transacting terminals increase transacting value by 10% every month. If you can increase monthly volume and value by 5% of terminals assigned to NETOP equals half of the score.Any increase below 5% equals zero score.",
+     "w": 10.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal Owner: Ensures that non performing terminals owned by NETOP are retrieved and allocated to another viable merchants in the region. Maximum of three months for a terminal to be non-performing.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Inactive terminals conversion: Minimum of 20% inactive terminals per bank on a monthly basis. Failure to keep to this for two consecutive months equals zero.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Revenue Growth: Met year-over-year revenue growth attributed to new merchant acquisitions. (Target: Growth must tally with the industry and bank)",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal purchase: Number of terminals sold per quarter and year (Target: 50% of what merchants are purchasing within your region for the period in review)",
+     "w": 4.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Customization: Ensure a percentage increase in new customizations. At least one per month.",
+     "w": 3.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal Repairs: Brings in at least 50% of each banks repairs for the year. Get FSOs to identify and report faulty terminals for banks approval",
+     "w": 3.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Customer Retention Rate: Percentage of customers/terminals retained over a specific period. Must be 100% retention every month.",
+     "w": 3.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Churn Rate: Percentage of customers lost during a specific timeframe. (Not more than zero)",
+     "w": 2.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Introduced new strategies for customer retention, with evidence of strategy implemented and results obtained at the region",
+     "w": 5.0
+    },
+    {
+     "grp": "Service Quality Standards",
+     "text": "Ensures service requests are met within the defined SLA timeframe. This is particularly the monitoring and resolution of feedback provided by FSOs within the Region.",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Zoho Software: Navigation of software and ability to swifty attend to issues via the software as the arise. Jira App: Makes use of the functunalities of the software within the team.",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR and IVMS: Ability to comply with user expectation. Ensure to Clock In & Out while physical at the office",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Email: Proper etiquette to email correspondence and responding to requests within the first 15mins.",
+     "w": 3.0
+    },
+    {
+     "grp": "Merchant Outreach and recruitment",
+     "text": "Number of New Merchants Onboarded: Total count of new merchants successfully added to the network within a specific period. (Target: At least 30% of banks deployment within the period in review)",
+     "w": 5.0
+    },
+    {
+     "grp": "Merchant Outreach and recruitment",
+     "text": "Recruits at least five new merchants without the intervention of bank or management. New merchants must be high transacting.",
+     "w": 5.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "Ensures the monthly and quarterly meetings are scheduled and attended, with reports as evidence.",
+     "w": 3.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "All banks must be visited at least twice a month. Weekly Business visitation within the region to be submitted to DA",
+     "w": 5.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "Percentage of customer inquiries resolved on the first contact. 90% achievement of targets set for/by the department.",
+     "w": 3.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "Provides prompt feedback on merchant and banks issues(and any other issues as assigned) to management and follows through on expected resolutions.This report must be done within 12hours of visitation.",
+     "w": 4.0
+    },
+    {
+     "grp": "Team Work and Development",
+     "text": "Ability to lead team with little to no interference from line manager or management. Ability to create ideas that would lead to smart work. Team work: Ability to encourage team spirit and unity.",
+     "w": 3.0
+    },
+    {
+     "grp": "Team Work and Development",
+     "text": "Delegation: Ability to delegate accordingly.",
+     "w": 3.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "Weekly & monthly report on department - showing targets achieved. Ensure that all support issues are dealth with within 24 hours",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Business Development"
+  },
+  {
+   "name": "Business Development Manager",
+   "kpi": [
+    {
+     "grp": "Finance",
+     "text": "Allocation: Get each bank to allocate at least 30% of their monthly deployed terminals to NETOP.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Top transacting: Ensure NETOP transacting terminals increase transacting value by 10% every month. If you can increase monthly volume and value by 5% of terminals assigned to NETOP equals half of the score.Any increase below 5% equals zero score.",
+     "w": 10.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal Owner: Ensures that non performing terminals owned by NETOP are retrieved and allocated to another viable location. Maximum of three months for a terminal to be non-performing.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Inactive terminals conversion: Minimum of 20% inactive terminals per bank on a monthly basis. Failure to keep to this for two consecutive months equals zero.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Revenue Growth: Met year-over-year revenue growth attributed to new merchant acquisitions. (Target: Growth must tally with the industry and bank)",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal purchase: Number of terminals sold per quarter and year (Target: 50% of what the banks is purchasing within the period in review)",
+     "w": 4.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Customization: Ensure a percentage increase in new customizations. At least one per month.",
+     "w": 3.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal Repairs: Brings in at least 50% of each banks repairs for the year.",
+     "w": 3.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Customer Retention Rate: Percentage of customers/terminals retained over a specific period. Must be 100% retention every month.",
+     "w": 4.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Churn Rate: Percentage of customers lost during a specific timeframe. (Not more than zero)",
+     "w": 3.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Introduced new strategies for customer retention, with evidence of strategy implemented and results optained.",
+     "w": 3.0
+    },
+    {
+     "grp": "Service Quality Standards",
+     "text": "Ensures SLAs are prepared, agreed on and signed by all parties within one month of contact initiated.",
+     "w": 2.0
+    },
+    {
+     "grp": "Service Quality Standards",
+     "text": "Service Level Agreement (SLA) Compliance Rate: Ensures service requests are met within the defined SLA timeframe.",
+     "w": 2.0
+    },
+    {
+     "grp": "Service Quality Standards",
+     "text": "Ensures that SLAs are not expired, and all parties are followed up with before expiration.",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Zoho Software: Navigation of software and ability to swiftly attend to issues via the software as they arise. Jira App: Makes use of the functionalities of the software within the team.",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR and IVMS: Ability to comply with user expectations. Ensure to Clock In & Out while physically at the office",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Email: Proper etiquette for email correspondence and responding to requests within the first 15 minutes.",
+     "w": 3.0
+    },
+    {
+     "grp": "Merchant Outreach and recruitment",
+     "text": "Number of New Merchants Onboarded: Total count of new merchants successfully added to the network within a specific period. (Target: At least 30% of banks deployment within the period in review)",
+     "w": 5.0
+    },
+    {
+     "grp": "Merchant Outreach and recruitment",
+     "text": "Recruits at least five new merchants without the intervention of bank or management. New merchants must be high transacting.",
+     "w": 5.0
+    },
+    {
+     "grp": "Partnership Management",
+     "text": "Ensures the monthly and quarterly meetings are scheduled and attended, with reports as evidence.",
+     "w": 3.0
+    },
+    {
+     "grp": "Partnership Management",
+     "text": "Bank visitation: All banks must be visited at least twice a month.",
+     "w": 5.0
+    },
+    {
+     "grp": "Partnership Management",
+     "text": "Percentage of customer inquiries resolved on the first contact. 90% achievement of targets set for/by the department.",
+     "w": 3.0
+    },
+    {
+     "grp": "Partnership Management",
+     "text": "Provides prompt feedback on merchant and banks issues(and any other issues as assigned) to management and follows through on expected resolutions. This report must be done within 12hours of visitation.",
+     "w": 3.0
+    },
+    {
+     "grp": "Team Work and Development",
+     "text": "Ability to lead a team with little to no interference from the line manager or management. Ability to create ideas that would lead to smart work. Teamwork: Ability to encourage team spirit and unity.",
+     "w": 3.0
+    },
+    {
+     "grp": "Team Work and Development",
+     "text": "Delegation: Ability to delegate accordingly.",
+     "w": 2.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "Weekly & monthly report on department - showing targets achieved. Ensure that all support issues are dealth with within 24 hours",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Business Development"
+  },
+  {
+   "name": "Business Development Officer",
+   "kpi": [
+    {
+     "grp": "Finance",
+     "text": "Allocation: Get each bank to allocate at least 30% of their monthly deployed terminals to NETOP.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Top transacting: Ensure NETOP transacting terminals increase transacting value by 10% every month. If you can increase monthly volume and value by 5% of terminals assigned to NETOP equals half of the score.Any increase below 5% equals zero score.",
+     "w": 8.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal Owner: Ensures that non performing terminals owned by NETOP are retrieved and allocated to another viable merchants within Lagos region. Maximum of three months for a terminal to be non-performing.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Inactive terminals conversion: Minimum of 20% inactive terminals per bank on a monthly basis. Failure to keep to this for two consecutive months equals zero.",
+     "w": 8.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Revenue Growth: Met year-over-year revenue growth attributed to new merchant acquisitions. (Target: Growth must tally with the industry and bank)",
+     "w": 3.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal purchase: Number of terminals sold per quarter and year (Target: 50% of what merchants are purchasing within the Lagos region, aside from general bank purchases, for the period in review)",
+     "w": 3.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Customization: Ensure a percentage increase in new customizations. At least one per month.",
+     "w": 3.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal Repairs: Brings in at least 50% of each banks repairs for the year.",
+     "w": 5.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Customer Retention Rate: Percentage of customers/terminals retained over a specific period. Must be 100% retention every month.",
+     "w": 5.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Churn Rate: Percentage of customers lost during a specific timeframe. (Not more than zero)",
+     "w": 3.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Introduced new strategies for customer retention, with evidence of strategy implemented and results obtained at the region",
+     "w": 3.0
+    },
+    {
+     "grp": "Service Quality Standards",
+     "text": "Ensures service requests are met within the defined SLA timeframe. This is particularly the monitoring and resolution of bank related issues as shared by the Support team weekly.",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Zoho Software: Navigation of the software and the ability to swiftly attend to issues via the software as they arise. Jira App: Makes use of the functionalities of the software within the team.",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR and IVMS: Ability to comply with user expectations. Ensure to Clock In & Out while physically at the office.",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Email: Proper etiquette for email correspondence and responding to requests within the first 15 minutes.",
+     "w": 3.0
+    },
+    {
+     "grp": "Merchant Outreach and recruitment",
+     "text": "Number of New Merchants Onboarded: Total count of new merchants successfully added to the network within a specific period. (Target: At least 30% of banks deployment within the period in review)",
+     "w": 5.0
+    },
+    {
+     "grp": "Merchant Outreach and recruitment",
+     "text": "Recruits at least five new merchants without the intervention of bank or management. New merchants must be high transacting.",
+     "w": 5.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "Ensures the monthly and quarterly meetings are scheduled and attended, with reports as evidence.",
+     "w": 3.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "Bank visitation: All banks must be visited at least twice a month.",
+     "w": 5.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "Percentage of customer inquiries resolved on the first contact. 90% achievement of targets set for/by the department.",
+     "w": 3.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "Provides prompt feedback on merchant and banks issues(and any other issues as assigned) to management and follows through on expected resolutions. This report must be done within 12hours of visitation.",
+     "w": 3.0
+    },
+    {
+     "grp": "Team Work and Development",
+     "text": "Ability to create ideas that would lead to smart work.",
+     "w": 3.0
+    },
+    {
+     "grp": "Team Work and Development",
+     "text": "Teamwork: Ability to encourage team spirit and unity. Being able to work with Upcountry BDMs in resolving their issues where it requires Head office intervention of the banks.",
+     "w": 3.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "Weekly & monthly report on department - showing targets achieved. Ensure that all weekly departmental reports are prepared and turned in, as at when due.",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Business Development"
+  },
+  {
+   "name": "Call Center Agents",
+   "kpi": [
+    {
+     "grp": "Finance",
+     "text": "Increase in the number of transacting TIDs after engagement. i.e Must be able to convert Inactive terminal to Active status upon engagement.",
+     "w": 10.0
+    },
+    {
+     "grp": "Support",
+     "text": "Average speed of resolution of all 1st level service requests; Rate of resolution of 1st level service requests; Frequency of delayed escalation of 2nd and 3rd level service requests; quality and efficiency of Outbound call campaign. This must be measurable.",
+     "w": 10.0
+    },
+    {
+     "grp": "Support",
+     "text": "Satisfied Client / Stakeholders: Records zero customer complaints, and degree of Customer satisfaction - support services fulfilment and overall services fulfilment delivery. Any default equals zero.",
+     "w": 10.0
+    },
+    {
+     "grp": "Support",
+     "text": "Ability to listen more to customer's complains and ensure a First level support is achieved. Monthly feedback obtained externally from merchants and/or banks, and internally from colleagues.",
+     "w": 10.0
+    },
+    {
+     "grp": "Outbound Calls",
+     "text": "300 calls to be made per day. 200 to be connected. Met target = 5, did not meet target=0 (yearly collated report to be used to measure)",
+     "w": 30.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "100% of compliance to Internal Business Processes Weekly & monthly report on department - showing targets achieved. 2. Make sure that all reports are updated to drive monthly management reports. 3. Quality of support and feedback to the supervisor. Any default equals zero score.",
+     "w": 10.0
+    },
+    {
+     "grp": "Departmental Process",
+     "text": "Follows through with the procedures/processes for day-to-day activites",
+     "w": 4.0
+    },
+    {
+     "grp": "Departmental Process",
+     "text": "Ability to think outside the box to get this done, regardless of set procedures(should be able to notice trend of feedback from merchants and report adequately to supervisor)",
+     "w": 3.0
+    },
+    {
+     "grp": "Departmental Process",
+     "text": "Contributes to the team work and contributes in ensuring the process are reviewed to meet the current realities of the job.(A positive suggestion that can help improve the unit)",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR: Ability to navigate the software seamlessly, following the expected requirements a. Logs in consistently on the portal b.Clocks In & Out while physical at the office c. Records no absenteesim",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Email: Proper etiquette to email correspondence and responding to requests within the first 15mins.Ensure that all support issues are dealt with within 24 hours. Negligence due to bank or management shall not count against the receiver.",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Call Centre"
+  },
+  {
+   "name": "Call Center Team Lead",
+   "kpi": [
+    {
+     "grp": "Finance",
+     "text": "Increase in the number of transacting TIDs after engagement. i.e Must be able to convert Inactive terminal to Active status upon engagement.",
+     "w": 12.0
+    },
+    {
+     "grp": "Support",
+     "text": "Average speed of resolution of all 1st level service requests; Rate of resolution of 1st level service requests; Frequency of delayed escalation of 2nd and 3rd level service requests; quality and efficiency of Outbound call campaign. This must be measurable. Satisfied Client / Stakeholders: Zero customer complaints, and degree of Customer satisfaction - support services fulfilment and overall services fulffilment delivery. Any default equals zero.",
+     "w": 17.0
+    },
+    {
+     "grp": "Outbound Calls",
+     "text": "300 calls to be made per day. 240 to be connected. Met target = 5, did not meet target=0 (yearly collated report to be used to measure)",
+     "w": 20.0
+    },
+    {
+     "grp": "Supervision/ Training",
+     "text": "Ability to lead team with little to no interference from line manager or management. Ability to create ideas that would lead to smart work. Team work: Ability to encourage team spirit and unity. Delegation: Ability to delegate accordingly.",
+     "w": 5.0
+    },
+    {
+     "grp": "Supervision/ Training",
+     "text": "Training: Ability to train Team members on recent updates as related to customer service/ support.",
+     "w": 3.0
+    },
+    {
+     "grp": "Target",
+     "text": "Ensures that subordinates under you meet assigned targets for the year. (Met target = 5, did not meet target=0)",
+     "w": 10.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "1. 100% of compliance to Internal Business Processes Weekly & monthly report on department - showing targets achieved. 2. Make sure that all reports are updated to drive monthly management reports. 3. Quality of support and feedback to the line manager. Any default equals zero score.",
+     "w": 8.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR/IVMS: Ability to navigate the software seamlessly, following the expected requirements a. Logs in consistently on the portal b.Clocks In & Out while physical at the office c. Records no absenteesim (not more than 4 per month)",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Email: Proper etiquette to email correspondence and responding to requests within the first 15mins.Ensure that all support issues are dealt with within 24 hours. Negligence due to bank or management shall not count against the receiver.",
+     "w": 5.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Follows through with the procedures/processes for day-to-day activites",
+     "w": 5.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Innovation: Brings forth inovations to the team consistently to help improve the departmental processes",
+     "w": 5.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Contributes to the team work and contributes in ensuring the process are reviewed to meet the current realities of the job.(Escalating issues on barriers of meeting targeted numbers, e.g Language barrier and reporting it accordingly)",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Call Centre"
+  },
+  {
+   "name": "Chief Accountant",
+   "kpi": [
+    {
+     "grp": "Revenue Performance",
+     "text": "1. Maximize income where possible and avoid income linkages 2. Ensure timely payment of financial transactions",
+     "w": 10.0
+    },
+    {
+     "grp": "Revenue Performance",
+     "text": "Ability to reconcile income statements for the company",
+     "w": 5.0
+    },
+    {
+     "grp": "Revenue Performance",
+     "text": "Ensures proper and timely reconciliation from banks and PTSPs, as well as propmt settlements.",
+     "w": 10.0
+    },
+    {
+     "grp": "Revenue Performance",
+     "text": "Ensures security of funds received and disbursed by following procedures for proper controls and timely deposits/disbursements with accurate reports.",
+     "w": 5.0
+    },
+    {
+     "grp": "Risk Management",
+     "text": "Periodic review of the system to identify control weakness and advise management.",
+     "w": 5.0
+    },
+    {
+     "grp": "Risk Management",
+     "text": "Monitor risk management policies and procedures to ensure that organization risks are minimized",
+     "w": 5.0
+    },
+    {
+     "grp": "Accounting Practices",
+     "text": "Demonstrates a working knowledge of generally accepted accounting principles and practices (GAAP), and a good understanding and application of concepts, theories, principles, practices, terminology and applied bases of accounting.",
+     "w": 10.0
+    },
+    {
+     "grp": "Accounting Practices",
+     "text": "Demponstrate proof of saving company funds",
+     "w": 5.0
+    },
+    {
+     "grp": "Accounting Practices",
+     "text": "Provides for a sound system of assurances on financial and accounting operations. Complies with operational policies and procedures.",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Jira: Makes accurate use of the Jira Software in assigning tasks.",
+     "w": 2.5
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR: Ability to navigate the software seamlessly, following the expected reuirements a. Logs in consistently on the portal b. Records no absenteesim",
+     "w": 2.5
+    },
+    {
+     "grp": "Technology",
+     "text": "ERM: Navigation of software and ability to swifty attend to issues via the software as the arise.(Supervise team on use of the software and calling attention to issues) Email: Proper etiquette to email correspondence and responding to requests within the first 15mins.",
+     "w": 5.0
+    },
+    {
+     "grp": "Payroll Administration",
+     "text": "Efficiency of payroll administration",
+     "w": 5.0
+    },
+    {
+     "grp": "Administration",
+     "text": "Ensures team members keep track and records of financial transactions, audit, receipts and other transactions for record purpose and future use",
+     "w": 5.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "1. Ensuring compliance to Internal Business Processes Weekly & monthly report on department - showing targets achieved. 2. Make sure that all reports are updated to drive monthly management reports.",
+     "w": 5.0
+    },
+    {
+     "grp": "Customer Care Process",
+     "text": "1. Bank's Retention: No customer Blacklisting, back charge or project loss due to poor response time, survey errors, poor support execution or poor project execution e.t.c. Any default equals zero score. Maintaning and Managing the relationship management with bankers, auditors, consultants, and regulators. 2. Satisfied Client / Stakeholders: Zero customer complaints, and degree of Customer satisfaction - support services fullfillment and overall services fulffilment delivery.Drive office/adhocs staff target based on approved duties. Any default equals zero.",
+     "w": 7.5
+    },
+    {
+     "grp": "Customer Care Process",
+     "text": "1. Average Response Time for all assigned issues. 2. Feedback obtained externally from merchants and banks, and internally from colleagues; number of escalations per month resulting from poor customer interaction. 3. Reinforcement of financial data confidentiality",
+     "w": 7.5
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Finance"
+  },
+  {
+   "name": "Configuration & Deployment Officer",
+   "kpi": [
+    {
+     "grp": "Prompt setup and Response",
+     "text": "Ensure each bank configuration is closed within 24hours, and issues not closed are documented and sent to banks with reasons why they are pending.",
+     "w": 15.0
+    },
+    {
+     "grp": "Customer/ FSOs Satisfaction",
+     "text": "Bank's Retention: No customer Blacklisting, back charge or project loss due to poor response time, survey errors, poor support execution or poor project execution e.t.c.",
+     "w": 5.0
+    },
+    {
+     "grp": "Customer/ FSOs Satisfaction",
+     "text": "No repeat JOBs, No project Unpreparedness that will COST us during project delivery. Ensures there are no poor resolutions, missing SLA targets & customer dissatisfaction.",
+     "w": 10.0
+    },
+    {
+     "grp": "Customer/ FSOs Satisfaction",
+     "text": "Quick response to FSOs configuration related request on our Platforms",
+     "w": 5.0
+    },
+    {
+     "grp": "Customer/ FSOs Satisfaction",
+     "text": "Ensuring the effectiveness in ensuring all terminals carry the latest application binary.",
+     "w": 6.0
+    },
+    {
+     "grp": "Customer/ FSOs Satisfaction",
+     "text": "Satisfied Client / Stakeholders/ Fsos: Zero customer complaints, and degree of Customer satisfaction - support services fulfillment and overall services fulfilment delivery.",
+     "w": 8.0
+    },
+    {
+     "grp": "Customer/ FSOs Satisfaction",
+     "text": "Provide Quality Service / SLA: On-time and quick support response to bank requests. Providing fullfillment in delivery, and high quality support.",
+     "w": 8.0
+    },
+    {
+     "grp": "Diagonosis/Configuration",
+     "text": "Testing of NETOP application before deploying new binary to confirm it conforms with the test scripts",
+     "w": 8.0
+    },
+    {
+     "grp": "Diagonosis/Configuration",
+     "text": "Reports abnormalities a new binary introduces to a terminal without delay.",
+     "w": 5.0
+    },
+    {
+     "grp": "Diagonosis/Configuration",
+     "text": "Ensures there are NO escalations from the Banks on configuration related issues raised on platforms we shared with the Banks (Whatsapp and Telegram platforms)",
+     "w": 10.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR/IVMS: Ability to navigate the software seamlessly, following the expected requirements a. Logs in consistently on the portal b.Clocks In & Out while physical at the office c. Records no absenteesim",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Jira Software: Makes use of the Jira software for projects.",
+     "w": 4.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Zoho Software: Navigation of software , ability to swifty attend to issues via the software as the arise and to ensure closure. Email: Proper etiquette to email correspondence and responding to requests within the first 15mins. Ensure that all support issues are dealt with within 24 hours. Negligence due to bank or management shall not count against the receiver.",
+     "w": 4.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "1. 95% of compliance to Internal Business Processes Weekly & monthly report on department - showing targets achieved. 2. Make sure that all reports are updated to drive monthly management reports.Quality of support and feedback to line manager. Any default equals zero score.",
+     "w": 7.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Follows through with the procedures/processes for day-to-day activites",
+     "w": 5.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Ability to think outside the box to get this done, regardless of set procedures(examples of task to be given)",
+     "w": 5.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Contributes to the team work and contributes in ensuring the process are reviewed to meet the current realities of the job.(examples of events)",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [
+    "weight total formula =SUM(F34:F49) skips rows (KPIs are rows 33-49)",
+    "KPI weights add up to 115.0%"
+   ],
+   "unit": "Configuration"
+  },
+  {
+   "name": "Configuration & Deployment Team Lead",
+   "kpi": [
+    {
+     "grp": "Prompt setup and Response",
+     "text": "Ensure each bank configuration is closed within 24hours, and issues not closed are documented and sent to banks with reasons why they are pending. (A report of pendings as evidence.",
+     "w": 20.0
+    },
+    {
+     "grp": "Customer/ FSOs Satisfaction",
+     "text": "Bank's Retention: No customer Blacklisting, back charge or project loss due to poor response time, survey errors, poor support execution or poor project execution e.t.c.",
+     "w": 5.0
+    },
+    {
+     "grp": "Customer/ FSOs Satisfaction",
+     "text": "No repeat JOBs, No project Unpreparedness that will COST us during project delivery. Ensures there are no poor resolutions, missing SLA targets & customer dissatisfaction.",
+     "w": 5.0
+    },
+    {
+     "grp": "Customer/ FSOs Satisfaction",
+     "text": "Quick response to FSOs configuration related request on our Platforms",
+     "w": 5.0
+    },
+    {
+     "grp": "Customer/ FSOs Satisfaction",
+     "text": "Ensuring the effectiveness in ensuring all terminals carry the latest application binary.",
+     "w": 5.0
+    },
+    {
+     "grp": "Customer/ FSOs Satisfaction",
+     "text": "Satisfied Client / Stakeholders/ Fsos: Zero customer complaints, and degree of Customer satisfaction - support services fulfillment and overall services fulfilment delivery.",
+     "w": 5.0
+    },
+    {
+     "grp": "Customer/ FSOs Satisfaction",
+     "text": "Provide Quality Service / SLA: On-time and quick support response to bank requests. Providing fullfillment in delivery, and high quality support.",
+     "w": 5.0
+    },
+    {
+     "grp": "Diagnosis/Configuration",
+     "text": "Testing of NETOP application before deploying new binary to confirm it conforms with the test scripts",
+     "w": 8.0
+    },
+    {
+     "grp": "Diagnosis/Configuration",
+     "text": "Reports abnormalities a new binary introduces to a terminal.",
+     "w": 8.0
+    },
+    {
+     "grp": "Diagnosis/Configuration",
+     "text": "Ensures there are NO escalations from the Banks on configuration related issues raised on platforms we shared with the Banks (Whatsapp and Telegram platforms)",
+     "w": 4.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR/IVMS: Ability to navigate the software seamlessly, following the expected requirements a. Logs in consistently on the portal b.Clocks In & Out while physical at the office c. Records no absenteeism",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Jira Software: Ability to navigate the app usuage. Makes use of the app to assign tasks.",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Zoho Software: Navigation of software , ability to swifty attend to issues via the software as the arise and to ensure closure. Email: Proper etiquette to email correspondence and responding to requests within the first 15mins. Ensure that all support issues are dealt with within 24 hours. Negligence due to bank or management shall not count against the receiver.",
+     "w": 3.0
+    },
+    {
+     "grp": "Supervision/ Synergy",
+     "text": "Ability to lead a team with little to no interference from the line manager or management. Ability to create ideas that would lead to smart work. Teamwork: Ability to encourage team spirit and unity. Delegation: Ability to delegate accordingly. Synergy: Ability to work with other unit to achieve a common goal.",
+     "w": 5.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "1. 95% of compliance to Internal Business Processes Weekly & monthly report on department - showing targets achieved.",
+     "w": 2.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "2. Make sure that all reports are updated to drive monthly management reports. Quality of support and feedback to the line manager. 3. Provides an updated report on the Terminal configured for the Banks, and the ability to provide upon request. Any default equals zero score.",
+     "w": 3.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Follows through with the procedures/processes for day-to-day activites",
+     "w": 2.5
+    },
+    {
+     "grp": "Department Process",
+     "text": "Ability to think outside the box to get this done, regardless of set procedures, should be able to identify bugs an updated version of application introduced to a terminal or system.",
+     "w": 4.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Contributes to the team work and contributes in ensuring the process are reviewed to meet the current realities of the job.(examples of events)",
+     "w": 4.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [
+    "KPI weights add up to 99.5%"
+   ],
+   "unit": "Configuration"
+  },
+  {
+   "name": "Customer Experience and Merchant Acquiring Manager",
+   "kpi": [
+    {
+     "grp": "Finance",
+     "text": "Allocation: Get each bank to allocate at least 30% of their monthly deployed terminals to NETOP.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Top transacting: Ensure NETOP transacting terminals increase transacting value by 10% every month. If you can increase monthly volume and value by 5% of terminals assigned to NETOP equals half of the score.Any increase below 5% equals zero score.",
+     "w": 10.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal Owner: Ensures that non performing terminals owned by NETOP are retrieved and allocated to another viable location. Maximum of three months for a terminal to be non-performing.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Inactive terminals conversion: Minimum of 20% inactive terminals per bank on a monthly basis. Failure to keep to this for two consecutive months equals zero.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Revenue Growth: Met year-over-year revenue growth attributed to new merchant acquisitions. (Target: Growth must tally with the industry and bank)",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal purchase: Number of terminals sold per quarter and year (Target: 50% of what the banks is purchasing within the period in review)",
+     "w": 4.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal Repairs: Brings in at least 50% of each banks repairs for the year.",
+     "w": 3.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Ensures department/subordinates under you meets assigned revenue targets for the year. Met target = 5, did not meet target=0",
+     "w": 3.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Customer Retention Rate: Percentage of customers/terminals retained over a specific period. Must be 100% retention every month.",
+     "w": 4.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Churn Rate: Percentage of customers lost during a specific timeframe. (Not more than zero)",
+     "w": 3.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Introduced new strategies for customer retention, with evidence of strategy implemented and results optained.",
+     "w": 3.0
+    },
+    {
+     "grp": "Service Quality Standards",
+     "text": "Ensures SLAs are prepared, agreed on and signed by all parties within one month of contact initiated.",
+     "w": 2.0
+    },
+    {
+     "grp": "Service Quality Standards",
+     "text": "Service Level Agreement (SLA) Compliance Rate: Ensures service requests are met within the defined SLA timeframe.",
+     "w": 1.5
+    },
+    {
+     "grp": "Service Quality Standards",
+     "text": "Ensures that SLAs are not expired, and all parties are followed up with before expiration.",
+     "w": 1.5
+    },
+    {
+     "grp": "Customer Performance and Feedback Management",
+     "text": "Customer Satisfaction Score (CSAT): Average satisfaction rating received from customers after interactions or transactions.",
+     "w": 2.0
+    },
+    {
+     "grp": "Customer Performance and Feedback Management",
+     "text": "Ensures quarterly feedback from customers and merchants by carrying out monthly and quarterly surveys",
+     "w": 2.0
+    },
+    {
+     "grp": "Customer Performance and Feedback Management",
+     "text": "Provides evidence of steps taken to resolve feedback",
+     "w": 2.0
+    },
+    {
+     "grp": "Customer Performance and Feedback Management",
+     "text": "Percentage of customer inquiries resolved on the first contact. 90% achievement of targets set for/by the department.",
+     "w": 2.0
+    },
+    {
+     "grp": "Technology Integration",
+     "text": "Increased the adoption rate of new technology among internal and external stakeholders",
+     "w": 2.0
+    },
+    {
+     "grp": "Technology Integration",
+     "text": "Ensure a percentage increase in new customizations. At least one per month.",
+     "w": 4.0
+    },
+    {
+     "grp": "Merchant Outreach and recruitment",
+     "text": "Number of New Merchants Onboarded: Total count of new merchants successfully added to the network within a specific period. (Target: At least 30% of banks deployment within the period in review)",
+     "w": 3.0
+    },
+    {
+     "grp": "Merchant Outreach and recruitment",
+     "text": "Recruits at least five new merchants without the intervention of bank or management. New merchants must be high transacting.",
+     "w": 3.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "Increased engagement levels with banks and customers, and ensures collaborative activities with merchants.",
+     "w": 2.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "Ensures the monthly and quarterly meetings are scheduled and attended, with reports as evidence.",
+     "w": 2.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "All banks must be visited at least once a month.(Applicable to Manager only)",
+     "w": 2.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "Provides prompt feedback on merchant and banks issues(and any other issues as assigned) to management and follows through on expected resolutions. This report must be done within 12hours of visitation.",
+     "w": 5.0
+    },
+    {
+     "grp": "Team Development",
+     "text": "Employee Productivity: Monitor Employeee productivity to identify opportunities for training, coaching and rewarding, especially in the areas of customer complaints. Ensures subordinates compliance with company rules.",
+     "w": 2.0
+    },
+    {
+     "grp": "Team Development",
+     "text": "Ensures employee turnover rate is below 10%",
+     "w": 2.0
+    },
+    {
+     "grp": "Team Development",
+     "text": "Carries out monthly performance review meetings with the team, and provides necessary feedback to the team (minutes as evidence)",
+     "w": 3.0
+    },
+    {
+     "grp": "Team Development",
+     "text": "Carries out quarterly performance target reviews with subordinates and provides feedback as necessary (minutes as evidence)",
+     "w": 3.0
+    },
+    {
+     "grp": "Team Development",
+     "text": "Carries out weekly interdepartmental meeting with the Operations team(with minutes as evidence.)",
+     "w": 4.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Management & Operations"
+  },
+  {
+   "name": "Data Analyst",
+   "kpi": [
+    {
+     "grp": "Revenue",
+     "text": "Tracking of transaction volume and value, to show immediate status of the growth or decline to all concerned parties.",
+     "w": 10.0
+    },
+    {
+     "grp": "Revenue",
+     "text": "Locates and recommends areas of focus that would drive revenue enhancement / cost optimization.",
+     "w": 10.0
+    },
+    {
+     "grp": "Revenue",
+     "text": "Provides overview of cost reduction avenues that should be considered",
+     "w": 10.0
+    },
+    {
+     "grp": "Process",
+     "text": "Ability to draw out hidden information that are key and crucial to the organization’s performance.",
+     "w": 10.0
+    },
+    {
+     "grp": "Process",
+     "text": "Data Query performance: The speed at which data queries are executed.",
+     "w": 5.0
+    },
+    {
+     "grp": "Process",
+     "text": "Data completeness: Less than 1% missing or incomplete customer data fields.",
+     "w": 5.0
+    },
+    {
+     "grp": "Process",
+     "text": "Provides innovative and new process that would help drive productivity",
+     "w": 0
+    },
+    {
+     "grp": "Information shared",
+     "text": "Accuracy of information or data shared with the stakeholders. Timeliness of information shared.",
+     "w": 10.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "Accuracy and promptness of reports provided to management to aid organizational decision making",
+     "w": 5.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "Weekly & monthly report on department - showing targets achieved. Ensure that all support issues are dealth with within 24 hours",
+     "w": 5.0
+    },
+    {
+     "grp": "Customer Service",
+     "text": "Satisfied Client / Stakeholders: Provides data to internal customers accurately. Prividing degree of Customer satisfaction - support services fullfillment and overall services fulffilment delivery.",
+     "w": 10.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR: Ability to navigate the software seamlessly, following the expected reuirements a. Logs in consistently on the portal b. Records no absenteesim",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Email: Proper etiquette to email correspondence and responding to requests within the first 15mins.Ensure that all support issues are dealth with within 24 hours. Negligence due to bank or management shall not count against the receiver. Jira Software: Ability to navigate the app usuage.",
+     "w": 5.0
+    },
+    {
+     "grp": "Bottlenecks and Solutions",
+     "text": "Effectiveness in detecting bottlenecks and developing analysis and reporting capabilities to identify improvement.",
+     "w": 5.0
+    },
+    {
+     "grp": "Bottlenecks and Solutions",
+     "text": "Provision of solutions in projects and innovation in solutions.",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Management & Operations"
+  },
+  {
+   "name": "Driver",
+   "kpi": [
+    {
+     "grp": "Compliance",
+     "text": "1. Compliance with policies, procedure and standards. 2. Complies with road safety signs. 3. Complies with company rules on vehicle maintenance ( Servicing of the car when due for service) 4. Ensure that the papers and documents of the cars are well updated, renewals period must be escalated to the management through the Admin manager.",
+     "w": 20.0
+    },
+    {
+     "grp": "Expense Management (cost savings",
+     "text": "1. Has no accidents recorded. 2. Ensures that the orgnization doesn’t incur additional expenses due to negligence.",
+     "w": 20.0
+    },
+    {
+     "grp": "Cleanliness",
+     "text": "Ensures the daily cleanliness of the vehicle",
+     "w": 20.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR: Ability to navigate the software seamlessly, following the expected requirements a. Logs in consistently on the portal b.Clocks In & Out while physical at the office c. Records no absenteesim",
+     "w": 10.0
+    },
+    {
+     "grp": "Safety",
+     "text": "1.Checks to be sure that all lights and mirrors as well as safety signs are available and working.",
+     "w": 15.0
+    },
+    {
+     "grp": "Safety",
+     "text": "2. Obeys traffic signs",
+     "w": 15.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Admin & HR"
+  },
+  {
+   "name": "Field Support Engineers",
+   "kpi": [
+    {
+     "grp": "Finance/ Reporting",
+     "text": "Meetup with assigned location targets",
+     "w": 20.0
+    },
+    {
+     "grp": "Finance/ Reporting",
+     "text": "Conversion of at least 5 inactive terminals per day, 25 per week, 100 per month",
+     "w": 10.0
+    },
+    {
+     "grp": "Finance/ Reporting",
+     "text": "Onboard at least Five(4) New Viable merchants to NETOPs portfolio every month within the period under review",
+     "w": 15.0
+    },
+    {
+     "grp": "Customercentric",
+     "text": "Bank's Retention: No customer Blacklisting, back charge or project loss due to poor response time, survey errors, poor support execution or poor project execution e.t.c",
+     "w": 10.0
+    },
+    {
+     "grp": "Customercentric",
+     "text": "Satisfied Client / Stakeholders: Zero customer complaints, and degree of Customer satisfaction - support services fullfillment and overall services fulffilment delivery. Targets based on approved duties. 100% of compliance to Internal Business Processes Weekly & monthly report on department - showing targets achieved. Ensure that all support issues are dealt with within 24 hour",
+     "w": 10.0
+    },
+    {
+     "grp": "Customercentric",
+     "text": "Provide Quality Service / SLA: On-time support fullfillment delivery, Quality of support, Response time to problems tickets and logs, and adherence to customer service level agreements , No project Unpreparedness that will COST us during project delivery. Make sure that all reports are updated to drive monthly management reports",
+     "w": 15.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "Reporting: Ensure 15 merchant locations are visited daily and reports from each location are duly reported on the reporting platform. (C) SOS request( i.e Urgent request from the bank) must be treated within 12- 24hrs as the case may be. (d) Ensure a deployment form is filled and duly signed by the merchant upon Terminal deployment.",
+     "w": 10.0
+    },
+    {
+     "grp": "Meetings",
+     "text": "Has 100% attendance to ALL virtual/ physical meeting initiated by the support team for the FSE d. Ability to have a good knowledge of the INFINITI APP also to be able to update the supervisor on other VAS other competitor's Application have on Terminals upon visitation to merchant locations.",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR: Ability to navigate the software seamlessly, following the expected reuirements a. Logs in consistently on the portal b. Records no absenteesim",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Support"
+  },
+  {
+   "name": "Front Desk Officer",
+   "kpi": [
+    {
+     "grp": "Finance",
+     "text": "1. Receive all invoices, document and send invoices to Finance unit. 2.Maintain and manage Delivery Invoice Register for both upcountry Offices invoices and Lagos offices invoices",
+     "w": 10.0
+    },
+    {
+     "grp": "Front Office Management",
+     "text": "1.Effective Protocol Services at the front office (Ensuring visitors adhers to rules such as weraing of face masks, and signing in at security) 2.Ensure that the reception area/general office is clean and promptly receive and assist visitors.",
+     "w": 40.0
+    },
+    {
+     "grp": "Inventory Management",
+     "text": "1. Take inventory of all incoming and outgoing terminals. 2. Registration of POS Terminals ready to be deployed. 3. Distribution of Deployment and Support Forms 4.Maintain incoming and outgoing mail register to manage all incoming and outgoing correspondences.",
+     "w": 15.0
+    },
+    {
+     "grp": "Reporting/Record keeping",
+     "text": "Consistency in timely delivery of daily/weekly reports; completeness of daily reports. 2. Collation and circulation of minutes of meeting.",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Email: Proper etiquette to email correspondence and responding to requests within the first 15mins.",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR: Ability to navigate the software seamlessly, following the expected reuirements a. Logs in consistently on the portal b. Records no absenteesim",
+     "w": 5.0
+    },
+    {
+     "grp": "Policies and Process",
+     "text": "Follows through with the procedures/processes for day-to-day activites",
+     "w": 5.0
+    },
+    {
+     "grp": "Policies and Process",
+     "text": "Ability to think outside the box to get this done, regardless of set procedures(examples of task to be given)",
+     "w": 5.0
+    },
+    {
+     "grp": "Policies and Process",
+     "text": "Contributes to the team work and contributes in ensuring the process are reviewed to meet the current realities of the job.(examples of events)",
+     "w": 10.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Admin & HR"
+  },
+  {
+   "name": "Head of Support",
+   "kpi": [
+    {
+     "grp": "Finance",
+     "text": "Increase the number of terminals assigned to NETOP by 70% within the next 3 months (equals full score). If you can increase by 35% of terminals assigned to NETOP equals half of the score any increase below 35% equals zero score. Negligence due to business or management shall not count against the receiver.",
+     "w": 10.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Agency Banking Repairs: Ensures no repeat jobs. No project Unpreparedness will COST us during project delivery.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Call Centre drive: 50% Increase in the number of inactive TIDs after engagement from the call centre. Ensure 80% connected of ALL calls made by the Call Centre team.",
+     "w": 6.0
+    },
+    {
+     "grp": "Inactivity Drive",
+     "text": "Works efficiently to drive down inactive merchants and ensures conversions. Inactive terminals conversion: Minimum of 5% inactive terminals per bank on a monthly basis. Failure to keep to this for two consecutive months equals zero.",
+     "w": 10.0
+    },
+    {
+     "grp": "Customer Care and Process",
+     "text": "Bank's Retention: No customer Blacklisting, back charge or project loss due to poor response time, survey errors, poor support execution or poor project execution e.t.c. Any default equals zero score. Relationship Management: Building a relationship with bank and ensuring ALL bank related issues are discussed/ resolved upon bank visitations",
+     "w": 7.0
+    },
+    {
+     "grp": "Customer Care and Process",
+     "text": "Satisfied Client / Stakeholders: Zero customer complaints, and degree of Customer satisfaction - support services fullfillment and overall services fulffilment delivery.Drive office/adhocs staff target based on approved duties. Any default equals zero. Efficiency in interaction with banks, and ability to resolve and close out all support issues on time.",
+     "w": 5.0
+    },
+    {
+     "grp": "Customer Care and Process",
+     "text": "Provide Quality Service / SLA: Maximum of 12 working hours on-time support fullfillment delivery, Quality of support, Response time to problems tickets and logs, and adherence to customer service level agreements , No repeat JOBs, No project Unpreparedness that will COST us during project delivery. Make sure that all reports are updated to drive monthly management reports.Quality of support and feedback to line manager. Any default equals zero score.",
+     "w": 5.0
+    },
+    {
+     "grp": "Customer Care and Process",
+     "text": "Add use of data analysis to grow company revenue with proofs",
+     "w": 5.0
+    },
+    {
+     "grp": "Customer Care and Process",
+     "text": "Bank visitation: Meets monthly targets on visitation to banks and merchants, and gathering of feedbaack that can move NETOP steps above competitors.",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Zoho Software: Navigation of software and the ability to swiftly attend to issues via the software as they arise. Jira App: Makes use of the functionalities of the software within the team.",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR and IVMS: Ability to comply with user expectation. Ensure to Clock In & Out while physical at the office",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Email: Proper etiquette to email correspondence and responding to requests within the first 15mins.",
+     "w": 3.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "1.95 % of compliance to Internal Business Processes Weekly & monthly report on department - showing targets achieved. 2. Ensure All Operation unit reports are well collated and ready for management review meetings. 3. Make sure that all reports are updated to drive monthly management reports.Quality of support and feedback to line manager. Any default equals zero score.",
+     "w": 5.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Follows through with the procedures for day-to-day activites",
+     "w": 2.5
+    },
+    {
+     "grp": "Department Process",
+     "text": "Ability to think outside the box to get this done, regardless of set procedures(examples of task to be given)",
+     "w": 2.5
+    },
+    {
+     "grp": "Department Process",
+     "text": "Contributes to the team work and contributes in ensuring the process are reviewed to meet the current realities of the job.(examples of events)",
+     "w": 3.0
+    },
+    {
+     "grp": "Structural Initiatives",
+     "text": "Ability to work on delegated issues as assigned by the Operations Manager",
+     "w": 5.0
+    },
+    {
+     "grp": "Structural Initiatives",
+     "text": "Brings on baord new and creative processes that has helped to improve the support activites and has helped drive up the revenue of the organization.",
+     "w": 5.0
+    },
+    {
+     "grp": "Structural Initiatives",
+     "text": "With evidence, shows initiatives put in place to attain the overall company goal of increasing our active terminals to 30,000 by the end of the Financial Year.",
+     "w": 5.0
+    },
+    {
+     "grp": "Supervision/ Training",
+     "text": "Ability to lead team with little or no interference from the line manager or management. Ability to create ideas that would lead to smart work. Team work: Ability to encourage team spirit and unity. Delegation: Ability to delegate accordingly. Training: Ability to understand recent innovations in the line of business and to be able to pass it on to the team members or the banks via training.( virtual/ physical)",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Support"
+  },
+  {
+   "name": "Human Resources Manager",
+   "kpi": [
+    {
+     "grp": "Talent Acquisition",
+     "text": "Manage recruitment efforts and ensuring effective close out of job openings. Success in attracting and hiring qualified employees, including ability to develop effective recruitment strategies, conduct interviews, and make sound hiring decisions.",
+     "w": 5.0
+    },
+    {
+     "grp": "Talent Acquisition",
+     "text": "Low turnover rate (less than 5%)",
+     "w": 5.0
+    },
+    {
+     "grp": "Compensation and Benefits/Staff Welfare",
+     "text": "Effectiveness in designing and administering competitive compensation and benefits packages, ensuring fairness and compliance with both the company and staff",
+     "w": 10.0
+    },
+    {
+     "grp": "Compensation and Benefits/Staff Welfare",
+     "text": "Employee Engagement & Satisfaction: Employees to rate via survey.",
+     "w": 5.0
+    },
+    {
+     "grp": "Performance Management",
+     "text": "Timeliness and coverage of annual reviews.",
+     "w": 5.0
+    },
+    {
+     "grp": "Performance Management",
+     "text": "Quality of performance reviews . Provides HR support and tracking of low performers",
+     "w": 5.0
+    },
+    {
+     "grp": "Performance Management",
+     "text": "Monitors the proactivenses of the performance systems and ensure ways to encourage productivity, retain and motivare employees",
+     "w": 5.0
+    },
+    {
+     "grp": "Strategic Contribution",
+     "text": "Contributions to the overall HR strategy: including ability to anticipate future HR needs and develop plans to address them, and ensuring Alignment with Business Goals: HR initiatives tied to company objectives.",
+     "w": 5.0
+    },
+    {
+     "grp": "Strategic Contribution",
+     "text": "Implementation of Culture Programs.",
+     "w": 4.0
+    },
+    {
+     "grp": "Strategic Contribution",
+     "text": "HR's Contribution to Organizational Change (restructures, etc.)",
+     "w": 5.0
+    },
+    {
+     "grp": "Strategic Contribution",
+     "text": "Leads HR team effectively, motivates and develops team",
+     "w": 5.0
+    },
+    {
+     "grp": "Compliance & HR Operations",
+     "text": "Policy Compliance Rate: Number of non-compliance issues vs. total audits.",
+     "w": 5.0
+    },
+    {
+     "grp": "Compliance & HR Operations",
+     "text": "Accuracy and Timeliness of HR Reports. Employee File Completeness (audit-ready personnel records)",
+     "w": 3.0
+    },
+    {
+     "grp": "Compliance & HR Operations",
+     "text": "Ability to collect, analyze, and interpret HR data, using it to make informed decisions and improve HR processes",
+     "w": 3.0
+    },
+    {
+     "grp": "Compliance & HR Operations",
+     "text": "Ensures the Completion of Statutory Training (e.g. safety)",
+     "w": 3.0
+    },
+    {
+     "grp": "Communication",
+     "text": "Effectively communicate with employees, managers, and other stakeholders, building strong relationships and fostering collaboration",
+     "w": 7.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Monitors to ensure that accurate usue of the HRIS by all staff memebers",
+     "w": 5.0
+    },
+    {
+     "grp": "Employee Relations and Conflict Management",
+     "text": "Handling of all staff issues- identifying their needs/grievances, discussing and providing solutions to improve relations between staff and the employer.",
+     "w": 5.0
+    },
+    {
+     "grp": "Employee Relations and Conflict Management",
+     "text": "Number of Resolved Grievances within a defined timeframe. (Average Resolution Time: Two weeks For conflicts or disciplinary cases.)",
+     "w": 5.0
+    },
+    {
+     "grp": "Employee Relations and Conflict Management",
+     "text": "Ensures reduction in Disciplinary Cases Over Time",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Admin & HR"
+  },
+  {
+   "name": "Internal Control Manager",
+   "kpi": [
+    {
+     "grp": "Control Framework Effectiveness",
+     "text": "Control Effectiveness Score:% of internal controls rated effective during audits or self-assessments.",
+     "w": 5.0
+    },
+    {
+     "grp": "Control Framework Effectiveness",
+     "text": "Number of Control Failures: Number of incidents where controls failed to prevent issues (e.g., fraud, errors).",
+     "w": 5.0
+    },
+    {
+     "grp": "Control Framework Effectiveness",
+     "text": "Control Implementation Rate:% of recommended controls that are implemented within a defined period.",
+     "w": 5.0
+    },
+    {
+     "grp": "Stakeholder Management and Collaboration",
+     "text": "Control Awareness Sessions Held: Number of training or sensitization sessions conducted for staff",
+     "w": 5.0
+    },
+    {
+     "grp": "Stakeholder Management and Collaboration",
+     "text": "Feedback from Business Units: Satisfaction score or qualitative feedback on support from internal control.",
+     "w": 5.0
+    },
+    {
+     "grp": "Stakeholder Management and Collaboration",
+     "text": "Cross-functional Engagement:Level of collaboration with finance, operations, management , HR, etc",
+     "w": 5.0
+    },
+    {
+     "grp": "Policies and Processes",
+     "text": "Ensure that all department processes are followed and implemented.",
+     "w": 4.0
+    },
+    {
+     "grp": "Policies and Processes",
+     "text": "Evaluate the organisation's readiness in case of business interruption",
+     "w": 4.0
+    },
+    {
+     "grp": "Policies and Processes",
+     "text": "Evaluate compliance with existing NETOP policies and procedures, identifying and proposing modifications as needed.",
+     "w": 6.0
+    },
+    {
+     "grp": "Policies and Processes",
+     "text": "Design of processes, reports and alert systems to detect fraud and anomalies and report complaints.",
+     "w": 4.0
+    },
+    {
+     "grp": "Policies and Processes",
+     "text": "Identify areas of strengths and weaknesses and engage in continuous education and staff development best practices",
+     "w": 4.0
+    },
+    {
+     "grp": "Policies and Processes",
+     "text": "Evaluate regulatory compliance program",
+     "w": 3.0
+    },
+    {
+     "grp": "Process Improvement & Efficiency",
+     "text": "Process Risk Assessments Completed:Number and frequency of risk/control reviews completed across departments.",
+     "w": 3.0
+    },
+    {
+     "grp": "Process Improvement & Efficiency",
+     "text": "Reduction in Manual Controls:Shift towards automated controls (as a % of total controls)",
+     "w": 3.0
+    },
+    {
+     "grp": "Process Improvement & Efficiency",
+     "text": "Plan, organize and carry out the internal controls function including the preparation of an audit manual and audit plan.",
+     "w": 3.0
+    },
+    {
+     "grp": "Process Improvement & Efficiency",
+     "text": "Cycle Time for Control Testing:Average duration to complete testing of control processes.",
+     "w": 3.0
+    },
+    {
+     "grp": "Risk Assesment",
+     "text": "Number of risks identified and mitigation plans produced (minimum three per quarter and 12 per year)",
+     "w": 5.0
+    },
+    {
+     "grp": "Risk Assesment",
+     "text": "Comprehensive monthly company risk analysis report to include nclude time to resolution, regulatory compliance rate, audit findings rate, incident severity levels, security effectiveness metrics, and financial risk exposure.(To be sent to the MD and ED)",
+     "w": 7.0
+    },
+    {
+     "grp": "Reporting & Documentation",
+     "text": "Accuracy of Internal Control Reports:% of reports with zero errors or corrections.",
+     "w": 5.0
+    },
+    {
+     "grp": "Reporting & Documentation",
+     "text": "Completeness of Control Documentation: Audit-ready status of process and control documentation.",
+     "w": 5.0
+    },
+    {
+     "grp": "Reporting & Documentation",
+     "text": "Timeliness of Reporting:% of reports submitted on or before deadline.",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR: Ability to navigate the software seamlessly, following the expected reuirements a. Logs in consistently on the portal b. Records no absenteesim",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Monitors the accute use of the ERM for support and Finance",
+     "w": 3.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Finance"
+  },
+  {
+   "name": "Operations Manager",
+   "kpi": [
+    {
+     "grp": "Finance",
+     "text": "Retains all terminals under NETOP as PTSP without loss to other PTSPs.Any loss due to non proper follow up is zero.",
+     "w": 6.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Allocation: Get each bank to allocate at least 30% of their monthly deployed terminals to NETOP.",
+     "w": 7.5
+    },
+    {
+     "grp": "Finance",
+     "text": "Ensures NETOP transacting terminals increase transaction value by 10% every month.",
+     "w": 8.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Ensures that NETOP meets the TAT on Repairs and Configurations",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Inactive terminals conversion: Minimum of 20% inactive terminals per bank on a monthly basis . Failure to keep to this for two consecutive months equals zero.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Ensures all departments under you meet assigned revenue targets for the year. Met target = 5, did not meet target=0",
+     "w": 5.0
+    },
+    {
+     "grp": "Strategic Planning",
+     "text": "The number of Strategic plans/initiatives introduced. (at least three per quarter)",
+     "w": 5.0
+    },
+    {
+     "grp": "Strategic Planning",
+     "text": "Number of completed strategic initiatives delivered on schedule -with a 90% completion rate",
+     "w": 5.0
+    },
+    {
+     "grp": "Risk Management and Compliance",
+     "text": "The number of operational risks identified and mitigated. Target: 80% mitigation of identified risks",
+     "w": 2.0
+    },
+    {
+     "grp": "Risk Management and Compliance",
+     "text": "Number of compliance issues raised during audits (no more than 3). Resolved all compliance issues within 48hours",
+     "w": 2.0
+    },
+    {
+     "grp": "Risk Management and Compliance",
+     "text": "Percentage of compliance audits passed without major findings. (100% expected score)",
+     "w": 2.0
+    },
+    {
+     "grp": "Risk Management and Compliance",
+     "text": "Number of compliance training sessions completed annually",
+     "w": 1.0
+    },
+    {
+     "grp": "Risk Management and Compliance",
+     "text": "Provides monthly report on risks and compliance updates.",
+     "w": 1.0
+    },
+    {
+     "grp": "Technology Integration",
+     "text": "Follows up on end-to-end processes and integration of new technology",
+     "w": 1.0
+    },
+    {
+     "grp": "Technology Integration",
+     "text": "Increase in productivity after technology implementation (measured through transaction volume and value).",
+     "w": 2.0
+    },
+    {
+     "grp": "Technology Integration",
+     "text": "Conducted stakeholder training for each new technology pushed out for new technology",
+     "w": 2.0
+    },
+    {
+     "grp": "Technology Integration",
+     "text": "Ensure job clousure forms are received from customer after each deloyment of new technology. (To create a detailed job closure form)",
+     "w": 2.0
+    },
+    {
+     "grp": "Process Optimization",
+     "text": "Processes introduced in the quarter/year",
+     "w": 2.0
+    },
+    {
+     "grp": "Process Optimization",
+     "text": "Proactiveness: Time saved per process after optimization(measured in hours, revenue and manpower). Ensures reduction in error rates before and after implementation of process improvements. (target: 15% reduction within the next quarter)",
+     "w": 2.0
+    },
+    {
+     "grp": "Process Optimization",
+     "text": "Documentation of lessons learned.",
+     "w": 1.0
+    },
+    {
+     "grp": "Resource and Budget Management",
+     "text": "Ensures cost savings are achieved through efficient resource allocation. Meets the Target of 85% utilization of budget for the year",
+     "w": 3.0
+    },
+    {
+     "grp": "Resource and Budget Management",
+     "text": "Cost Saving measures introduced in the quarter amd year in view.",
+     "w": 3.0
+    },
+    {
+     "grp": "Resource and Budget Management",
+     "text": "The percentage of projects completed within budget. (target-100%)",
+     "w": 2.0
+    },
+    {
+     "grp": "Team Development",
+     "text": "Employee Productivity: Monitor Employeee productivity to identify opportunities for training, coaching and rewarding, especially in the areas of customer complaints. Ensures subordinates compliance with company rules",
+     "w": 2.0
+    },
+    {
+     "grp": "Team Development",
+     "text": "Ensures employee turnover rate is below 10%",
+     "w": 2.0
+    },
+    {
+     "grp": "Team Development",
+     "text": "Carried out quarterly performance target reviews with subordinates",
+     "w": 3.0
+    },
+    {
+     "grp": "Team Development",
+     "text": "Carries out monthly performance review meetings with the team (minutes as evidence)",
+     "w": 2.0
+    },
+    {
+     "grp": "Team Development",
+     "text": "Carries out weekly interdepartmental meeting (Operations/Business)with minutes as evidence.",
+     "w": 4.0
+    },
+    {
+     "grp": "Team Development",
+     "text": "Meets 90% achievement of operational targets set for/by the department.",
+     "w": 3.0
+    },
+    {
+     "grp": "Team Development",
+     "text": "Feedback: Gives team feedback on performance monthly and quaterly",
+     "w": 2.0
+    },
+    {
+     "grp": "Stakeholder Communication",
+     "text": "Carries out stakeholder engagement meetings per quarter. (at least 2 sessions per quarter) for both internal and external on all new NETOP products. Carries out frequent stakeholder feedback surveys. (Evidence of meetings and surveys must be presented). Target of survey: 95%",
+     "w": 2.0
+    },
+    {
+     "grp": "Stakeholder Communication",
+     "text": "Provides prompt feedback on merchant and banks issues(and any other issues as assigned) to management and follows through on expected resolutions.",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [
+    "KPI weights add up to 99.5%"
+   ],
+   "unit": "Management & Operations"
+  },
+  {
+   "name": "Repairs Engineer",
+   "kpi": [
+    {
+     "grp": "Finance",
+     "text": "Ensures no repeat jobs. No project Unpreparedness that will COST us during project delivery.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Met yearly individual target Met target = 5, did not meet target=0 (yearly collated report to be used to measure)",
+     "w": 20.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Cost Saving: Ability to carry out cost-effective repairs, i.e Ensuring cannibalize process is effective. Ability to fix terminals using little to minimal parts.",
+     "w": 10.0
+    },
+    {
+     "grp": "Diagnosis/Repair",
+     "text": "Accuracy of diagnosis of every terminals brought in",
+     "w": 10.0
+    },
+    {
+     "grp": "Diagnosis/Repair",
+     "text": "TAT of repairs",
+     "w": 10.0
+    },
+    {
+     "grp": "Customercentric",
+     "text": "Turn Around Time: Improve turnaround time Bank's Retention: No customer Blacklisting, back charge or project loss due to poor response time, survey errors, poor support execution or poor project execution e.t.c. Any default equals zero score. Satisfied Client / Stakeholders: Zero customer complaints, and degree of Customer satisfaction - support services fullfillment and overall services fulffilment delivery.Drive office/FSOs target based on approved duties. Any default equals zero.",
+     "w": 10.0
+    },
+    {
+     "grp": "Customercentric",
+     "text": "Provide Quality Service / SLA: Maximum of 12 working hours on-time support fullfillment delivery, Quality of support, Response time to problems tickets and logs, and adherence to customer service level agreements , Quality of support and feedback to line manager. Any default equals zero score.",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR/IVMS: Ability to navigate the software seamlessly, following the expected requirements a. Logs in consistently on the portal b.Clocks In & Out while physical at the office c. Records no absenteesim",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Zoho Software: Navigation of software and ability to swifty attend to issues via the software as the arise. Email: Proper etiquette to email correspondence and responding to requests within the first 15mins.Ensure that all support issues are dealth with within 24 hours. Negligence due to bank or management shall not count against the receiver.",
+     "w": 5.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "1. 95 % of compliance to Internal Business Processes Weekly & monthly report on department - showing targets achieved. 2. Make sure that all reports are updated to drive monthly management reports.Quality of support and feedback to line manager. Any default equals zero score.",
+     "w": 7.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Follows through with the procedures/processes for day-to-day activites",
+     "w": 4.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Ability to think outside the box to get this done, regardless of set procedures(Strategy of getting Faulty terminals from the banks)",
+     "w": 5.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Contributes to the team work and contributes in ensuring the process are reviewed as at when required. (should be able to share positive advise with the Team lead)",
+     "w": 4.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Repair"
+  },
+  {
+   "name": "Repairs Team Lead",
+   "kpi": [
+    {
+     "grp": "Finance",
+     "text": "Met yearly department target Met target = 5, did not meet target=0 (yearly collated report to be used to measure)",
+     "w": 20.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Make all offices/departments profitable",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Ensures no repeat jobs. No project Unpreparedness that will COST us during project delivery.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Cost Saving: Ability to carry out cost effective repairs, i.e Ensuring cannibalize process is effective.",
+     "w": 5.0
+    },
+    {
+     "grp": "Diagnosis",
+     "text": "(a) Accuracy of diagnosis of every terminal brought in (b) Ensuring updated cost of repair is shared with the bank",
+     "w": 5.0
+    },
+    {
+     "grp": "Diagnosis",
+     "text": "TAT of repairs",
+     "w": 10.0
+    },
+    {
+     "grp": "Customercentric",
+     "text": "Turn Around Time: Improve turnaround time Bank's Retention: No customer Blacklisting, back charge or project loss due to poor response time, survey errors, poor support execution or poor project execution e.t.c. Any default equals zero score. Satisfied Client / Stakeholders: Zero customer complaints, and degree of Customer satisfaction - support services fullfillment and overall services fulffilment delivery.Drive office/adhocs staff target based on approved duties. Any default equals zero.",
+     "w": 10.0
+    },
+    {
+     "grp": "Customercentric",
+     "text": "Provide Quality Service / SLA: Maximum of 12 working hours on-time support fullfillment delivery, Quality of support, Response time to problems tickets and logs, and adherence to customer service level agreements , Quality of support and feedback to line manager. Any default equals zero score.",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR/IVMS: Ability to navigate the software seamlessly, following the expected requirements a. Logs in consistently on the portal b.Clocks In & Out while physical at the office c. Records no absenteesim",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Zoho Software: Navigation of software and ability to swifty attend to issues via the software as the arise. Email: Proper etiquette to email correspondence and responding to requests within the first 15mins.Ensure that all support issues are dealth with within 24 hours. Negligence due to bank or management shall not count against the receiver.",
+     "w": 5.0
+    },
+    {
+     "grp": "Supervision/ Training",
+     "text": "Ability to lead team with little to no interference from line manager or management. Ability to create ideas that would lead to smart work. Team work: Ability to encourage team spirit and unity. Delegation: Ability to delegate accordingly. Training: Ability to train Team members on repairs of Newly introduce terminals.",
+     "w": 5.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "1. 95% of compliance to Internal Business Processes Weekly & monthly report on department - showing targets achieved. 2. Make sure that all reports are updated to drive monthly management reports.Quality of support and feedback to line manager. Any default equals zero score.",
+     "w": 5.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Follows through with the procedures/processes for day-to-day activites",
+     "w": 5.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Ability to think outside the box to get this done, regardless of set procedures(Strategy of getting Faulty terminals from the bank or other Clients e.g Momo)",
+     "w": 5.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Contributes to the team work and contributes in ensuring the process are reviewed to meet the current realities of the job.(examples of events)",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Repair"
+  },
+  {
+   "name": "Shoprite - Support Engineers",
+   "kpi": [
+    {
+     "grp": "Finance",
+     "text": "Increase the weekly transaction by 30% within three months. This can be on a monthly basis review.",
+     "w": 25.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Onboard at least Five(4) New Viable merchants to NETOPs portfolio every month within the period under review",
+     "w": 10.0
+    },
+    {
+     "grp": "Customer Satisfaction",
+     "text": "Satisfied Client / Stakeholders: Zero customer complaints, and degree of Customer satisfaction - support services fullfillment and overall services fulffilment delivery.Ensure Terminals at the shoprite outlet are up and running.",
+     "w": 10.0
+    },
+    {
+     "grp": "Customer Satisfaction",
+     "text": "Prompt issues resolution: On-time support fullfillment delivery, Quality of support, Response time to problems raised and adherence to customer service level agreements. No negative feedback from location managers, or project loss due to poor response time, survey errors, poor support execution or poor project execution e.t.c",
+     "w": 10.0
+    },
+    {
+     "grp": "Customer Satisfaction",
+     "text": "Proactiveness: Immediate escalation of issued observed or reported. Does not wait for the Managers at location to report issues to the head office.",
+     "w": 15.0
+    },
+    {
+     "grp": "Attendance",
+     "text": "Must have at least 95% attendance. Any absenteesim without notification and approval equals zero.",
+     "w": 10.0
+    },
+    {
+     "grp": "Attendance",
+     "text": "Has 100% attendance to ALL virtual/ physical meeting initiated by the support team for the FSE d. Ability to have a good knowledge of the INFINITI APP also to be able to update the supervisor on other VAS other competitor's Application have on Terminals upon visitation to merchant locations.",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR: Ability to navigate the software seamlessly, following the expected reuirements a. Logs in consistently on the portal b. Records no absenteesim",
+     "w": 5.0
+    },
+    {
+     "grp": "REPORTING",
+     "text": "100% of compliance to Internal Business Processes. Daily report to the support backend office , I.e Test transaction Receipts(TTR) are shared with the Backend office . TTR upon resumption time, Mid day and closing hour before leaving the shoprite outlet. Ensure that all support issues are dealt with within 24 hours.",
+     "w": 10.0
+    }
+   ],
+   "compOverride": {
+    "26": "Actively seeks to understand customers to provide tailored solutions? -Ability to retain customer with ideas and knowledge on product offering"
+   },
+   "notes": [],
+   "unit": "Support"
+  },
+  {
+   "name": "Support Specialist",
+   "kpi": [
+    {
+     "grp": "Finance",
+     "text": "Increase the number of terminals assigned to NETOP by 60% within the next 3 months equals full score. If you can increase by 30% of terminals assigned to NETOP equals half of the score any increase below 30% equals zero score. Negligence due to business or management shall not count against the receiver.",
+     "w": 15.0
+    },
+    {
+     "grp": "Customercentric",
+     "text": "Satisfied Client / Stakeholders: Zero customer complaints, and degree of Customer satisfaction - support services fullfillment and overall services fulffilment delivery.Drive office/FSOs target based on approved duties. Any default equals zero.",
+     "w": 15.0
+    },
+    {
+     "grp": "Customercentric",
+     "text": "Provide Quality Service / SLA: Maximum of 12 working hours on-time support fullfillment delivery, Quality of support, Response time to problems tickets and logs, and adherence to customer service level agreements , No repeat JOBs, No project Unpreparedness that will COST us during project delivery.",
+     "w": 15.0
+    },
+    {
+     "grp": "Customercentric",
+     "text": "Bank Visitation: Visits banks under supervison for feedback (Report as evidence)",
+     "w": 5.0
+    },
+    {
+     "grp": "Customercentric",
+     "text": "Zero complaints from FSOs on staff performance",
+     "w": 5.0
+    },
+    {
+     "grp": "Customercentric",
+     "text": "Bank's Retention: No customer Blacklisting, back charge or project loss due to poor response time, survey errors, poor support execution or poor project execution e.t.c. Any default equals zero score.",
+     "w": 10.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Zoho Software: Navigation of software and ability to swifty attend to issues via the software as the arise. Email: Proper etiquette to email correspondence and responding to requests within the first 15mins.Ensure that all support issues are dealth with within 24 hours. Negligence due to bank or management shall not count against the receiver.",
+     "w": 10.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Jira Project Software: Makes use of the software",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR: Ability to navigate the software seamlessly, following the expected requirements a. Logs in consistently on the portal b.Clocks In & Out while physical at the office c. Records no Absenteesim",
+     "w": 5.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "1. 100% of compliance to Internal Business Processes Weekly & monthly report on department - showing targets achieved. 2. Make sure that all reports are updated to drive monthly management reports.Quality of support and feedback to line manager. Any default equals zero score.",
+     "w": 5.0
+    },
+    {
+     "grp": "Department Process",
+     "text": "Follows through with the procedures for day-to-day activites",
+     "w": 2.5
+    },
+    {
+     "grp": "Department Process",
+     "text": "Ability to think outside the box to get this done, regardless of set procedures. (Evidence of initiatives taken to be provided)",
+     "w": 2.5
+    },
+    {
+     "grp": "Department Process",
+     "text": "Contributes to the team work and contributes in ensuring the process are reviewed to meet the current realities of the job.(Ensuring the banks respond to all support report shared with them and resolving the bank related issues)",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Support"
+  },
+  {
+   "name": "Support Specialist Team Lead",
+   "kpi": [
+    {
+     "grp": "Finance",
+     "text": "Allocation: Get each bank to allocate at least 30% of their monthly deployed terminals to NETOP.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Top transacting: Ensure NETOP transacting terminals increase transacting value by 10% every month. If you can increase monthly volume and value by 5% of terminals assigned to NETOP equals half of the score.Any increase below 5% equals zero score.",
+     "w": 10.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal Owner: Ensures that non performing terminals owned by NETOP are retrieved and allocated to another viable merchants in the region. Maximum of three months for a terminal to be non-performing.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Inactive terminals conversion: Minimum of 20% inactive terminals per bank on a monthly basis. Failure to keep to this for two consecutive months equals zero.",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Revenue Growth: Met year-over-year revenue growth attributed to new merchant acquisitions. (Target: Growth must tally with the industry and bank)",
+     "w": 5.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal purchase: Number of terminals sold per quarter and year (Target: 50% of what merchants are purchasing within your region for the period in review)",
+     "w": 4.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Customization: Ensure a percentage increase in new customizations. At least one per month.",
+     "w": 3.0
+    },
+    {
+     "grp": "Finance",
+     "text": "Terminal Repairs: Brings in at least 50% of each banks repairs for the year. Get FSOs to identify and report faulty terminals for banks approval",
+     "w": 3.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Customer Retention Rate: Percentage of customers/terminals retained over a specific period. Must be 100% retention every month.",
+     "w": 3.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Churn Rate: Percentage of customers lost during a specific timeframe. (Not more than zero)",
+     "w": 2.0
+    },
+    {
+     "grp": "Retention Strategies",
+     "text": "Introduced new strategies for customer retention, with evidence of strategy implemented and results obtained at the region",
+     "w": 5.0
+    },
+    {
+     "grp": "Service Quality Standards",
+     "text": "Ensures service requests are met within the defined SLA timeframe. This is particularly the monitoring and resolution of feedback provided by FSOs within the Region.",
+     "w": 5.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Zoho Software: Navigation of software and ability to swifty attend to issues via the software as the arise. Jira App: Makes use of the functunalities of the software within the team.",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "WebHR and IVMS: Ability to comply with user expectation. Ensure to Clock In & Out while physical at the office",
+     "w": 3.0
+    },
+    {
+     "grp": "Technology",
+     "text": "Email: Proper etiquette to email correspondence and responding to requests within the first 15mins.",
+     "w": 3.0
+    },
+    {
+     "grp": "Merchant Outreach and recruitment",
+     "text": "Number of New Merchants Onboarded: Total count of new merchants successfully added to the network within a specific period. (Target: At least 30% of banks deployment within the period in review)",
+     "w": 5.0
+    },
+    {
+     "grp": "Merchant Outreach and recruitment",
+     "text": "Recruits at least five new merchants without the intervention of bank or management. New merchants must be high transacting.",
+     "w": 5.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "Ensures the monthly and quarterly meetings are scheduled and attended, with reports as evidence.",
+     "w": 3.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "All banks must be visited at least twice a month. Weekly Business visitation within the region to be submitted to DA",
+     "w": 5.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "Percentage of customer inquiries resolved on the first contact. 90% achievement of targets set for/by the department.",
+     "w": 3.0
+    },
+    {
+     "grp": "Partnership Development",
+     "text": "Provides prompt feedback on merchant and banks issues(and any other issues as assigned) to management and follows through on expected resolutions.This report must be done within 12hours of visitation.",
+     "w": 4.0
+    },
+    {
+     "grp": "Team Work and Development",
+     "text": "Ability to lead team with little to no interference from line manager or management. Ability to create ideas that would lead to smart work. Team work: Ability to encourage team spirit and unity.",
+     "w": 3.0
+    },
+    {
+     "grp": "Team Work and Development",
+     "text": "Delegation: Ability to delegate accordingly.",
+     "w": 3.0
+    },
+    {
+     "grp": "Reporting",
+     "text": "Weekly & monthly report on department - showing targets achieved. Ensure that all support issues are dealth with within 24 hours",
+     "w": 5.0
+    }
+   ],
+   "compOverride": {},
+   "notes": [],
+   "unit": "Support"
+  }
+ ]
+}

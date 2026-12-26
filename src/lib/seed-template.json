@@ -1,0 +1,267 @@
+{
+ "kpi": [
+  {
+   "grp": "Prompt setup and Response",
+   "text": "Ensure each bank configuration is closed within 24hours, and issues not closed are documented and sent to banks with reasons why they are pending.",
+   "w": 15.0
+  },
+  {
+   "grp": "Customer/ FSOs Satisfaction",
+   "text": "Bank's Retention: No customer Blacklisting, back charge or project loss due to poor response time, survey errors, poor support execution or poor project execution e.t.c.",
+   "w": 5.0
+  },
+  {
+   "grp": "Customer/ FSOs Satisfaction",
+   "text": "No repeat JOBs, No project Unpreparedness that will COST us during project delivery. Ensures there are no poor resolutions, missing SLA targets & customer dissatisfaction.",
+   "w": 10.0
+  },
+  {
+   "grp": "Customer/ FSOs Satisfaction",
+   "text": "Quick response to FSOs configuration related request on our Platforms",
+   "w": 5.0
+  },
+  {
+   "grp": "Customer/ FSOs Satisfaction",
+   "text": "Ensuring the effectiveness in ensuring all terminals carry the latest application binary.",
+   "w": 6.0
+  },
+  {
+   "grp": "Customer/ FSOs Satisfaction",
+   "text": "Satisfied Client / Stakeholders/ Fsos: Zero customer complaints, and degree of Customer satisfaction - support services fulfillment and overall services fulfilment delivery.",
+   "w": 8.0
+  },
+  {
+   "grp": "Customer/ FSOs Satisfaction",
+   "text": "Provide Quality Service / SLA: On-time and quick support response to bank requests. Providing fullfillment in delivery, and high quality support.",
+   "w": 8.0
+  },
+  {
+   "grp": "Diagonosis/Configuration",
+   "text": "Testing of NETOP application before deploying new binary to confirm it conforms with the test scripts",
+   "w": 8.0
+  },
+  {
+   "grp": "Diagonosis/Configuration",
+   "text": "Reports abnormalities a new binary introduces to a terminal without delay.",
+   "w": 5.0
+  },
+  {
+   "grp": "Diagonosis/Configuration",
+   "text": "Ensures there are NO escalations from the Banks on configuration related issues raised on platforms we shared with the Banks (Whatsapp and Telegram platforms)",
+   "w": 10.0
+  },
+  {
+   "grp": "Technology",
+   "text": "WebHR/IVMS: Ability to navigate the software seamlessly, following the expected requirements a. Logs in consistently on the portal b.Clocks In & Out while physical at the office c. Records no absenteesim",
+   "w": 5.0
+  },
+  {
+   "grp": "Technology",
+   "text": "Jira Software: Makes use of the Jira software for projects.",
+   "w": 4.0
+  },
+  {
+   "grp": "Technology",
+   "text": "Zoho Software: Navigation of software , ability to swifty attend to issues via the software as the arise and to ensure closure. Email: Proper etiquette to email correspondence and responding to requests within the first 15mins. Ensure that all support issues are dealt with within 24 hours. Negligence due to bank or management shall not count against the receiver.",
+   "w": 4.0
+  },
+  {
+   "grp": "Reporting",
+   "text": "1. 95% of compliance to Internal Business Processes Weekly & monthly report on department - showing targets achieved. 2. Make sure that all reports are updated to drive monthly management reports.Quality of support and feedback to line manager. Any default equals zero score.",
+   "w": 7.0
+  },
+  {
+   "grp": "Department Process",
+   "text": "Follows through with the procedures/processes for day-to-day activites",
+   "w": 5.0
+  },
+  {
+   "grp": "Department Process",
+   "text": "Ability to think outside the box to get this done, regardless of set procedures(examples of task to be given)",
+   "w": 5.0
+  },
+  {
+   "grp": "Department Process",
+   "text": "Contributes to the team work and contributes in ensuring the process are reviewed to meet the current realities of the job.(examples of events)",
+   "w": 5.0
+  }
+ ],
+ "comp": [
+  {
+   "grp": "Passion for Excellence",
+   "text": "Follows through on assigned tasks to ensure conclusion of same"
+  },
+  {
+   "grp": "Passion for Excellence",
+   "text": "Wants to improve/rework a previous draft/proposal/task done to supercede own performance"
+  },
+  {
+   "grp": "Passion for Excellence",
+   "text": "Pays attention to details and monitors the work to ensure quality standards and thoroughness"
+  },
+  {
+   "grp": "Passion for Excellence",
+   "text": "Displays a high level of effort and commitment towards completing assignments in a timely manner"
+  },
+  {
+   "grp": "Passion for Excellence",
+   "text": "Takes ownership of own projects"
+  },
+  {
+   "grp": "Passion for Excellence",
+   "text": "Speaks and works with manager to set and deliver high standards and well defined realistic goals for themselves"
+  },
+  {
+   "grp": "Communication",
+   "text": "Seeks to ensure understanding of communication given"
+  },
+  {
+   "grp": "Communication",
+   "text": "Justifies their points of view as a means to persuade rather than force solutions"
+  },
+  {
+   "grp": "Communication",
+   "text": "Offers positive and constructive feedback"
+  },
+  {
+   "grp": "Communication",
+   "text": "Conveys meanings and intentions in a clear and easily understandable manner"
+  },
+  {
+   "grp": "Communication",
+   "text": "Demonstrates competence in presenting information with confidence and clarity to both internal and external audiences"
+  },
+  {
+   "grp": "Communication",
+   "text": "Is able to communicate calmly and seek out help in stressful situations"
+  },
+  {
+   "grp": "Ethics/Values",
+   "text": "Does not compromise NETOP's interests for personal gain - is honest, sincere and trustworthy in all business dealings"
+  },
+  {
+   "grp": "Ethics/Values",
+   "text": "Protects the integrity of all documents by not falsifying them"
+  },
+  {
+   "grp": "Ethics/Values",
+   "text": "Never demands, extorts , offers or receives bribes for any reason whatsoever"
+  },
+  {
+   "grp": "Ethics/Values",
+   "text": "Does not disclose NETOP's confidential information"
+  },
+  {
+   "grp": "Ethics/Values",
+   "text": "Keeps the organization\u2019s interest at the forefront of own decision making and actions"
+  },
+  {
+   "grp": "Self Management",
+   "text": "Manages own time in order to meet timed commitments - arrives timely to events, meetings, etc"
+  },
+  {
+   "grp": "Self Management",
+   "text": "Is reliable and dependable in carrying out assigned tasks"
+  },
+  {
+   "grp": "Self Management",
+   "text": "Makes timely and informed decisions that affect one\u2019s own working environment"
+  },
+  {
+   "grp": "Self Management",
+   "text": "Maintains effective performance under pressure"
+  },
+  {
+   "grp": "Team work",
+   "text": "Makes an effort to include everyone"
+  },
+  {
+   "grp": "Team work",
+   "text": "Shares information as appropriate"
+  },
+  {
+   "grp": "Team work",
+   "text": "Contributes to a united team spirit"
+  },
+  {
+   "grp": "Team work",
+   "text": "Goes out of own way to assist other team members"
+  },
+  {
+   "grp": "Team work",
+   "text": "Shares responsibility for the team\u2019s mishaps"
+  },
+  {
+   "grp": "Service Delivery",
+   "text": "Actively seeks to understand customers to provide tailored solutions"
+  },
+  {
+   "grp": "Service Delivery",
+   "text": "Follows through on customer's enquiries, requests or complaints and promptly gives feedback to the customer"
+  },
+  {
+   "grp": "Service Delivery",
+   "text": "Identifies and takes advantage of opportunities to make positive impressions on the customer"
+  },
+  {
+   "grp": "Service Delivery",
+   "text": "Recommends changes that will improve service efficiency to existing service delivery systems"
+  },
+  {
+   "grp": "Technical Development",
+   "text": "Makes the effort of keeping self up-to-date with recent changes in their particular field? Understanding of basic industry rules and interaction between the different entities-Switches,Telcos,PTSP's,Banks"
+  },
+  {
+   "grp": "Technical Development",
+   "text": "Displays very good knowledge of trends and dynamics of players, products and regulations within own industry."
+  },
+  {
+   "grp": "Problem Solving",
+   "text": "Resolves simple work issues with little or no assistance."
+  },
+  {
+   "grp": "Problem Solving",
+   "text": "Can select appropriate tools and methods to resolve problems."
+  },
+  {
+   "grp": "Problem Solving",
+   "text": "Resolves most technical issues with colleagues and customers."
+  },
+  {
+   "grp": "Problem Solving",
+   "text": "Develops recommendations for prevention of problem occurrence."
+  },
+  {
+   "grp": "Planning & Organization",
+   "text": "Demonstrates ability to develop a realistic work plan associated with own work."
+  },
+  {
+   "grp": "Planning & Organization",
+   "text": "Demonstrates ability to co-ordinate basic resources or tasks."
+  },
+  {
+   "grp": "Planning & Organization",
+   "text": "Estimates and allocates adequate time and resources for the proper execution of a plan."
+  },
+  {
+   "grp": "Planning & Organization",
+   "text": "Can effectively handle several challenging problems or tasks at once."
+  },
+  {
+   "grp": "Proactivity",
+   "text": "Organizes work, sets priorities in order to determine the sequence of activities needed to achieve goals"
+  },
+  {
+   "grp": "Proactivity",
+   "text": "Makes efforts to step out of their comfort zone"
+  },
+  {
+   "grp": "Proactivity",
+   "text": "Achieves goals beyond job requirements"
+  },
+  {
+   "grp": "Proactivity",
+   "text": "Sets challenging yet achievable goals for self"
+  }
+ ]
+}
