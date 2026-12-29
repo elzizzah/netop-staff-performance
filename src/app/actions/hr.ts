@@ -120,6 +120,7 @@ export async function saveStaff(fd: FormData) {
       newSid = sid;
     }
     const confirmGuess = fd.get('confirm_guess') === 'on';
+    await q('UPDATE staff SET co_reviewer_id=$2, dotted_line_id=$3, director_id=$4 WHERE id=$1', [id, ref('co_reviewer_id'), ref('dotted_line_id'), ref('director_id')]);
     await q(`UPDATE staff SET name=$2, region=$3, unit=$4, job_title=$5, email=$6, joined=$7, first_line_id=$8, second_line_id=$9, template_id=$10, active=$11,
              staff_id=$12, provisional=CASE WHEN $12 LIKE 'NET-%' THEN provisional ELSE FALSE END, id_guess=CASE WHEN $13 AND id_guess=1 THEN 0 ELSE id_guess END WHERE id=$1`,
       [id, ...vals, newSid, confirmGuess]);
@@ -130,6 +131,7 @@ export async function saveStaff(fd: FormData) {
     if (await one('SELECT 1 FROM staff WHERE staff_id=$1 UNION SELECT 1 FROM staff_ids WHERE sid=$1', [sid])) go('/hr/staff/new', undefined, `Staff ID ${sid} is already used.`);
     const r = await one<{ id: number }>(`INSERT INTO staff(name,region,unit,job_title,email,joined,first_line_id,second_line_id,template_id,active,staff_id,provisional)
       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,FALSE) RETURNING id`, [...vals, sid]);
+    await q('UPDATE staff SET co_reviewer_id=$2, dotted_line_id=$3, director_id=$4 WHERE id=$1', [r!.id, int(fd, 'co_reviewer_id'), int(fd, 'dotted_line_id'), int(fd, 'director_id')]);
     await audit('hr_manager', 'staff_added', `${sid} ${name}`);
     go(`/hr/staff/${r!.id}`, 'Employee added.');
   }
@@ -196,10 +198,13 @@ export async function uploadDirectory(fd: FormData) {
   const f = await fileBuf(fd);
   let rows: ReturnType<typeof parseDirectory> = [];
   try { rows = f ? parseDirectory(f.buf) : []; } catch { rows = []; }
-  if (!rows.length) go('/hr/manage', undefined, 'No rows found. The sheet needs a "Staff ID" column (see the template).');
-  const r = await importDirectory(rows);
-  await audit('hr_manager', 'directory_import', `${r.updated} updated, ${r.missing.length} not found`);
-  go('/hr/manage', `${r.updated} staff updated.${r.missing.length ? ` Staff IDs not found: ${r.missing.slice(0, 15).join(', ')}${r.missing.length > 15 ? '…' : ''}.` : ''}${r.unclear.length ? ` Managers not recognised (check spelling, or use the Staff ID): ${r.unclear.slice(0, 10).join(', ')}${r.unclear.length > 10 ? '…' : ''}.` : ''}`);
+  if (!rows.length) go('/hr/manage', undefined, 'No rows found. The sheet needs a "Staff ID" or "Employee Name" column (the pre-filled list or HR\'s headcount report).');
+  const r = await importDirectory(rows, { addMissing: fd.get('add_missing') === 'on' });
+  // the full report is kept for the Manage page (too long for a message)
+  await q("INSERT INTO settings(key,value) VALUES('directory_report',$1) ON CONFLICT (key) DO UPDATE SET value=excluded.value",
+    [JSON.stringify({ at: new Date().toISOString(), ...r })]);
+  await audit('hr_manager', 'directory_import', `${r.updated} updated, ${r.added} added, ${r.missing.length} not found`);
+  go('/hr/manage', `${r.updated} staff updated${r.added ? `, ${r.added} added with a provisional Staff ID` : ''}. See the import report below for anything to check.`);
 }
 
 // ---------- settings ----------
@@ -364,4 +369,21 @@ export async function saveFormAssignments(fd: FormData) {
   }
   await audit('hr_manager', 'forms_assigned', `${changed} staff`);
   go('/hr/templates?tab=who', `${changed} change(s) saved.`);
+}
+
+// ---------- approvals and joint reviews ----------
+export async function saveApprovals(fd: FormData) {
+  await requireHR();
+  const mode = str(fd, 'signoff');
+  await setSetting('signoff', (['none', 'hr', 'hr+director'].includes(mode) ? mode : 'hr+director') as 'none' | 'hr' | 'hr+director');
+  const hs = int(fd, 'headOfSupport');
+  await setSetting('headOfSupport', hs || null);
+  let n = 0;
+  if (hs && fd.get('apply_fso') === 'on') {
+    // FSO handshake: the regional manager rates, the Head of Support agrees, the Operations Manager reviews
+    n = (await q(`UPDATE staff SET co_reviewer_id=$1 WHERE active AND id<>$1 AND first_line_id IS DISTINCT FROM $1
+                   AND (job_title ILIKE '%field support%' OR job_title ILIKE '%fso%') RETURNING id`, [hs])).length;
+  }
+  await audit('hr_manager', 'approvals_saved', `${mode}; head of support ${hs || '-'}; ${n} FSOs`);
+  go('/hr/manage', `Saved.${n ? ` ${n} FSOs now have the Head of Support as joint reviewer.` : ''}`);
 }

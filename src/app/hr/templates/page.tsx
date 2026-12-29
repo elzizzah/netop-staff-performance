@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { requireHR } from '@/lib/auth';
 import { q, one } from '@/lib/db';
 import { BEHAVIOUR_SCALE, KPI_SCORES } from '@/lib/rules';
+import TableSearch from '@/components/TableSearch';
 import { Shell, Head, Tag, Flash, Kpi } from '@/components/ui';
 import WeightTotal from '@/components/WeightTotal';
 import { resolveForms, formProblems } from '@/lib/forms';
@@ -143,13 +144,14 @@ export default async function Templates({ searchParams }: { searchParams: Promis
         <Kpi v={list.filter((f) => !okW(f.w)).length} label="Forms to fix" tone={list.some((f) => !okW(f.w)) ? 'bad' : 'ok'} />
         <Kpi v={none.length} label="Staff with no form" tone={none.length ? 'bad' : 'ok'} />
       </div>
+      <div className="between"><span /><TableSearch scope="page" placeholder="Search forms (job role or unit)" /></div>
       <nav className="tabs" aria-label="Filter by unit">
         <a href="/hr/templates" className={!unit ? 'on' : ''}>All units</a>
         {units.map((u) => <a key={u} href={`/hr/templates?unit=${encodeURIComponent(u)}`} className={u === unit ? 'on' : ''}>{u} ({list.filter((f) => (f.unit || 'No unit yet') === u).length})</a>)}
       </nav>
       {units.filter((u) => !unit || u === unit).map((u) => {
         const forms = shown.filter((f) => (f.unit || 'No unit yet') === u);
-        return <section key={u} className="card">
+        return <section key={u} className="card" data-search-group>
           <div className="between"><h2>{u}</h2><Link className="btn o sm" href={`/hr/templates?new=1&unit=${encodeURIComponent(u === 'No unit yet' ? '' : u)}`}>＋ Add a form to {u}</Link></div>
           <div className="tw"><table className="t" style={{ marginTop: 10 }}>
             <thead><tr><th>Job role (form)</th><th>KPIs</th><th>Weights</th><th>Staff using it</th><th /></tr></thead>
@@ -207,7 +209,7 @@ async function WhoGetsWhich({ session, sp, tabs, list, def, choices, bad }: {
             <a className="btn o sm" href="/hr/templates?tab=who&show=attention">Needs a look ({count('none') + count('default')})</a>
           </div>
         </div>
-        <p className="small muted">“Auto” follows the job title, so it updates by itself when a job title changes. Choose a form only for exceptions.</p>
+        <div className="between"><p className="small muted" style={{ margin: 0 }}>“Auto” follows the job title, so it updates by itself when a job title changes. Choose a form only for exceptions.</p><TableSearch placeholder="Search name, job title, form" /></div>
         <div className="tw"><table className="t">
           <thead><tr><th>Staff</th><th>Job title</th><th>Region</th><th>Form</th><th>How</th></tr></thead>
           <tbody>{rows.map((c) => (

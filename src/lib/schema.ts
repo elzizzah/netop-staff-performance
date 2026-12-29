@@ -159,4 +159,27 @@ CREATE INDEX IF NOT EXISTS idx_appr_cycle ON appraisals(cycle_id);
 CREATE INDEX IF NOT EXISTS idx_appr_first ON appraisals(first_line_id);
 CREATE INDEX IF NOT EXISTS idx_appr_second ON appraisals(second_line_id);
 CREATE INDEX IF NOT EXISTS idx_login_fail ON login_fail(key, ts);
+-- reporting lines beyond first/second-line (HR feedback, Dec 2026)
+ALTER TABLE staff ADD COLUMN IF NOT EXISTS co_reviewer_id INTEGER REFERENCES staff(id);   -- joint reviewer who must agree the first-line rating (e.g. Head of Support for FSOs)
+ALTER TABLE staff ADD COLUMN IF NOT EXISTS dotted_line_id INTEGER REFERENCES staff(id);   -- dotted-line manager: sees the appraisal and gives input
+ALTER TABLE staff ADD COLUMN IF NOT EXISTS director_id INTEGER REFERENCES staff(id);      -- line director: signs off after HR
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS co_reviewer_id INTEGER REFERENCES staff(id);
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS dotted_line_id INTEGER REFERENCES staff(id);
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS director_id INTEGER REFERENCES staff(id);
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS co_note TEXT;
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS co_agreed_at TIMESTAMPTZ;
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS co_returned TEXT;
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS dotted_note TEXT;
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS dotted_at TIMESTAMPTZ;
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS managers_done_at TIMESTAMPTZ;
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS hr_signoff_at TIMESTAMPTZ;
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS hr_signoff_note TEXT;
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS dir_signoff_at TIMESTAMPTZ;
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS dir_signoff_by TEXT;
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS dir_signoff_note TEXT;
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS signoff_returned TEXT;
+ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS own_aspects TEXT;
+CREATE INDEX IF NOT EXISTS idx_appr_state ON appraisals(state);
+-- Admin and Human Resources are separate units (only changes forms still on the old combined name)
+UPDATE templates SET unit = CASE WHEN lower(name) LIKE 'human resources%' THEN 'Human Resources' ELSE 'Admin' END WHERE unit = 'Admin & HR';
 `;

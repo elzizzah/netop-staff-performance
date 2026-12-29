@@ -245,42 +245,130 @@ export async function importLegacyDb(buf: Buffer) {
 }
 
 // ---------- staff directory (emails, units, managers) ----------
-export function parseDirectory(buf: Buffer) {
-  const wb = XLSX.read(buf, { type: 'buffer' });
-  const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets[wb.SheetNames[0]], { defval: null });
-  const pick = (r: Record<string, unknown>, ...names: string[]) => {
-    const k = Object.keys(r).find((key) => names.some((n) => key.toLowerCase().replace(/[^a-z]/g, '') === n));
-    return k ? clean(r[k]) : null;
+// Reads either the portal's own staff list (Staff ID, Email, Unit, Job title, managers…) or HR's headcount report
+// (Employee Name, Designation, Department, Location, Supervisor/Team Lead, Line Manager, Line Director, Email Address, Joining Date).
+export type DirRow = {
+  staff_id: string; name: string | null; email: string | null; unit: string | null; job_title: string | null; joined: string | null; location: string | null;
+  first: { id: string; name: string | null }; second: { id: string; name: string | null }; co: { id: string; name: string | null };
+  dotted: { id: string; name: string | null }; director: { id: string; name: string | null };
+};
+const NONE = /^(na|n\/a|nil|none|-+)$/i;
+const person = (v: string | null) => (v && !NONE.test(v.trim()) ? v.trim() : null);
+
+export function parseDirectory(buf: Buffer): DirRow[] {
+  const wb = XLSX.read(buf, { type: 'buffer', cellDates: true });
+  const grid = XLSX.utils.sheet_to_json<unknown[]>(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: null, raw: false, dateNF: 'yyyy-mm-dd' });
+  const key = (v: unknown) => String(v ?? '').toLowerCase().replace(/[^a-z]/g, '');
+  const hdr = grid.findIndex((r) => r.some((c) => ['staffid', 'employeename', 'fullname'].includes(key(c))));
+  if (hdr < 0) return [];
+  const H = grid[hdr].map(key);
+  const col = (...names: string[]) => H.findIndex((h) => names.includes(h));
+  const at = (r: unknown[], i: number) => (i >= 0 ? clean(r[i]) : null);
+  const c = {
+    sid: col('staffid', 'id'), name: col('fullname', 'employeename', 'name'), email: col('email', 'emailaddress'), unit: col('unit', 'department'),
+    title: col('jobtitle', 'title', 'designation', 'role'), joined: col('datejoined', 'joined', 'joiningdate'), loc: col('location', 'region'),
+    f1: col('firstlinestaffid', 'firstline'), f1n: col('firstlinename', 'firstlinemanager'), s2: col('secondlinestaffid', 'secondline'), s2n: col('secondlinename', 'secondlinemanager'),
+    co: col('jointreviewerstaffid', 'jointreviewer'), con: col('jointreviewername'), dl: col('dottedlinestaffid', 'dottedline'), dln: col('dottedlinename', 'dottedlinemanager'),
+    dir: col('linedirectorstaffid'), dirn: col('linedirector', 'linedirectorname', 'director'),
+    sup: col('supervisorteamlead', 'supervisor', 'teamlead'), lm: col('linemanager', 'linemanagername'),
   };
-  return rows.map((r) => ({
-    staff_id: normId(pick(r, 'staffid', 'id') || ''), email: pick(r, 'email', 'emailaddress'), unit: pick(r, 'unit', 'department'),
-    job_title: pick(r, 'jobtitle', 'title', 'role'), first_line: normId(pick(r, 'firstlinestaffid', 'firstline', 'linemanagerstaffid', 'linemanager') || ''),
-    second_line: normId(pick(r, 'secondlinestaffid', 'secondline') || ''), joined: pick(r, 'datejoined', 'joined'),
-    first_line_name: pick(r, 'firstlinename', 'linemanagername', 'firstlinemanager'), second_line_name: pick(r, 'secondlinename', 'secondlinemanager'),
-  })).filter((r) => r.staff_id);
+  const out: DirRow[] = [];
+  for (const r of grid.slice(hdr + 1)) {
+    const sid = normId(at(r, c.sid) || '');
+    const name = at(r, c.name);
+    if (!sid && !name) continue;
+    const row: DirRow = {
+      staff_id: sid, name, email: at(r, c.email), unit: at(r, c.unit), job_title: at(r, c.title), joined: isoDate(at(r, c.joined)), location: at(r, c.loc),
+      first: { id: normId(at(r, c.f1) || ''), name: person(at(r, c.f1n)) }, second: { id: normId(at(r, c.s2) || ''), name: person(at(r, c.s2n)) },
+      co: { id: normId(at(r, c.co) || ''), name: person(at(r, c.con)) }, dotted: { id: normId(at(r, c.dl) || ''), name: person(at(r, c.dln)) },
+      director: { id: normId(at(r, c.dir) || ''), name: person(at(r, c.dirn)) },
+    };
+    // HR headcount: Supervisor/Team Lead → Line Manager → Line Director. "A/B" as line manager = A, with B on a dotted line.
+    if (c.sup >= 0 || c.lm >= 0) {
+      const sup = person(at(r, c.sup));
+      const [lm, dotted] = (person(at(r, c.lm)) || '').split('/').map((x) => person(x));
+      const dir = row.director.name;
+      const self = (n: string | null | undefined) => !!n && !!name && norm(n) === norm(name);
+      const chain = [sup, lm, dir].filter((n): n is string => !!n && !self(n));
+      const uniq = chain.filter((n, i) => chain.findIndex((m) => norm(m) === norm(n)) === i);
+      row.first.name ||= uniq[0] ?? null;
+      row.second.name ||= uniq[1] ?? null;
+      if (dotted) row.dotted.name ||= dotted;
+      if (dir && self(dir)) row.director.name = null;
+    }
+    out.push(row);
+  }
+  return out;
 }
-export async function importDirectory(rows: ReturnType<typeof parseDirectory>) {
+function isoDate(v: string | null) {
+  if (!v) return null;
+  if (/^\d{4}-\d{2}-\d{2}/.test(v)) return v.slice(0, 10);
+  const d = new Date(v);
+  return isNaN(+d) ? v : new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10);
+}
+const STATE_REGION: [RegExp, string][] = [
+  [/lagos/i, 'Lagos'], [/oyo|ogun|osun|ondo|ekiti|kwara|ibadan/i, 'South-West'],
+  [/port.?harcourt|rivers|delta|edo|imo|enugu|ebonyi|anambra|abia|calabar|cross|bayelsa|akwa/i, 'South-South & South-East'],
+  [/abuja|fct|niger|adamawa|bauchi|benue|borno|kano|jos|plateau|kogi|katsina|kaduna|gombe|nasarawa|sokoto|kebbi|zamfara|jigawa|yobe|taraba/i, 'North'],
+];
+const regionOf = (loc: string | null) => STATE_REGION.find(([re]) => re.test(loc || ''))?.[1] ?? 'Head Office';
+
+export async function importDirectory(rows: DirRow[], opts: { addMissing?: boolean } = {}) {
   const idOf = async (sid: string) => (sid ? (await one<{ id: number }>('SELECT id FROM staff WHERE staff_id=$1 UNION SELECT staff_pk AS id FROM staff_ids WHERE sid=$1', [sid]))?.id ?? null : null);
-  // a manager can also be given by full name (when HR does not know their Staff ID)
-  const everyone = await q<{ id: number; name: string }>('SELECT id, name FROM staff WHERE active');
-  const byName = new Map<string, number | null>();
-  for (const p of everyone) { const k = norm(p.name); byName.set(k, byName.has(k) ? null : p.id); } // null = two people share the name
-  const unclear = new Set<string>();
-  const manager = async (sid: string, name: string | null) => {
-    const byId = await idOf(sid);
-    if (byId || !name) return byId;
-    const id = byName.get(norm(name));
-    if (!id) unclear.add(name);
-    return id ?? null;
+  const everyone = await q<{ id: number; name: string; job_title: string | null }>('SELECT id, name, job_title FROM staff WHERE active');
+  // a person by name: exact (any word order), else a clear best fuzzy match (spelling slips like "Micahel")
+  const byName = (name: string): { id: number; fuzzy: string | null } | null => {
+    const k = norm(name);
+    const exact = everyone.filter((p) => norm(p.name) === k);
+    if (exact.length === 1) return { id: exact[0].id, fuzzy: null };
+    if (exact.length > 1) return null;
+    const sc = everyone.map((p) => ({ p, s: sim(name, p.name) })).sort((x, y) => y.s - x.s);
+    if (sc[0] && sc[0].s >= 0.9 && sc[0].s - (sc[1]?.s ?? 0) >= 0.1) return { id: sc[0].p.id, fuzzy: sc[0].p.name };
+    // a surname alone ("Bello") → the only manager-level person with it
+    const t = tok(name);
+    if (t.length === 1) {
+      const m = everyone.filter((p) => tok(p.name).includes(t[0]) && /manager|director|head|lead|chief/i.test(p.job_title || ''));
+      if (m.length === 1) return { id: m[0].id, fuzzy: m[0].name };
+    }
+    return null;
   };
-  let updated = 0; const missing: string[] = [];
+  const unclear = new Set<string>(); const fuzzy: string[] = [];
+  const ref = async (r: { id: string; name: string | null }) => {
+    const byId = await idOf(r.id);
+    if (byId || !r.name) return byId;
+    const m = byName(r.name);
+    if (!m) unclear.add(r.name);
+    return m?.id ?? null;
+  };
+  let updated = 0, added = 0; const missing: string[] = [];
+  const seen = new Set<number>();
+  // first pass: find (or add) everyone, so managers listed lower down the file are known
+  const pks: (number | null)[] = [];
   for (const r of rows) {
-    const pk = await idOf(r.staff_id);
-    if (!pk) { missing.push(r.staff_id); continue; }
-    await q(`UPDATE staff SET email=COALESCE($2,email), unit=COALESCE($3,unit), job_title=COALESCE($4,job_title),
-             first_line_id=COALESCE($5,first_line_id), second_line_id=COALESCE($6,second_line_id), joined=COALESCE($7,joined) WHERE id=$1`,
-      [pk, r.email?.toLowerCase() ?? null, r.unit, r.job_title, await manager(r.first_line, r.first_line_name), await manager(r.second_line, r.second_line_name), r.joined]);
+    let pk = await idOf(r.staff_id);
+    if (!pk && r.name) {
+      const m = byName(r.name);
+      if (m && !seen.has(m.id)) { pk = m.id; if (m.fuzzy) fuzzy.push(`${r.name} → ${m.fuzzy}`); }
+    }
+    if (!pk && opts.addMissing && r.name) {
+      const sid = r.staff_id || (await nextProvisional());
+      pk = (await one<{ id: number }>("INSERT INTO staff(staff_id,name,region,active,provisional) VALUES($1,$2,$3,TRUE,$4) RETURNING id",
+        [sid, r.name.replace(/\s+/g, ' '), regionOf(r.location), !r.staff_id]))!.id;
+      everyone.push({ id: pk, name: r.name, job_title: r.job_title });
+      added++;
+    }
+    if (pk) seen.add(pk); else missing.push(r.staff_id || r.name || '?');
+    pks.push(pk);
+  }
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i], pk = pks[i];
+    if (!pk) continue;
+    const [f, s2, co, dl, di] = [await ref(r.first), await ref(r.second), await ref(r.co), await ref(r.dotted), await ref(r.director)].map((x) => (x === pk ? null : x));
+    await q(`UPDATE staff SET email=COALESCE($2,email), unit=COALESCE($3,unit), job_title=COALESCE($4,job_title), joined=COALESCE($5,joined),
+             first_line_id=COALESCE($6,first_line_id), second_line_id=COALESCE($7,second_line_id), co_reviewer_id=COALESCE($8,co_reviewer_id),
+             dotted_line_id=COALESCE($9,dotted_line_id), director_id=COALESCE($10,director_id) WHERE id=$1`,
+      [pk, r.email?.toLowerCase() || null, r.unit, r.job_title, r.joined, f, s2, co, dl, di]);
     updated++;
   }
-  return { updated, missing, unclear: [...unclear] };
+  return { updated, added, missing, unclear: [...unclear], fuzzy };
 }

@@ -137,3 +137,14 @@ See `.env.example`. Required: `SESSION_SECRET`, `HR_MANAGER_CODE`, `DIRECTOR_COD
 - Every HR action is in the **Activity log**.
 - CSV exports are protected against spreadsheet formula injection.
 - The AI feature (optional) only sends comment text — no names or Staff IDs.
+
+## HR feedback update (Dec 2026)
+
+- **Admin and Human Resources** are separate units on the forms.
+- **Joint review (FSO handshake):** set a *Joint reviewer* on a staff record (or use Manage → Approvals → "Set Head of Support as joint reviewer for all FSOs"). After the first-line manager (RM) rates, the joint reviewer (Head of Support) must agree or send it back before the employee sees it. The Operations Manager then does the second-line review.
+- **Dotted line:** set a *Dotted-line manager* on a staff record. They can add input that both managers see. Not scored.
+- **Sign-off:** after the managers finish, the form goes to the HR Manager, then the line director (or a director login). Choose the steps in Manage → Approvals. A daily email lists forms waiting.
+- **Own aspects:** employees can add up to 3 competencies in their own words, with a rating from the drop-down. Managers rate them too. Not part of the score.
+- **Search** box on every list.
+- **Headcount report import:** Manage → Staff directory accepts HR's headcount report (.xlt/.xls/.xlsx/.csv) and shows a report of names it could not match.
+- **Demo:** set `DEMO_MODE=1` on the test site only, then Manage → "Load / reset the demo team".

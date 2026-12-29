@@ -4,6 +4,7 @@ import { requireHR } from '@/lib/auth';
 import { q, one } from '@/lib/db';
 import { STATE_LABEL } from '@/lib/data';
 import { fmtDate } from '@/lib/util';
+import TableSearch from '@/components/TableSearch';
 import { Shell, Head, Tag, Flash } from '@/components/ui';
 import { publishCycle, openNow, closeNow, updateCycleDates, setStaffActive, deleteDraft, reopenAppraisal } from '@/app/actions/hr';
 
@@ -46,7 +47,7 @@ export default async function CycleDetail({ params, searchParams }: { params: Pr
       </form>
 
       {forms.length > 0 && <section className="card">
-        <h2>Forms ({forms.length})</h2>
+        <div className="between"><h2>Forms ({forms.length})</h2><TableSearch placeholder="Search name, region, manager or stage" /></div>
         <div className="tw"><table className="t"><thead><tr><th>Name</th><th>Region</th><th>First-line manager</th><th>Stage</th><th>Score</th><th></th></tr></thead>
           <tbody>{forms.map((f) => <tr key={f.id}><td><b>{f.name}</b><div className="small muted">{f.staff_id}</div></td><td>{f.region}</td><td>{f.f_name || <Tag tone="bad">Not set</Tag>}</td>
             <td><Tag tone={f.state === 'final' ? 'ok' : f.state === 'incomplete' ? 'bad' : f.state.startsWith('confirm') ? 'go' : 'p'}>{STATE_LABEL[f.state]}</Tag>{f.confirm1 === 'timeout' && <div className="small muted">moved on after 48h</div>}</td>
@@ -57,7 +58,7 @@ export default async function CycleDetail({ params, searchParams }: { params: Pr
 
       <section className="card">
         <div className="between" style={{ marginBottom: 12 }}>
-          <div><h2>Confirm staff list</h2><p className="sub" style={{ margin: 0 }}>Everyone active gets a form when the appraisal opens. Mark leavers, add new staff and check managers first.</p></div>
+          <TableSearch placeholder="Search the staff list" /><div><h2>Confirm staff list</h2><p className="sub" style={{ margin: 0 }}>Everyone active gets a form when the appraisal opens. Mark leavers, add new staff and check managers first.</p></div>
           <div className="actions"><Link className="btn o" href="/hr/manage#directory">Import from Excel</Link><Link className="btn" href="/hr/staff/new">+ Add employee</Link></div>
         </div>
         <div className="actions" style={{ marginBottom: 12 }}>

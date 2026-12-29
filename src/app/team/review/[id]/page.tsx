@@ -3,6 +3,7 @@ import GapCheck from '@/components/GapCheck';
 import { notFound } from 'next/navigation';
 import { requireStaff } from '@/lib/auth';
 import { getAppraisal, responsesOf, templateItems, STATE_STEP } from '@/lib/data';
+import { parseAspects } from '@/lib/aspects';
 import { BEHAVIOUR_SCALE, KPI_SCORES, score } from '@/lib/rules';
 import { fmtDate, fmtDateTime } from '@/lib/util';
 import { Shell, Head, Flash, Steps, Tag } from '@/components/ui';
@@ -23,6 +24,7 @@ export default async function Review({ params, searchParams }: { params: Promise
   const col = isSecond ? 'second_rating' : 'first_rating';
   const val = (i: number) => (isSecond ? resp[i]?.second_rating ?? resp[i]?.first_rating : resp[i]?.first_rating);
   const live = score(items, Object.fromEntries(items.map((i) => [i.id, val(i.id) ?? null])), a.kpi_weight, a.comp_weight);
+  const own = parseAspects(a.own_aspects);
   const A = items.filter((i) => i.section === 'A'); const B = items.filter((i) => i.section === 'B');
   const objectives = [...new Set(A.map((i) => i.grp))]; const comps = [...new Set(B.map((i) => i.grp))];
   const stage = isSecond ? 'Second-line rating' : a.state === 'reply1' ? 'Reply to disagreement' : 'First-line rating';
@@ -35,6 +37,11 @@ export default async function Review({ params, searchParams }: { params: Promise
             sub={`${a.job_title || 'Staff'} · ${a.unit || a.region} · self-assessment submitted ${fmtDateTime(a.self_submitted_at)}`} />
           <Flash ok={sp.ok} err={sp.err} />
           <section className="card" style={{ padding: 16 }}><Steps step={STATE_STEP[a.state]} /></section>
+          {a.signoff_returned && <div className="msg bad"><b>Sent back at sign-off</b> — {a.signoff_returned}</div>}
+          {a.co_returned && isFirst && <div className="msg bad"><b>Joint reviewer ({a.co_name}) asked you to look again:</b> “{a.co_returned}”</div>}
+          {a.dotted_note && <div className="msg go"><b>Dotted-line input from {a.dotted_name}:</b> “{a.dotted_note}”</div>}
+          {a.co_agreed_at && isSecond && <div className="msg ok"><b>Joint reviewer {a.co_name} agreed the first-line rating</b>{a.co_note ? `: “${a.co_note}”` : '.'}</div>}
+          {isFirst && a.co_reviewer_id && a.state === 'first' && <p className="small muted">After you submit, <b>{a.co_name}</b> (joint reviewer) must agree your rating before the employee sees it.</p>}
 
           {(a.state === 'reply1' || isSecond) && a.disagree1 && <section className="card">
             <h2>Employee’s disagreement</h2><div className="msg bad" style={{ marginTop: 6 }}>“{a.disagree1}”</div>
@@ -76,6 +83,17 @@ export default async function Review({ params, searchParams }: { params: Promise
                 {isFirst && <input name={`c_${i.id}`} defaultValue={resp[i.id]?.comment || ''} placeholder="Comment" style={{ flex: '1 1 100%' }} />}
               </div>; })}</div>)}
           </section>
+
+          {own.length > 0 && <section className="card" id="own-aspects">
+            <h2>Employee’s own aspects</h2>
+            <p className="sub">Extra competencies the employee added in their own words. Please rate them; they are for discussion and are not part of the score.</p>
+            {own.map((o, i) => { const mine = isSecond ? o.second : o.first; return <div key={i} className="beh" style={{ flexWrap: 'wrap' }}>
+              <span><b>{o.text}</b>{o.why && <span className="small muted"> — “{o.why}”</span>}</span>
+              <span className="small muted" style={{ flex: '0 0 auto' }}>Employee: <b style={{ color: 'var(--tx)' }}>{o.self !== null ? BEHAVIOUR_SCALE[o.self] : '—'}</b>{isSecond && <> · First-line: <b style={{ color: 'var(--tx)' }}>{o.first !== null ? BEHAVIOUR_SCALE[o.first] : '—'}</b></>}</span>
+              <select name={`asp_m_${i}`} defaultValue={mine ?? ''} aria-label={`Your rating: ${o.text}`} style={{ minWidth: 160 }}><option value="">Choose</option>{BEHAVIOUR_SCALE.map((l, v) => <option key={l} value={v}>{l}</option>)}</select>
+              {isFirst && <input name={`asp_c_${i}`} defaultValue={o.mgr} placeholder="Comment" style={{ flex: '1 1 100%' }} />}
+            </div>; })}
+          </section>}
 
           {isFirst && <section className="card">
             <h2>Feedback &amp; development</h2>

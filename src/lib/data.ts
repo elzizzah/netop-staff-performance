@@ -15,10 +15,13 @@ export type Settings = {
   yearEndStart: string;        // MM-DD the year-end appraisal opens
   weeklyHrSummary: boolean;
   orgName: string;
+  signoff: 'none' | 'hr' | 'hr+director'; // approval steps after the managers finish
+  headOfSupport: number | null;            // joint reviewer for FSO appraisals (staff id)
 };
 const DEFAULTS: Settings = {
   bands: DEFAULT_BANDS, gentleEveryDays: 3, dailyLastDays: 3, skipWeekends: false, autoCreate: true,
   midStart: '04-24', yearEndStart: '11-20', weeklyHrSummary: true, orgName: 'NETOP Business Systems',
+  signoff: 'hr+director', headOfSupport: null,
 };
 export async function getSettings(): Promise<Settings> {
   const rows = await q<{ key: string; value: string }>('SELECT key, value FROM settings');
@@ -126,9 +129,13 @@ export async function getAppraisal(id: number) {
             s.name, s.staff_id, s.region, s.unit, s.job_title, s.email,
             f.name AS first_name, f.email AS first_email, f.job_title AS first_title,
             sl.name AS second_name, sl.email AS second_email, sl.job_title AS second_title,
+            co.name AS co_name, co.email AS co_email, co.job_title AS co_title,
+            dl.name AS dotted_name, dl.email AS dotted_email, dl.job_title AS dotted_title,
+            di.name AS director_name, di.email AS director_email, di.job_title AS director_title,
             t.kpi_weight, t.comp_weight
        FROM appraisals a JOIN cycles c ON c.id=a.cycle_id JOIN staff s ON s.id=a.staff_pk
        LEFT JOIN staff f ON f.id=a.first_line_id LEFT JOIN staff sl ON sl.id=a.second_line_id
+       LEFT JOIN staff co ON co.id=a.co_reviewer_id LEFT JOIN staff dl ON dl.id=a.dotted_line_id LEFT JOIN staff di ON di.id=a.director_id
        JOIN templates t ON t.id=a.template_id
       WHERE a.id=$1`, [id]);
 }
@@ -144,7 +151,8 @@ export async function latestCycle() {
   return one<Row>("SELECT * FROM cycles WHERE status <> 'draft' ORDER BY opens_on DESC LIMIT 1");
 }
 export const STATE_LABEL: Record<string, string> = {
-  self: 'Self-assessment', first: 'First-line rating', confirm1: 'Waiting for employee (48h)', reply1: 'Disagreed · first-line reply',
-  second: 'Second-line rating', confirm2: 'Waiting for employee (48h)', final: 'Final', incomplete: 'Not completed',
+  self: 'Self-assessment', first: 'First-line rating', handshake: 'Joint review (agree rating)', confirm1: 'Waiting for employee (48h)', reply1: 'Disagreed · first-line reply',
+  second: 'Second-line rating', confirm2: 'Waiting for employee (48h)', hr_signoff: 'Waiting for HR sign-off', dir_signoff: 'Waiting for director sign-off',
+  final: 'Final', incomplete: 'Not completed',
 };
-export const STATE_STEP: Record<string, number> = { self: 0, first: 1, confirm1: 2, reply1: 2, second: 3, confirm2: 4, final: 5, incomplete: 5 };
+export const STATE_STEP: Record<string, number> = { self: 0, first: 1, handshake: 1, confirm1: 2, reply1: 2, second: 3, confirm2: 4, hr_signoff: 5, dir_signoff: 5, final: 6, incomplete: 6 };

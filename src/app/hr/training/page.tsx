@@ -1,4 +1,5 @@
 import { requireHRorDirector } from '@/lib/auth';
+import TableSearch from '@/components/TableSearch';
 import { Shell, Head, Kpi, Tag } from '@/components/ui';
 import { trainingSources, trainingNeeds } from '@/lib/training-data';
 import { TRAININGS } from '@/lib/training';
@@ -49,13 +50,14 @@ export default async function Training({ searchParams }: { searchParams: Promise
         <section className="card">
           <div className="between">
             <div><h2>Recommended trainings{unit ? ` · ${unit}` : ''}</h2><p className="sub">Most needed first. Open a training to see who should attend and why.</p></div>
-            {isHR && <a className="btn o" href={`/api/export/training?src=${src}${unit ? `&unit=${encodeURIComponent(unit)}` : ''}`}>Download invite lists (CSV)</a>}
+            <div className="actions">{isHR && <TableSearch scope="page" placeholder="Find a person: which trainings?" />}
+            {isHR && <a className="btn o" href={`/api/export/training?src=${src}${unit ? `&unit=${encodeURIComponent(unit)}` : ''}`}>Download invite lists (CSV)</a>}</div>
           </div>
           <div className="grid" style={{ gap: 10 }}>
             {groups.map(({ t, who, where }, i) => {
               const [pl, tone] = priority(who.length);
               return (
-                <details key={t.id} className="trn">
+                <details key={t.id} className="trn" data-search-group>
                   <summary>
                     <span className="trn-n">{i + 1}</span>
                     <span className="trn-t"><b>{t.title}</b><span className="small muted">{t.covers}</span></span>
@@ -93,6 +95,7 @@ export default async function Training({ searchParams }: { searchParams: Promise
         {isHR && <section className="card">
           <details>
             <summary style={{ cursor: 'pointer' }}><h2 style={{ display: 'inline' }}>Every person and their trainings ({people.length})</h2></summary>
+            <div style={{ marginTop: 10 }}><TableSearch placeholder="Search name, unit or training" /></div>
             <div className="tw" style={{ marginTop: 12 }}><table className="t">
               <thead><tr><th>Staff</th><th>Unit / region</th><th>Recommended trainings</th></tr></thead>
               <tbody>{people.map((p) => <tr key={p.pk}><td><b>{p.name}</b><div className="small muted">{p.staff_id}</div></td><td className="small">{p.unit}</td>

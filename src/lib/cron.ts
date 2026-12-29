@@ -90,6 +90,8 @@ export async function tick(now = new Date()) {
   // 4. Reminders — once a day, from 08:00 Lagos time.
   if (hour >= 8 && !(settings.skipWeekends && ['Sat', 'Sun'].includes(lagosWeekday(now)))) {
     const sent = await reminders(today, settings.gentleEveryDays, settings.dailyLastDays);
+    const so = await signoffDigest(today);
+    if (so) log.push(`sign-off reminders: ${so}`);
     if (sent) log.push(`${sent} reminder emails`);
   }
 
@@ -118,10 +120,11 @@ async function reminders(today: string, gentle: number, daily: number) {
     `SELECT a.id, a.state, a.cycle_id, a.confirm1_due, a.confirm2_due, c.name AS cycle, c.opens_on, c.self_due, c.first_due, c.second_due,
             s.name, s.email, a.first_line_id, a.second_line_id,
             f.name AS f_name, f.email AS f_email, f.first_line_id AS f_boss,
-            sl.name AS s_name, sl.email AS s_email
+            sl.name AS s_name, sl.email AS s_email, a.co_reviewer_id, co.name AS co_name, co.email AS co_email
        FROM appraisals a JOIN cycles c ON c.id=a.cycle_id AND c.status='open'
        JOIN staff s ON s.id=a.staff_pk LEFT JOIN staff f ON f.id=a.first_line_id LEFT JOIN staff sl ON sl.id=a.second_line_id
-      WHERE a.state IN ('self','first','reply1','second','confirm1','confirm2')`);
+       LEFT JOIN staff co ON co.id=a.co_reviewer_id
+      WHERE a.state IN ('self','first','reply1','handshake','second','confirm1','confirm2')`);
   const sinceOpen = (r: Row) => days(today, iso(r.opens_on));
 
   // employees who haven't submitted
@@ -161,6 +164,10 @@ async function reminders(today: string, gentle: number, daily: number) {
     if (r.state === 'first' || r.state === 'reply1') {
       const k = `first:${r.first_line_id}`;
       (groups[k] ||= { to: r.f_email, name: r.f_name, boss: r.f_boss, due: iso(r.first_due), stage: 'first', people: [], cycle: r.cycle, opens: iso(r.opens_on) }).people.push(r);
+    } else if (r.state === 'handshake') {
+      // joint reviewers share the first-line deadline
+      const k = `joint:${r.co_reviewer_id}`;
+      (groups[k] ||= { to: r.co_email, name: r.co_name, boss: null, due: iso(r.first_due), stage: 'first', people: [], cycle: r.cycle, opens: iso(r.opens_on) }).people.push(r);
     } else if (r.state === 'second') {
       const k = `second:${r.second_line_id}`;
       (groups[k] ||= { to: r.s_email, name: r.s_name, boss: null, due: iso(r.second_due), stage: 'second', people: [], cycle: r.cycle, opens: iso(r.opens_on) }).people.push(r);
@@ -173,7 +180,7 @@ async function reminders(today: string, gentle: number, daily: number) {
     if (!kind) continue;
     let boss: string | null = null;
     if (kind === 'overdue' && g.boss) boss = (await one<{ email: string | null }>('SELECT email FROM staff WHERE id=$1', [g.boss]))?.email || null;
-    const names = g.people.map((p) => p.name + (p.state === 'reply1' ? ' (disagreed — needs your reply)' : '')).join(', ');
+    const names = g.people.map((p) => p.name + (p.state === 'reply1' ? ' (disagreed — needs your reply)' : p.state === 'handshake' ? ' (joint review — please agree the rating)' : '')).join(', ');
     const res = await send({
       bulk: true, to: g.to, cc: kind === 'overdue' ? [boss, ...hrEmails()] : [], template: `mgr_${g.stage}_${kind}`, dedupe: `mgr:${k}:${kind}:${today}`,
       subject: kind === 'overdue' ? `Overdue: ${g.people.length} appraisal(s) waiting for your rating` : `${g.people.length} appraisal(s) waiting for your ${g.stage === 'first' ? 'rating' : 'second-line review'}`,
@@ -196,6 +203,31 @@ async function reminders(today: string, gentle: number, daily: number) {
       lines: [`<b>${overdue.length}</b> appraisal step(s) are overdue today. Reminders have been sent and managers copied where needed.`],
       cta: { label: 'Open the overview', path: '/hr' },
     });
+  }
+  return n;
+}
+
+/** One email a day to HR and to each director while appraisals wait for their sign-off. */
+async function signoffDigest(today: string) {
+  let n = 0;
+  const hrWait = (await one<{ n: number }>("SELECT COUNT(*)::int AS n FROM appraisals WHERE state='hr_signoff'"))?.n || 0;
+  if (hrWait) for (const hr of hrEmails()) {
+    const r = await send({ bulk: true, to: hr, template: 'signoff_hr', dedupe: `sohr:${today}:${hr}`,
+      subject: `${hrWait} appraisal(s) waiting for HR sign-off`, greeting: 'Hello HR,',
+      lines: [`<b>${hrWait}</b> appraisal(s) have been completed by the managers and are waiting for your sign-off.`],
+      cta: { label: 'Open sign-off', path: '/signoff' } });
+    if (r === 'sent' || r === 'not configured') n++;
+  }
+  const dirs = await q<{ id: number | null; email: string | null; name: string | null; n: number }>(
+    `SELECT d.id, d.email, d.name, COUNT(*)::int AS n FROM appraisals a LEFT JOIN staff d ON d.id=a.director_id
+      WHERE a.state='dir_signoff' GROUP BY d.id, d.email, d.name`);
+  const general = (process.env.DIRECTOR_EMAILS || '').split(',').map((x) => x.trim()).filter(Boolean);
+  for (const d of dirs) for (const to of d.email ? [d.email] : general) {
+    const r = await send({ bulk: true, to, template: 'signoff_director', dedupe: `sodir:${today}:${to}`,
+      subject: `${d.n} appraisal(s) waiting for your sign-off`, greeting: `Hello ${d.name ? firstName(d.name) : 'Director'},`,
+      lines: [`<b>${d.n}</b> appraisal(s) have been signed off by HR and now need your approval.`],
+      cta: { label: 'Open sign-off', path: '/signoff' } });
+    if (r === 'sent' || r === 'not configured') n++;
   }
   return n;
 }

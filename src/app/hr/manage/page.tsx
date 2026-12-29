@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { requireHR } from '@/lib/auth';
-import { one } from '@/lib/db';
+import { one, q } from '@/lib/db';
 import { getSettings } from '@/lib/data';
 import { idSuggestions } from '@/lib/imports';
 import { Shell, Head, Flash } from '@/components/ui';
-import { uploadWorkbook, uploadIdLog, confirmIds, uploadLegacy, uploadDirectory, changeCode, saveRules } from '@/app/actions/hr';
+import { demoOn, demoPeople, DEMO_ROLES } from '@/lib/demo';
+import { loadDemo, demoLogin } from '@/app/actions/demo';
+import { uploadWorkbook, uploadIdLog, confirmIds, uploadLegacy, uploadDirectory, changeCode, saveRules, saveApprovals } from '@/app/actions/hr';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60; // imports can take a while on the hosted database
@@ -15,11 +17,26 @@ export default async function Manage({ searchParams }: { searchParams: Promise<{
   const prov = (await one<{ n: number }>('SELECT COUNT(*)::int AS n FROM staff WHERE provisional AND active'))?.n || 0;
   const sug = prov ? await idSuggestions() : [];
   const st = await getSettings();
+  const rep = await one<{ value: string }>("SELECT value FROM settings WHERE key='directory_report'");
+  const report = rep ? (JSON.parse(rep.value) as { at: string; updated: number; added: number; missing: string[]; unclear: string[]; fuzzy: string[] }) : null;
+  const managers = await q<{ id: number; name: string; job_title: string | null }>(
+    "SELECT id, name, job_title FROM staff WHERE active AND (job_title ~* '(manager|head|director|lead|chief)' OR id IN (SELECT first_line_id FROM staff WHERE first_line_id IS NOT NULL)) ORDER BY lower(name)");
+  const fsoCount = (await one<{ n: number }>("SELECT COUNT(*)::int AS n FROM staff WHERE active AND (job_title ILIKE '%field support%' OR job_title ILIKE '%fso%')"))?.n || 0;
   const File = ({ accept }: { accept: string }) => <input type="file" name="file" accept={accept} required style={{ border: '1px dashed #b79bd6', background: 'var(--bg)' }} />;
   return (
     <Shell session={s} active="/hr/manage">
       <Head kicker="Signed in: HR Manager (full access) · not shown to Directors" title="Manage" />
       <Flash ok={sp.ok} err={sp.err} />
+
+      {demoOn() && <section className="card demo">
+        <h2>Demo (test site only)</h2>
+        <p className="sub">Loads 8 fictional people and 3 forms that show the whole process: the FSO joint review, a dotted line to HR, and HR + director sign-off. Loading again resets the demo. Real data is not touched.</p>
+        <form action={loadDemo}><button className="btn" type="submit">Load / reset the demo team</button></form>
+        {(await demoPeople()).length > 0 && <div className="demo-grid" style={{ marginTop: 12 }}>
+          {(await demoPeople()).map((p) => <form key={p.id} action={demoLogin.bind(null, p.staff_id)}><button className="btn o sm" type="submit">Log in as {p.name}</button><span className="small muted">{DEMO_ROLES[p.staff_id]}</span></form>)}
+          <form action={demoLogin.bind(null, 'director')}><button className="btn o sm" type="submit">Log in as Director</button><span className="small muted">Sign-off step 2</span></form>
+        </div>}
+      </section>}
 
       <form className="card" action={uploadLegacy}>
         <h2>Move data from the old HR portal</h2>
@@ -58,11 +75,33 @@ export default async function Manage({ searchParams }: { searchParams: Promise<{
         <h2>3. Staff directory: emails, units and managers</h2>
         <p className="sub">This is how each person gets their email address, unit, job title (which decides their form) and their first-line and second-line managers.</p>
         <ol className="small" style={{ margin: '4px 0 12px 18px', lineHeight: 1.7 }}>
-          <li><b>Download the list</b> — every staff member is already in it with Staff ID, name and region.</li>
-          <li>Fill the empty cells: <b>Email, Unit, Job title, managers</b>. Managers can be typed by Staff ID or full name.</li>
+          <li><b>Download the list</b> — every staff member is already in it with Staff ID, name and region. Or upload <b>HR’s headcount report</b> as it is (Employee Name, Designation, Supervisor/Team Lead, Line Manager, Line Director, Email).</li>
+          <li>Fill the empty cells: <b>Email, Unit, Job title, managers</b>. Managers can be typed by Staff ID or full name. Two names like “Okafor/Bello” as line manager mean the second person is a dotted line.</li>
           <li><b>Upload it here.</b> Only filled cells are changed, so you can do it in parts.</li>
         </ol>
-        <div className="actions"><a className="btn g" href="/api/export/directory">Download the staff list (Excel, pre-filled)</a><File accept=".xlsx,.csv" /><button className="btn" type="submit">Upload staff directory</button></div>
+        <label className="check small" style={{ marginBottom: 10 }}><input type="checkbox" name="add_missing" /> Add people who are not found as new staff (they get a provisional Staff ID that you confirm later)</label>
+        <div className="actions"><a className="btn g" href="/api/export/directory">Download the staff list (Excel, pre-filled)</a><File accept=".xlsx,.xls,.xlt,.csv" /><button className="btn" type="submit">Upload staff directory</button></div>
+        {report && <details style={{ marginTop: 14 }} open={report.missing.length + report.unclear.length + report.fuzzy.length > 0}>
+          <summary style={{ cursor: 'pointer' }}><b>Last import report</b> <span className="small muted">({new Date(report.at).toLocaleString('en-GB', { timeZone: 'Africa/Lagos' })}): {report.updated} updated, {report.added} added, {report.missing.length} not found</span></summary>
+          {report.fuzzy.length > 0 && <div className="msg go" style={{ marginTop: 8 }}><b>Matched by close spelling — please check these are the same person:</b> {report.fuzzy.join(' · ')}</div>}
+          {report.missing.length > 0 && <div className="msg bad" style={{ marginTop: 8 }}><b>Not found in the portal ({report.missing.length}):</b> {report.missing.join(' · ')}. Fix the spelling, add them in Staff records, or upload again with “Add people who are not found” ticked.</div>}
+          {report.unclear.length > 0 && <div className="msg bad" style={{ marginTop: 8 }}><b>Managers not recognised:</b> {report.unclear.join(' · ')}. Use the full name or Staff ID.</div>}
+        </details>}
+      </form>
+
+      <form className="card" action={saveApprovals}>
+        <h2>Approvals and joint reviews</h2>
+        <p className="sub">After the managers finish, the appraisal waits for sign-off before it becomes final. Directors sign off with the Director login, or as the person’s line director.</p>
+        <div className="grid g2">
+          <label className="f">Sign-off steps<select name="signoff" defaultValue={st.signoff}>
+            <option value="hr+director">HR Manager, then director (2 steps)</option>
+            <option value="hr">HR Manager only (1 step)</option>
+            <option value="none">No sign-off (final when managers finish)</option></select></label>
+          <label className="f">Head of Support (joint reviewer for FSO appraisals)<select name="headOfSupport" defaultValue={st.headOfSupport ?? ''}>
+            <option value="">— not set —</option>{managers.map((m) => <option key={m.id} value={m.id}>{m.name}{m.job_title ? ` · ${m.job_title}` : ''}</option>)}</select></label>
+        </div>
+        <label className="check small" style={{ marginTop: 10 }}><input type="checkbox" name="apply_fso" /> Make the Head of Support the joint reviewer for all {fsoCount} Field Support staff. The regional manager rates, the Head of Support agrees, then the Operations Manager reviews.</label>
+        <div className="actions" style={{ marginTop: 12 }}><button className="btn" type="submit">Save approvals</button></div>
       </form>
 
       <form className="card" action={saveRules}>

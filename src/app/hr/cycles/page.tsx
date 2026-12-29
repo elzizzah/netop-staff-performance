@@ -4,6 +4,7 @@ import { q } from '@/lib/db';
 import { getSettings } from '@/lib/data';
 import { defaultDates, lagosToday } from '@/lib/cron';
 import { fmtDate } from '@/lib/util';
+import TableSearch from '@/components/TableSearch';
 import { Shell, Head, Tag, Flash } from '@/components/ui';
 import { createCycle } from '@/app/actions/hr';
 
@@ -28,7 +29,7 @@ export default async function Cycles({ searchParams }: { searchParams: Promise<{
       <Head kicker="Mid-year runs in the last week of April; year-end in November. Each lasts 2 weeks." title="Appraisals" />
       <Flash ok={sp.ok} err={sp.err} />
       <section className="card">
-        <h2>All appraisals</h2>
+        <div className="between"><h2>All appraisals</h2><TableSearch /></div>
         {cycles.length === 0 ? <p className="muted">None yet. Create the first one below{st.autoCreate ? ', or let the system create it automatically 7 days before it opens' : ''}.</p> :
           <div className="tw"><table className="t"><thead><tr><th>Appraisal</th><th>Opens</th><th>Closes</th><th>Forms</th><th>Final</th><th>Status</th><th></th></tr></thead>
             <tbody>{cycles.map((c) => <tr key={c.id}><td><b>{c.name}</b>{c.auto && <div className="small muted">created automatically</div>}</td><td>{fmtDate(c.opens_on)}</td><td>{fmtDate(c.closes_on)}</td>

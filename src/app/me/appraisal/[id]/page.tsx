@@ -8,6 +8,7 @@ import { BEHAVIOUR_SCALE } from '@/lib/rules';
 import { fmtDate } from '@/lib/util';
 import { Shell, Head, Flash, Tag } from '@/components/ui';
 import { saveSelfAssessment } from '@/app/actions/staff';
+import { parseAspects, MAX_ASPECTS } from '@/lib/aspects';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,6 +22,7 @@ export default async function SelfAssessment({ params, searchParams }: { params:
   const groups = [...new Set(items.map((i) => i.grp))];
   const done = items.filter((i) => resp[i.id]?.self_rating !== null && resp[i.id]?.self_rating !== undefined).length;
   const locked = a.state !== 'self';
+  const own = parseAspects(a.own_aspects);
   return (
     <Shell session={s} active="/me" who={`${a.name} · ${a.staff_id}`} isManager={await isManager(s.pk)}>
       <form action={saveSelfAssessment.bind(null, 'save')} className="row" style={{ alignItems: 'flex-start' }}>
@@ -31,7 +33,7 @@ export default async function SelfAssessment({ params, searchParams }: { params:
           <Flash ok={sp.ok} err={sp.err} />
           {a.returned_note && <div className="msg go"><b>Returned by your manager:</b> “{a.returned_note}”</div>}
           {locked && <div className="msg ok">You submitted this form. It is now with your manager, so it can no longer be changed.</div>}
-          <p>Rate how often you showed each behaviour this quarter. Your managers then rate you. The <b>KPI objectives (70%)</b> are scored by your manager only.</p>
+          <div className="msg go"><b>How this works:</b> choose from each drop-down how often you showed the behaviour. Your managers see your choice beside theirs. As on the Excel form, your <b>score is calculated from your managers’ ratings</b>; your own rating is for discussion. The <b>KPI objectives (70%)</b> are scored by your manager only.</div>
           {groups.map((g) => {
             const gi = items.filter((i) => i.grp === g);
             const gd = gi.filter((i) => resp[i.id]?.self_rating !== null && resp[i.id]?.self_rating !== undefined).length;
@@ -42,6 +44,16 @@ export default async function SelfAssessment({ params, searchParams }: { params:
                   <option value="">Choose a rating</option>{BEHAVIOUR_SCALE.map((l, v) => <option key={l} value={v}>{l}</option>)}</select></div>)}
             </section>;
           })}
+          <section className="card" id="own-aspects">
+            <div className="between"><h2 style={{ fontSize: 15 }}>My own aspects (optional)</h2><Tag tone="go">up to {MAX_ASPECTS}</Tag></div>
+            <p className="sub">Add any other competency you showed that is not on the list above, in your own words. Rate it from the drop-down and give an example. Your managers will rate it too; it is for discussion and does not change the score.</p>
+            {Array.from({ length: MAX_ASPECTS }, (_, i) => { const o = own[i]; return <div key={i} className="beh" style={{ flexWrap: 'wrap' }}>
+              <input name={`asp_t_${i}`} defaultValue={o?.text || ''} placeholder={`Aspect ${i + 1}, e.g. "Trains new merchants on POS use"`} aria-label={`Own aspect ${i + 1}`} disabled={locked} style={{ flex: '1 1 260px' }} />
+              <select name={`asp_r_${i}`} defaultValue={o?.self ?? ''} aria-label={`My rating for aspect ${i + 1}`} disabled={locked} style={{ minWidth: 170 }}>
+                <option value="">Choose a rating</option>{BEHAVIOUR_SCALE.map((l, v) => <option key={l} value={v}>{l}</option>)}</select>
+              <input name={`asp_w_${i}`} defaultValue={o?.why || ''} placeholder="Example of when you did this" aria-label={`Example for aspect ${i + 1}`} disabled={locked} style={{ flex: '1 1 100%' }} />
+            </div>; })}
+          </section>
           <section className="card">
             <h2>About my work this period</h2>
             <label className="f" style={{ marginTop: 10 }}>My key strengths<textarea name="strengths" rows={3} defaultValue={a.strengths || ''} disabled={locked} /></label>

@@ -2,6 +2,7 @@ import { requireHR } from '@/lib/auth';
 import { q } from '@/lib/db';
 import { getSettings } from '@/lib/data';
 import { fmtDateTime } from '@/lib/util';
+import TableSearch from '@/components/TableSearch';
 import { Shell, Head, Tag, Flash } from '@/components/ui';
 import { saveReminderPolicy } from '@/app/actions/hr';
 
@@ -42,7 +43,7 @@ export default async function Emails({ searchParams }: { searchParams: Promise<{
         </form>
       </section>
       <section className="card">
-        <h2>Email log</h2><p className="sub">The last 300 emails. HR recipients for summaries: {process.env.HR_EMAILS || 'not set (add HR_EMAILS)'}.</p>
+        <div className="between"><h2>Email log</h2><TableSearch placeholder="Search email, subject or status" /></div><p className="sub">The last 300 emails. HR recipients for summaries: {process.env.HR_EMAILS || 'not set (add HR_EMAILS)'}.</p>
         <div className="tw"><table className="t"><thead><tr><th>Time</th><th>To</th><th>Subject</th><th>Type</th><th>Status</th></tr></thead>
           <tbody>{log.map((e) => <tr key={e.id}><td className="num" style={{ whiteSpace: 'nowrap' }}>{fmtDateTime(e.ts)}</td><td className="small">{e.to_addr}{e.cc && <div className="muted">cc {e.cc}</div>}</td>
             <td>{e.subject}</td><td className="small muted">{e.template}</td><td><Tag tone={tone(e.status)}>{e.status}</Tag>{e.error && <div className="small muted">{e.error}</div>}</td></tr>)}

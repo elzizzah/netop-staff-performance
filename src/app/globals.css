@@ -204,3 +204,12 @@ tr.newrow td { background: #fcfaf3; }
 .beh.need { background: color-mix(in srgb, var(--bad) 7%, transparent); border-left: 3px solid var(--bad); padding-left: 10px; border-radius: 6px; }
 .beh.need input[name^="c_"] { border-color: var(--bad); }
 .linkish { background: none; border: 0; padding: 0; color: var(--p); text-decoration: underline; cursor: pointer; font: inherit; }
+/* search box above tables */
+.tsearch { display: flex; align-items: center; gap: 8px; flex: 0 1 320px; min-width: 200px; }
+.tsearch input { flex: 1; min-width: 0; padding-left: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6280' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 10px center; }
+@media (max-width: 760px) { .tsearch { flex-basis: 100%; } }
+/* demo panel (test site) */
+.card.demo { border: 2px dashed var(--g); }
+.demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+.demo-grid form { display: flex; flex-direction: column; gap: 4px; }
+.login .card.demo { max-width: 900px; width: 100%; }

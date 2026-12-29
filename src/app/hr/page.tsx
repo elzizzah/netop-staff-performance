@@ -17,11 +17,11 @@ export default async function Overview() {
   const counts = c ? Object.fromEntries((await q<{ state: string; n: number }>('SELECT state, COUNT(*)::int AS n FROM appraisals WHERE cycle_id=$1 GROUP BY state', [c.id])).map((r) => [r.state, r.n])) : {};
   const total = Object.values(counts).reduce((a: number, b) => a + (b as number), 0);
   const selfIn = total - (counts.self || 0);
-  const firstDone = (counts.confirm1 || 0) + (counts.reply1 || 0) + (counts.second || 0) + (counts.confirm2 || 0) + (counts.final || 0);
+  const firstDone = ['handshake', 'confirm1', 'reply1', 'second', 'confirm2', 'hr_signoff', 'dir_signoff', 'final'].reduce((n, k) => n + (counts[k] || 0), 0);
   const timeouts = c ? (await q<{ n: number }>("SELECT COUNT(*)::int AS n FROM appraisals WHERE cycle_id=$1 AND (confirm1='timeout' OR confirm2='timeout')", [c.id]))[0].n : 0;
   const regionProg = c ? await q<{ region: string; n: number; selfin: number; first: number; fin: number }>(
     `SELECT s.region, COUNT(*)::int AS n, SUM(CASE WHEN a.state<>'self' THEN 1 ELSE 0 END)::int AS selfin,
-            SUM(CASE WHEN a.state IN ('confirm1','reply1','second','confirm2','final') THEN 1 ELSE 0 END)::int AS first,
+            SUM(CASE WHEN a.state IN ('handshake','confirm1','reply1','second','confirm2','hr_signoff','dir_signoff','final') THEN 1 ELSE 0 END)::int AS first,
             SUM(CASE WHEN a.state='final' THEN 1 ELSE 0 END)::int AS fin
        FROM appraisals a JOIN staff s ON s.id=a.staff_pk WHERE a.cycle_id=$1 GROUP BY s.region ORDER BY s.region`, [c.id]) : [];
   const today = (await q<{ template: string; n: number }>("SELECT template, COUNT(*)::int AS n FROM email_log WHERE ts > now() - interval '24 hours' GROUP BY template")).reduce<Record<string, number>>((m, r) => ({ ...m, [r.template]: r.n }), {});
@@ -42,6 +42,7 @@ export default async function Overview() {
           <Kpi v={selfIn} label="Self-assessments in" />
           <Kpi v={firstDone} label="First-line rated" />
           <Kpi v={(counts.confirm1 || 0) + (counts.confirm2 || 0)} label="Waiting on employee (48h)" tone="warn" />
+          <Kpi v={(counts.hr_signoff || 0) + (counts.dir_signoff || 0)} label="Waiting for sign-off" tone="warn" />
           <Kpi v={counts.final || 0} label="Final" tone="ok" />
           <Kpi v={timeouts} label="Moved on after 48h" tone="bad" />
         </div>

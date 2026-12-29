@@ -3,6 +3,7 @@ import { requireHRorDirector } from '@/lib/auth';
 import { q } from '@/lib/db';
 import { allPeople, currentCycle, STATE_LABEL } from '@/lib/data';
 import { onProbation, pct, REGIONS } from '@/lib/rules';
+import TableSearch from '@/components/TableSearch';
 import { Shell, Head, Tag, FrameworkCheck } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
@@ -48,7 +49,7 @@ export default async function StaffRecords({ searchParams }: { searchParams: Pro
         </div>
       </form>
       <section className="card" style={{ padding: 16 }}>
-        <h3 style={{ margin: '0 0 10px', color: 'var(--tx)' }}>{rows.length} staff</h3>
+        <div className="between" style={{ marginBottom: 10 }}><h3 style={{ margin: 0, color: 'var(--tx)' }}>{rows.length} staff</h3><TableSearch placeholder="Search name, Staff ID, unit, job title…" /></div>
         <div className="tw"><table className="t" style={{ minWidth: 1650 }}>
           <thead><tr><th>Staff ID</th><th>Name</th><th>Region</th><th>Mid-year</th><th>Year-end</th><th>Rating</th><th>Probation</th><th>Confirmation</th><th>Promotion</th><th>Manager feedback</th><th>Development areas</th>{c && <th>{c.name} stage</th>}{s.role === 'hr_manager' && <th></th>}</tr></thead>
           <tbody>{rows.map((p) => {
