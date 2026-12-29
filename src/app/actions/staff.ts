@@ -85,7 +85,7 @@ export async function saveManagerReview(intent: string, fd: FormData) {
       // a comment is required where the manager differs from the employee by 2+ steps on a behaviour
       const gaps = await q<{ n: number }>(`SELECT COUNT(*)::int AS n FROM responses r JOIN template_items i ON i.id=r.item_id AND i.section='B'
         WHERE r.appraisal_id=$1 AND r.self_rating IS NOT NULL AND ABS(r.first_rating - r.self_rating) >= 2 AND (r.comment IS NULL OR r.comment='')`, [id]);
-      if (gaps[0].n) go(`/team/review/${id}`, undefined, `Please add a comment where your rating is 2 or more steps from the employee’s (${gaps[0].n} item(s)).`);
+      if (gaps[0].n) go(`/team/review/${id}`, undefined, `Please add a comment where your rating is 2 or more steps from the employee’s (${gaps[0].n} item(s)). They are marked in red in Section B. Your ratings are saved.`);
       if (a!.state === 'first') { await firstRated(id); await audit(`staff:${s.pk}`, 'first_rated', String(id)); go('/team', 'Rating sent. The employee has 48 hours to accept or disagree.'); }
       const reply = txt(fd, 'reply1');
       if (!reply) go(`/team/review/${id}`, undefined, 'Please reply to the employee’s disagreement.');

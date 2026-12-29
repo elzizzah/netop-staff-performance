@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GapCheck from '@/components/GapCheck';
 import { notFound } from 'next/navigation';
 import { requireStaff } from '@/lib/auth';
 import { getAppraisal, responsesOf, templateItems, STATE_STEP } from '@/lib/data';
@@ -68,7 +69,7 @@ export default async function Review({ params, searchParams }: { params: Promise
             <h2>Section B · Competencies ({a.comp_weight}%)</h2>
             <p className="sub">The employee’s own rating is shown beside yours. {isFirst && 'A comment is required when yours is 2 or more steps away.'}</p>
             {comps.map((g) => <div key={g}><h3>{g}</h3>
-              {B.filter((i) => i.grp === g).map((i) => { const self = resp[i.id]?.self_rating; return <div key={i.id} className="beh">
+              {B.filter((i) => i.grp === g).map((i) => { const self = resp[i.id]?.self_rating; return <div key={i.id} className="beh" data-self={isFirst && self !== null && self !== undefined ? self : undefined}>
                 <span>{i.text}</span>
                 <span className="small muted" style={{ flex: '0 0 auto' }}>Employee: <b style={{ color: 'var(--tx)' }}>{self !== null && self !== undefined ? BEHAVIOUR_SCALE[self] : '—'}</b>{isSecond && <> · First-line: <b style={{ color: 'var(--tx)' }}>{resp[i.id]?.first_rating !== null && resp[i.id]?.first_rating !== undefined ? BEHAVIOUR_SCALE[resp[i.id].first_rating!] : '—'}</b></>}</span>
                 <select name={`r_${i.id}`} defaultValue={val(i.id) ?? ''} aria-label={`Your rating: ${i.text}`} style={{ minWidth: 160 }}><option value="">Choose</option>{BEHAVIOUR_SCALE.map((l, v) => <option key={l} value={v}>{l}</option>)}</select>
@@ -97,6 +98,7 @@ export default async function Review({ params, searchParams }: { params: Promise
             <p className="small muted">Click “Save” to update. Calculated by the system.</p>
           </section>
           <div className="msg go">{isSecond ? `Due ${fmtDate(a.second_due)}. The employee then gets ${a.response_hours} hours to respond, and the appraisal becomes final.` : `Due ${fmtDate(a.first_due)}. The employee then gets ${a.response_hours} hours to accept or disagree.`}</div>
+          {isFirst && <GapCheck />}
           <button className="btn" type="submit" formAction={saveManagerReview.bind(null, 'submit')}>{isSecond ? 'Submit final rating' : a.state === 'reply1' ? 'Send reply to second-line' : 'Submit rating to employee'}</button>
           <button className="btn o" type="submit">Save</button>
           {a.state === 'first' && <button className="btn o" type="submit" formAction={saveManagerReview.bind(null, 'return')}>Return to employee with a note</button>}

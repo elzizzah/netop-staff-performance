@@ -11,7 +11,10 @@ type Runner = { query: (text: string, params?: unknown[]) => Promise<Row[]>; exe
 const g = globalThis as unknown as { __db?: Promise<Runner>; __ready?: Promise<void>; __readyFor?: string };
 
 async function connect(): Promise<Runner> {
-  const url = process.env.DATABASE_URL;
+  // forgive common paste mistakes: quotes, spaces, or the name pasted twice ("DATABASE_URL=DATABASE_URL=postgresql://…")
+  const url = (process.env.DATABASE_URL || '').trim().replace(/^(DATABASE_URL=)+/, '').replace(/^["']|["']$/g, '');
+  if (process.env.VERCEL && !/^postgres(ql)?:\/\//.test(url))
+    throw new Error('DATABASE_URL is missing or is not a postgres:// link. Fix it in Vercel → Settings → Environment Variables, then redeploy.');
   if (url && /^postgres(ql)?:\/\//.test(url)) {
     const postgres = (await import('postgres')).default;
     const sql = postgres(url, { max: 5, idle_timeout: 20, prepare: false, onnotice: () => {} });

@@ -199,3 +199,8 @@ details.trn summary::-webkit-details-marker { display: none; }
 .savebar { position: sticky; bottom: 0; z-index: 5; display: flex; gap: 10px; flex-wrap: wrap; padding: 12px 16px; background: #fff; border: 1px solid var(--ln); border-radius: 12px; box-shadow: 0 -4px 16px rgba(75,29,120,.10); }
 .btn.o.danger, .btn.o.danger:hover { background: #fff; color: var(--bad); border-color: #e8b4af; }
 tr.newrow td { background: #fcfaf3; }
+
+/* manager form: behaviours that need a comment */
+.beh.need { background: color-mix(in srgb, var(--bad) 7%, transparent); border-left: 3px solid var(--bad); padding-left: 10px; border-radius: 6px; }
+.beh.need input[name^="c_"] { border-color: var(--bad); }
+.linkish { background: none; border: 0; padding: 0; color: var(--p); text-decoration: underline; cursor: pointer; font: inherit; }
