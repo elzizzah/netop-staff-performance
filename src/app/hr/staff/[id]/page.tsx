@@ -37,11 +37,11 @@ export default async function EditStaff({ params, searchParams }: { params: Prom
           <label className="f">Unit<input name="unit" defaultValue={x?.unit || ''} placeholder="e.g. Configuration" /></label>
           <label className="f">Job title<input name="job_title" defaultValue={x?.job_title || ''} /></label>
           <label className="f">Email<input name="email" type="email" defaultValue={x?.email || ''} placeholder="name@netopng.com" /></label>
-          <label className="f">First-line manager (rates this person)<select name="first_line_id" defaultValue={x?.first_line_id ?? ''}><Opt v={x?.first_line_id} /></select></label>
+          <label className="f">First-line manager — team lead (rates this person)<select name="first_line_id" defaultValue={x?.first_line_id ?? ''}><Opt v={x?.first_line_id} /></select></label>
           <label className="f">Second-line manager (reviews)<select name="second_line_id" defaultValue={x?.second_line_id ?? ''}><Opt v={x?.second_line_id} /></select></label>
           <label className="f">Joint reviewer (must agree the first-line rating)<select name="co_reviewer_id" defaultValue={x?.co_reviewer_id ?? ''}><Opt v={x?.co_reviewer_id} /></select></label>
           <label className="f">Dotted-line manager (gives input)<select name="dotted_line_id" defaultValue={x?.dotted_line_id ?? ''}><Opt v={x?.dotted_line_id} /></select></label>
-          <label className="f">Line director (signs off after HR)<select name="director_id" defaultValue={x?.director_id ?? ''}><Opt v={x?.director_id} /></select></label>
+          <label className="f">Line director (for records)<select name="director_id" defaultValue={x?.director_id ?? ''}><Opt v={x?.director_id} /></select></label>
           <label className="f">Date joined<input name="joined" type="date" defaultValue={x?.joined || ''} /></label>
           <label className="f">Appraisal form<select name="template_id" defaultValue={x?.template_id ?? ''}><option value="">Auto (by job title)</option>{templates.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
         </div>

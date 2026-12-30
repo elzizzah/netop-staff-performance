@@ -2,75 +2,102 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getSession } from '@/lib/auth';
 import { q } from '@/lib/db';
-import { getSettings, STATE_LABEL } from '@/lib/data';
+import { getSettings } from '@/lib/data';
+import { RATINGS, LABELS } from '@/lib/rules';
 import { fmtDateTime } from '@/lib/util';
+import { cycleSignoff, stepsFor, STEP_NAME, Step } from '@/lib/signoff';
+import { finishOldSignoffs } from '@/lib/workflow';
 import { Shell, Head, Kpi, Tag, Flash } from '@/components/ui';
 import TableSearch from '@/components/TableSearch';
-import TickAll from '@/components/TickAll';
-import { approveSelected, sendBack } from '@/app/actions/signoff';
+import { approveCycle, sendBackCycle } from '@/app/actions/signoff';
 
 export const dynamic = 'force-dynamic';
 
-/** Sign-off after the managers: HR Manager first, then the director. */
-export default async function Signoff({ searchParams }: { searchParams: Promise<{ ok?: string; err?: string }> }) {
+/** Sign-off of the whole appraisal, after every form is finished: HR Manager → Executive Director → Managing Director. */
+export default async function Signoff({ searchParams }: { searchParams: Promise<{ c?: string; ok?: string; err?: string }> }) {
   const s = await getSession();
   if (!s) redirect('/');
+  const steps = await stepsFor(s);
+  if (s.role === 'staff' && !steps.length) redirect('/me');
   const sp = await searchParams;
-  const settings = await getSettings();
-  const isHR = s.role === 'hr_manager';
-  const step = isHR ? 'hr_signoff' : 'dir_signoff';
-  const mineOnly = s.role === 'staff';
-  const rows = await q(`SELECT a.id, a.state, a.total, a.rating, a.managers_done_at, a.hr_signoff_at, a.confirm2, a.disagree1, a.disagree2,
-       st.name, st.staff_id, st.unit, st.region, c.name AS cycle, f.name AS first_name, sl.name AS second_name, d.name AS director_name
-     FROM appraisals a JOIN staff st ON st.id=a.staff_pk JOIN cycles c ON c.id=a.cycle_id
-     LEFT JOIN staff f ON f.id=a.first_line_id LEFT JOIN staff sl ON sl.id=a.second_line_id LEFT JOIN staff d ON d.id=a.director_id
-    WHERE a.state IN ('hr_signoff','dir_signoff') ${mineOnly ? 'AND a.director_id=$1' : ''}
-    ORDER BY c.opens_on DESC, lower(st.name)`, mineOnly ? [s.pk] : []);
-  const mine = rows.filter((r) => r.state === step);
-  const other = isHR ? rows.filter((r) => r.state === 'dir_signoff') : [];
-  const modeText = settings.signoff === 'none' ? 'Sign-off is switched off: appraisals become final when the managers finish.'
-    : settings.signoff === 'hr' ? 'One step: the HR Manager signs off, then the appraisal is final.'
-    : 'Two steps: the HR Manager signs off first, then the line director (or a director). Then the appraisal is final.';
+  await finishOldSignoffs();
+  const st = await getSettings();
+  const cycles = await q<{ id: number; name: string; status: string }>("SELECT id, name, status FROM cycles WHERE status IN ('open','closed') ORDER BY opens_on DESC LIMIT 20");
+  const cid = Number(sp.c) || cycles[0]?.id;
+  const so = cid ? await cycleSignoff(cid) : null;
+  const names = await q<{ id: number; name: string }>('SELECT id, name FROM staff WHERE id = ANY($1::int[])', [[st.edStaff, st.mdStaff].filter(Boolean)]);
+  const nm = (id: number | null) => names.find((n) => n.id === id)?.name;
+  const rows = so ? await q(`SELECT a.id, a.state, a.total, a.rating, a.confirm2, a.disagree1, a.disagree2, st.name, st.staff_id, st.unit, st.region,
+       f.name AS first_name, sl.name AS second_name
+     FROM appraisals a JOIN staff st ON st.id=a.staff_pk LEFT JOIN staff f ON f.id=a.first_line_id LEFT JOIN staff sl ON sl.id=a.second_line_id
+    WHERE a.cycle_id=$1 ORDER BY lower(st.name)`, [so.id]) : [];
+  const fin = rows.filter((r) => r.state === 'final');
+  const avg = fin.length ? fin.reduce((t, r) => t + Number(r.total), 0) / fin.length : null;
+  const dist = Object.fromEntries(RATINGS.map((r) => [r, fin.filter((x) => x.rating === r).length]));
+  const myStep = so && steps.includes(so.next as Step) ? (so.next as Step) : null;
+  const trail: { step: Step; who: string; at: string | null; note: string | null }[] = so ? [
+    { step: 'hr', who: 'HR Manager', at: so.hr_signed_at, note: so.hr_note },
+    { step: 'ed', who: so.ed_by || nm(st.edStaff) || 'not set yet', at: so.ed_signed_at, note: so.ed_note },
+    { step: 'md', who: so.md_by || nm(st.mdStaff) || 'not set yet', at: so.md_signed_at, note: so.md_note },
+  ] : [];
   return (
     <Shell session={s} active="/signoff">
-      <Head kicker={modeText} title="Sign-off" />
+      <Head kicker="When every appraisal form is finished, the HR Manager signs off the whole exercise, then the Executive Director, then the Managing Director." title="Sign-off"
+        right={cycles.length > 1 ? <form className="actions"><select name="c" defaultValue={cid} aria-label="Appraisal">{cycles.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select><button className="btn o sm" type="submit">Show</button></form> : undefined} />
       <Flash ok={sp.ok} err={sp.err} />
-      <div className="grid g4">
-        <Kpi v={mine.length} label={isHR ? 'Waiting for HR sign-off' : 'Waiting for my sign-off'} tone={mine.length ? 'warn' : 'ok'} />
-        {isHR && <Kpi v={other.length} label="With directors" />}
-        <Kpi v={mine.filter((r) => r.disagree1 || r.disagree2).length} label="Employee disagreed (check first)" tone="bad" />
-      </div>
-      <form className="card" action={approveSelected}>
-        <div className="between"><h2>{isHR ? 'Ready for HR sign-off' : 'Ready for your sign-off'}</h2><TableSearch placeholder="Search name, Staff ID, unit, manager" /></div>
-        <p className="sub">Open a form to check it, tick the ones you approve, then click Approve. To ask for a change, use “Send back”.</p>
-        <div className="tw"><table className="t">
-          <thead><tr><th><input type="checkbox" aria-label="Tick all" data-tickall /></th><th>Staff</th><th>Appraisal</th><th>Managers</th><th className="num">Score</th><th>Employee</th><th></th></tr></thead>
-          <tbody>{mine.map((r) => <tr key={r.id}>
-            <td><input type="checkbox" name="pick" value={r.id} aria-label={`Approve ${r.name}`} /></td>
-            <td><b>{r.name}</b><div className="small muted">{r.staff_id} · {r.unit || r.region}</div></td>
-            <td className="small">{r.cycle}<div className="muted">ready {fmtDateTime(r.managers_done_at)}</div></td>
-            <td className="small">{r.first_name || '—'}{r.second_name ? ` → ${r.second_name}` : ''}{!isHR && r.hr_signoff_at ? <div className="muted">HR signed {fmtDateTime(r.hr_signoff_at)}</div> : null}</td>
-            <td className="num"><b>{r.total !== null ? `${Number(r.total).toFixed(2)}%` : '—'}</b>{r.rating ? ` · ${r.rating}` : ''}</td>
-            <td>{r.disagree1 || r.disagree2 ? <Tag tone="bad">Disagreed</Tag> : r.confirm2 === 'accepted' ? <Tag tone="ok">Accepted</Tag> : <Tag>{r.confirm2 === 'timeout' ? 'No reply' : '—'}</Tag>}</td>
-            <td><div className="actions" style={{ gap: 6 }}><Link className="btn o sm" href={`/print/${r.id}`}>Open</Link>
-              <details><summary className="btn o sm">Send back</summary>
-                <div style={{ marginTop: 8, minWidth: 240 }}>
-                  <textarea name={`note_${r.id}`} rows={2} placeholder="What should the manager change?" form={`sb-${r.id}`} />
-                  <button className="btn sm" type="submit" form={`sb-${r.id}`}>Send back</button></div></details></div></td>
-          </tr>)}
-          {!mine.length && <tr><td colSpan={7} className="muted">Nothing is waiting for you.</td></tr>}</tbody></table></div>
-        {mine.length > 0 && <div className="actions" style={{ marginTop: 14 }}>
-          <input name="note" placeholder="Optional note for the record" style={{ flex: '1 1 260px' }} />
-          <button className="btn" type="submit">Approve ticked</button></div>}
-      </form>
-      {mine.map((r) => <form key={r.id} id={`sb-${r.id}`} action={sendBack} hidden><input type="hidden" name="id" value={r.id} /></form>)}
-      {isHR && other.length > 0 && <section className="card">
-        <div className="between"><h2>Signed by HR, waiting for a director</h2><TableSearch /></div>
-        <div className="tw"><table className="t"><thead><tr><th>Staff</th><th>Appraisal</th><th>Director</th><th className="num">Score</th><th>Status</th></tr></thead>
-          <tbody>{other.map((r) => <tr key={r.id}><td><b>{r.name}</b><div className="small muted">{r.staff_id}</div></td><td className="small">{r.cycle}</td>
-            <td className="small">{r.director_name || 'Any director (Director login)'}</td><td className="num">{r.total !== null ? `${Number(r.total).toFixed(2)}%` : '—'}</td><td><Tag tone="go">{STATE_LABEL[r.state]}</Tag></td></tr>)}</tbody></table></div>
-      </section>}
-      <TickAll />
+      {!so && <section className="card"><p className="muted">No appraisal has been opened yet.</p></section>}
+      {so && <>
+        {s.role === 'hr_manager' && (!st.edStaff || !st.mdStaff) && <div className="msg bad">Choose the Executive Director and Managing Director in <Link href="/hr/manage#approvals">Manage → Approvals</Link>, so they can sign off.</div>}
+        {so.back_note && !so.hr_signed_at && <div className="msg bad"><b>Sent back by {so.back_by}</b> ({fmtDateTime(so.back_at)}): “{so.back_note}”. Make the change, then HR signs off again.</div>}
+        <section className="card">
+          <div className="between"><h2>{so.name}</h2>
+            {so.next === 'done' ? <Tag tone="ok">Fully signed off</Tag> : so.next === 'not_ready' ? <Tag tone="go">{so.inProgress} form(s) still in progress</Tag> : <Tag tone="p">Waiting for {STEP_NAME[so.next]}</Tag>}</div>
+          <ol className="steps" style={{ marginTop: 12 }}>
+            <li className={so.ready ? 'done' : 'now'}>1. All forms finished</li>
+            {trail.map((t, i) => <li key={t.step} className={t.at ? 'done' : so.next === t.step ? 'now' : ''}>{i + 2}. {STEP_NAME[t.step]}</li>)}
+          </ol>
+          <div className="tw" style={{ marginTop: 12 }}><table className="t"><tbody>
+            {trail.map((t) => <tr key={t.step}><td>{STEP_NAME[t.step]}</td><td>{t.who}</td><td>{t.at ? <>Approved {fmtDateTime(t.at)}{t.note ? ` — “${t.note}”` : ''}</> : <span className="muted">not yet</span>}</td></tr>)}
+          </tbody></table></div>
+          {so.next === 'not_ready' && <p className="small muted" style={{ marginTop: 10 }}>Sign-off opens when every form is final. Forms not finished by the closing day are marked “not completed” when the appraisal closes.</p>}
+        </section>
+        <div className="grid g4">
+          <Kpi v={so.staff} label="Staff in this appraisal" />
+          <Kpi v={so.final} label="Final" tone="ok" />
+          <Kpi v={so.incomplete} label="Not completed" tone={so.incomplete ? 'bad' : undefined} />
+          <Kpi v={avg !== null ? `${avg.toFixed(1)}%` : '—'} label="Average score" />
+        </div>
+        <section className="card">
+          <h2>Ratings</h2>
+          <div className="grid g4" style={{ marginTop: 8 }}>{RATINGS.map((r) => <div key={r}><b style={{ fontSize: 20, color: 'var(--p)' }}>{dist[r]}</b><div className="small muted">{r} · {LABELS[r]}</div></div>)}</div>
+        </section>
+        {myStep && <form className="card" action={approveCycle} id="approve">
+          <input type="hidden" name="cycle" value={so.id} /><input type="hidden" name="step" value={myStep} />
+          <h2>Your sign-off as {STEP_NAME[myStep]}</h2>
+          <p className="sub">Check the results below. Approving signs off all {so.staff} appraisals in {so.name}.</p>
+          <label className="f">Note for the record (optional)<textarea name="note" rows={2} /></label>
+          <div className="actions" style={{ marginTop: 10 }}><button className="btn" type="submit">Approve {so.name}</button></div>
+        </form>}
+        {myStep && myStep !== 'hr' && <form className="card" action={sendBackCycle}>
+          <input type="hidden" name="cycle" value={so.id} />
+          <h2>Not ready? Send it back to HR</h2>
+          <label className="f">What should HR change?<textarea name="note" rows={2} /></label>
+          <div className="actions" style={{ marginTop: 10 }}><button className="btn o" type="submit">Send back to HR</button></div>
+        </form>}
+        <section className="card">
+          <div className="between"><h2>All appraisals</h2><TableSearch placeholder="Search name, Staff ID, unit, manager" /></div>
+          <div className="tw"><table className="t">
+            <thead><tr><th>Staff</th><th>Managers</th><th className="num">Score</th><th>Employee</th><th>Status</th><th></th></tr></thead>
+            <tbody>{rows.map((r) => <tr key={r.id}>
+              <td><b>{r.name}</b><div className="small muted">{r.staff_id} · {r.unit || r.region}</div></td>
+              <td className="small">{r.first_name || '—'}{r.second_name ? ` → ${r.second_name}` : ''}</td>
+              <td className="num"><b>{r.total !== null && r.state === 'final' ? `${Number(r.total).toFixed(2)}%` : '—'}</b>{r.rating && r.state === 'final' ? ` · ${r.rating}` : ''}</td>
+              <td>{r.disagree1 || r.disagree2 ? <Tag tone="bad">Disagreed</Tag> : r.confirm2 === 'accepted' ? <Tag tone="ok">Accepted</Tag> : <Tag>{r.confirm2 === 'timeout' ? 'No reply' : '—'}</Tag>}</td>
+              <td>{r.state === 'final' ? <Tag tone="ok">Final</Tag> : r.state === 'incomplete' ? <Tag tone="bad">Not completed</Tag> : <Tag tone="go">In progress</Tag>}</td>
+              <td><Link className="btn o sm" href={`/print/${r.id}`}>Open</Link></td>
+            </tr>)}</tbody></table></div>
+        </section>
+      </>}
     </Shell>
   );
 }

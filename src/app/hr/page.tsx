@@ -1,3 +1,5 @@
+import { cycleSignoff } from '@/lib/signoff';
+import { finishOldSignoffs } from '@/lib/workflow';
 import Link from 'next/link';
 import { requireHRorDirector, ROLE_NAMES } from '@/lib/auth';
 import { q } from '@/lib/db';
@@ -13,7 +15,9 @@ export default async function Overview() {
   const people = await allPeople({ activeOnly: true });
   const st = stats(people);
   const reg = byRegion(people);
+  await finishOldSignoffs();
   const c = (await currentCycle()) || (await latestCycle());
+  const so = c ? await cycleSignoff(c.id) : null;
   const counts = c ? Object.fromEntries((await q<{ state: string; n: number }>('SELECT state, COUNT(*)::int AS n FROM appraisals WHERE cycle_id=$1 GROUP BY state', [c.id])).map((r) => [r.state, r.n])) : {};
   const total = Object.values(counts).reduce((a: number, b) => a + (b as number), 0);
   const selfIn = total - (counts.self || 0);
@@ -42,7 +46,7 @@ export default async function Overview() {
           <Kpi v={selfIn} label="Self-assessments in" />
           <Kpi v={firstDone} label="First-line rated" />
           <Kpi v={(counts.confirm1 || 0) + (counts.confirm2 || 0)} label="Waiting on employee (48h)" tone="warn" />
-          <Kpi v={(counts.hr_signoff || 0) + (counts.dir_signoff || 0)} label="Waiting for sign-off" tone="warn" />
+          <Kpi v={so ? `${[so.hr_signed_at, so.ed_signed_at, so.md_signed_at].filter(Boolean).length} / 3` : '—'} label="Sign-off (HR · ED · MD)" tone={so?.next === 'done' ? 'ok' : 'warn'} />
           <Kpi v={counts.final || 0} label="Final" tone="ok" />
           <Kpi v={timeouts} label="Moved on after 48h" tone="bad" />
         </div>

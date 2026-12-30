@@ -3,7 +3,7 @@ import 'server-only';
 // including the FSO joint review (regional manager → Head of Support → Operations Manager), a dotted line and sign-off.
 import { q, one } from './db';
 import { firstRated, coAgreed, respond, secondRated } from './workflow';
-import { templateItems } from './data';
+import { templateItems, setSetting } from './data';
 
 export const demoOn = () => process.env.DEMO_MODE === '1';
 
@@ -17,16 +17,18 @@ const PEOPLE: P[] = [
   { sid: 'DEMO-06', name: 'Femi Demo', title: 'Field Support Engineer', unit: 'Support', region: 'North' },
   { sid: 'DEMO-07', name: 'Grace Demo', title: 'Admin Officer', unit: 'Admin', region: 'Head Office' },
   { sid: 'DEMO-08', name: 'Hauwa Demo', title: 'Human Resources Manager', unit: 'Human Resources', region: 'Head Office' },
+  { sid: 'DEMO-09', name: 'Ifeoma Demo', title: 'Managing Director', unit: 'Management & Operations', region: 'Head Office' },
 ];
 export const DEMO_ROLES: Record<string, string> = {
-  'DEMO-01': 'Regional manager — rates the FSOs first',
+  'DEMO-01': 'Regional manager (team lead) — rates the FSOs first',
   'DEMO-02': 'Head of Support — joint reviewer, must agree FSO ratings',
-  'DEMO-03': 'Operations Manager — second-line manager',
-  'DEMO-04': 'Executive Director — line director, signs off after HR',
+  'DEMO-03': 'Head of Operations — second-line manager',
+  'DEMO-04': 'Executive Director — signs off the whole appraisal after HR',
   'DEMO-05': 'FSO — self-assessment done, waiting for the regional manager',
-  'DEMO-06': 'FSO — finished by managers, waiting for HR sign-off',
+  'DEMO-06': 'FSO — finished: rated, agreed, reviewed and accepted',
   'DEMO-07': 'Admin Officer — has a dotted line to HR',
   'DEMO-08': 'HR Manager (as staff) — dotted-line manager for Admin',
+  'DEMO-09': 'Managing Director — last sign-off of the whole appraisal',
 };
 
 export async function demoPeople() {
@@ -60,7 +62,9 @@ export async function seedDemo() {
   for (const fso of ['DEMO-05', 'DEMO-06'])
     await set(fso, { first_line_id: pk['DEMO-01'], co_reviewer_id: pk['DEMO-02'], second_line_id: pk['DEMO-03'], director_id: pk['DEMO-04'] });
   await set('DEMO-07', { first_line_id: pk['DEMO-03'], dotted_line_id: pk['DEMO-08'], second_line_id: pk['DEMO-04'], director_id: pk['DEMO-04'] });
-  for (const m of ['DEMO-01', 'DEMO-02', 'DEMO-03', 'DEMO-04', 'DEMO-08']) await set(m, { template_id: safe?.id ?? null, director_id: m === 'DEMO-04' ? null : pk['DEMO-04'] });
+  for (const m of ['DEMO-01', 'DEMO-02', 'DEMO-03', 'DEMO-04', 'DEMO-08', 'DEMO-09']) await set(m, { template_id: safe?.id ?? null, director_id: m === 'DEMO-04' || m === 'DEMO-09' ? null : pk['DEMO-04'] });
+  // the demo ED and MD sign off the whole appraisal (test site only)
+  await setSetting('edStaff', pk['DEMO-04']); await setSetting('mdStaff', pk['DEMO-09']);
 
   // an open appraisal to hold the demo forms
   let c = await one<{ id: number; response_hours: number }>("SELECT id, response_hours FROM cycles WHERE status='open' ORDER BY opens_on DESC LIMIT 1");
@@ -89,7 +93,7 @@ export async function seedDemo() {
     await q(`UPDATE appraisals SET state='first', self_submitted_at=now(), strengths='Fast response to merchant calls', skill_gaps='Excel reporting; time management' WHERE id=$1`, [a!.id]);
   }
   await q("UPDATE appraisals SET dotted_note='Very reliable with front-desk records; needs to improve follow-up on visitor logs.', dotted_at=now() WHERE id=$1", [ap['DEMO-07']]);
-  // Femi: walked through every manager step, so HR can try sign-off at once
+  // Femi: walked through every manager step, so his form is final
   const f = ap['DEMO-06'];
   const items = await templateItems((await one<{ template_id: number }>('SELECT template_id FROM appraisals WHERE id=$1', [f]))!.template_id);
   for (const i of items) await q(`INSERT INTO responses(appraisal_id,item_id,first_rating) VALUES($1,$2,$3)

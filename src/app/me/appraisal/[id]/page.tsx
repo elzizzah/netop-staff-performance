@@ -29,7 +29,7 @@ export default async function SelfAssessment({ params, searchParams }: { params:
         <input type="hidden" name="id" value={a.id} />
         <div style={{ flex: '999 1 520px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 }}>
           <Head kicker={<><Link href="/me">← My appraisals</Link> · {a.cycle_name} · Self-assessment</>} title="Competency self-assessment"
-            sub={`${a.name} · ${a.job_title || 'Staff'} · First-line manager: ${a.first_name || 'not set yet'}`} />
+            sub={`${a.name} · ${a.job_title || 'Staff'} · Team lead (first-line manager): ${a.first_name || 'not set yet'}`} />
           <Flash ok={sp.ok} err={sp.err} />
           {a.returned_note && <div className="msg go"><b>Returned by your manager:</b> “{a.returned_note}”</div>}
           {locked && <div className="msg ok">You submitted this form. It is now with your manager, so it can no longer be changed.</div>}

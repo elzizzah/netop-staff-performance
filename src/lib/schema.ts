@@ -179,6 +179,17 @@ ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS dir_signoff_by TEXT;
 ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS dir_signoff_note TEXT;
 ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS signoff_returned TEXT;
 ALTER TABLE appraisals ADD COLUMN IF NOT EXISTS own_aspects TEXT;
+ALTER TABLE cycles ADD COLUMN IF NOT EXISTS hr_signed_at TIMESTAMPTZ;
+ALTER TABLE cycles ADD COLUMN IF NOT EXISTS hr_note TEXT;
+ALTER TABLE cycles ADD COLUMN IF NOT EXISTS ed_signed_at TIMESTAMPTZ;
+ALTER TABLE cycles ADD COLUMN IF NOT EXISTS ed_by TEXT;
+ALTER TABLE cycles ADD COLUMN IF NOT EXISTS ed_note TEXT;
+ALTER TABLE cycles ADD COLUMN IF NOT EXISTS md_signed_at TIMESTAMPTZ;
+ALTER TABLE cycles ADD COLUMN IF NOT EXISTS md_by TEXT;
+ALTER TABLE cycles ADD COLUMN IF NOT EXISTS md_note TEXT;
+ALTER TABLE cycles ADD COLUMN IF NOT EXISTS signoff_back_note TEXT;
+ALTER TABLE cycles ADD COLUMN IF NOT EXISTS signoff_back_by TEXT;
+ALTER TABLE cycles ADD COLUMN IF NOT EXISTS signoff_back_at TIMESTAMPTZ;
 CREATE INDEX IF NOT EXISTS idx_appr_state ON appraisals(state);
 -- Admin and Human Resources are separate units (only changes forms still on the old combined name)
 UPDATE templates SET unit = CASE WHEN lower(name) LIKE 'human resources%' THEN 'Human Resources' ELSE 'Admin' END WHERE unit = 'Admin & HR';

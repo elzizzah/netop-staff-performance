@@ -4,7 +4,9 @@
 //   Confirmation (new staff, no mid-year score) = year-end 70% or more => due for confirmation
 
 export const PASS_MARK = 0.7;
-export const REGIONS = ['Head Office', 'Lagos', 'South-West', 'South-South & South-East', 'North'] as const;
+// NETOP's 4 field regions, plus Lagos and Head Office. The last one is the old combined region from earlier files;
+// a headcount upload moves people to South-South or South-East by their location.
+export const REGIONS = ['Head Office', 'Lagos', 'South-West', 'South-East', 'South-South', 'North', 'South-South & South-East'] as const;
 export const RANK: Record<string, number> = { D: 1, C: 2, B: 3, A: 4, 'A*': 5 };
 export const RATINGS = ['A*', 'A', 'B', 'C', 'D'] as const;
 export const LABELS: Record<string, string> = {

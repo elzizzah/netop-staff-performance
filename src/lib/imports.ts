@@ -308,7 +308,8 @@ function isoDate(v: string | null) {
 }
 const STATE_REGION: [RegExp, string][] = [
   [/lagos/i, 'Lagos'], [/oyo|ogun|osun|ondo|ekiti|kwara|ibadan/i, 'South-West'],
-  [/port.?harcourt|rivers|delta|edo|imo|enugu|ebonyi|anambra|abia|calabar|cross|bayelsa|akwa/i, 'South-South & South-East'],
+  [/imo|enugu|ebonyi|anambra|abia/i, 'South-East'],
+  [/port.?harcourt|rivers|delta|edo|calabar|cross|bayelsa|akwa/i, 'South-South'],
   [/abuja|fct|niger|adamawa|bauchi|benue|borno|kano|jos|plateau|kogi|katsina|kaduna|gombe|nasarawa|sokoto|kebbi|zamfara|jigawa|yobe|taraba/i, 'North'],
 ];
 const regionOf = (loc: string | null) => STATE_REGION.find(([re]) => re.test(loc || ''))?.[1] ?? 'Head Office';
@@ -368,6 +369,9 @@ export async function importDirectory(rows: DirRow[], opts: { addMissing?: boole
              first_line_id=COALESCE($6,first_line_id), second_line_id=COALESCE($7,second_line_id), co_reviewer_id=COALESCE($8,co_reviewer_id),
              dotted_line_id=COALESCE($9,dotted_line_id), director_id=COALESCE($10,director_id) WHERE id=$1`,
       [pk, r.email?.toLowerCase() || null, r.unit, r.job_title, r.joined, f, s2, co, dl, di]);
+    // the old combined region is split by the person's location
+    const reg = r.location ? regionOf(r.location) : null;
+    if (reg === 'South-East' || reg === 'South-South') await q("UPDATE staff SET region=$2 WHERE id=$1 AND region='South-South & South-East'", [pk, reg]);
     updated++;
   }
   return { updated, added, missing, unclear: [...unclear], fuzzy };

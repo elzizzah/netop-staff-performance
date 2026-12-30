@@ -1,4 +1,5 @@
 'use server';
+import { applySupportRule } from '@/lib/support-rule';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { q, one } from '@/lib/db';
@@ -200,6 +201,7 @@ export async function uploadDirectory(fd: FormData) {
   try { rows = f ? parseDirectory(f.buf) : []; } catch { rows = []; }
   if (!rows.length) go('/hr/manage', undefined, 'No rows found. The sheet needs a "Staff ID" or "Employee Name" column (the pre-filled list or HR\'s headcount report).');
   const r = await importDirectory(rows, { addMissing: fd.get('add_missing') === 'on' });
+  await applySupportRule(); // keep the FSO routes after the headcount resets team leads
   // the full report is kept for the Manage page (too long for a message)
   await q("INSERT INTO settings(key,value) VALUES('directory_report',$1) ON CONFLICT (key) DO UPDATE SET value=excluded.value",
     [JSON.stringify({ at: new Date().toISOString(), ...r })]);
@@ -374,16 +376,12 @@ export async function saveFormAssignments(fd: FormData) {
 // ---------- approvals and joint reviews ----------
 export async function saveApprovals(fd: FormData) {
   await requireHR();
-  const mode = str(fd, 'signoff');
-  await setSetting('signoff', (['none', 'hr', 'hr+director'].includes(mode) ? mode : 'hr+director') as 'none' | 'hr' | 'hr+director');
+  await setSetting('edStaff', int(fd, 'edStaff') || null);
+  await setSetting('mdStaff', int(fd, 'mdStaff') || null);
   const hs = int(fd, 'headOfSupport');
   await setSetting('headOfSupport', hs || null);
-  let n = 0;
-  if (hs && fd.get('apply_fso') === 'on') {
-    // FSO handshake: the regional manager rates, the Head of Support agrees, the Operations Manager reviews
-    n = (await q(`UPDATE staff SET co_reviewer_id=$1 WHERE active AND id<>$1 AND first_line_id IS DISTINCT FROM $1
-                   AND (job_title ILIKE '%field support%' OR job_title ILIKE '%fso%') RETURNING id`, [hs])).length;
-  }
-  await audit('hr_manager', 'approvals_saved', `${mode}; head of support ${hs || '-'}; ${n} FSOs`);
-  go('/hr/manage', `Saved.${n ? ` ${n} FSOs now have the Head of Support as joint reviewer.` : ''}`);
+  await setSetting('lagosFsoLead', int(fd, 'lagosFsoLead') || null);
+  const r = hs ? await applySupportRule() : { lagos: 0, upcountry: 0, moved: 0 };
+  await audit('hr_manager', 'approvals_saved', `ED ${int(fd, 'edStaff') || '-'}; MD ${int(fd, 'mdStaff') || '-'}; head of support ${hs || '-'}; FSOs: ${r.lagos} Lagos, ${r.upcountry} upcountry`);
+  go('/hr/manage', `Saved.${hs ? ` FSO routes set: ${r.lagos} Lagos FSOs (team lead → Head of Support → HOO), ${r.upcountry} upcountry FSOs (regional manager → Head of Support → HOO)${r.moved ? `, of which ${r.moved} moved from the Head of Support to their regional manager` : ''}.` : ''}`);
 }

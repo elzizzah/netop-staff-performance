@@ -91,51 +91,15 @@ async function compute(a: Row, which: 'first' | 'final') {
   return score(items, ratings, a.kpi_weight, a.comp_weight);
 }
 
-/** Managers have finished. With sign-off switched on, the form waits for HR (then the director); otherwise it is final. */
+/** Managers have finished: the form is final. (HR, the ED and the MD sign off the whole appraisal later, not each form.) */
 async function managersDone(id: number, how: string) {
   const a = await getAppraisal(id);
-  if (!a || ['final', 'hr_signoff', 'dir_signoff'].includes(a.state)) return;
-  const mode = (await getSettings()).signoff;
-  if (mode === 'none') return finalize(id, how);
-  const s = await compute(a, 'final');
-  const rating = ratingFor(s.total, (await getSettings()).bands);
-  await q("UPDATE appraisals SET state='hr_signoff', managers_done_at=now(), a_score=$2, b_score=$3, total=$4, rating=$5, signoff_returned=NULL WHERE id=$1",
-    [id, s.a, s.b, s.total, rating]);
-  await q("INSERT INTO audit(actor,action,detail) VALUES('system','ready_for_signoff',$1)", [`${a.staff_id} · ${a.cycle_name} · ${s.total.toFixed(2)}% (${how})`]);
+  if (!a || a.state === 'final') return;
+  return finalize(id, how);
 }
-
-/** HR Manager signs off. Next: the line director (when that step is on), else final. */
-export async function hrSignoff(id: number, note: string | null) {
-  const a = await getAppraisal(id);
-  if (!a || a.state !== 'hr_signoff') return false;
-  const mode = (await getSettings()).signoff;
-  await q("UPDATE appraisals SET hr_signoff_at=now(), hr_signoff_note=$2 WHERE id=$1", [id, note]);
-  if (mode === 'hr+director') { await q("UPDATE appraisals SET state='dir_signoff' WHERE id=$1", [id]); return true; }
-  await finalize(id, 'signed off by HR');
-  return true;
-}
-/** The director signs off: the appraisal becomes final. */
-export async function dirSignoff(id: number, by: string, note: string | null) {
-  const a = await getAppraisal(id);
-  if (!a || a.state !== 'dir_signoff') return false;
-  await q("UPDATE appraisals SET dir_signoff_at=now(), dir_signoff_by=$2, dir_signoff_note=$3 WHERE id=$1", [id, by, note]);
-  await finalize(id, `signed off by HR and ${by}`);
-  return true;
-}
-/** HR or a director sends a form back to the managers with a note. */
-export async function sendBackFromSignoff(id: number, note: string, by: string) {
-  const a = await getAppraisal(id);
-  if (!a || !['hr_signoff', 'dir_signoff'].includes(a.state)) return false;
-  const to = a.second_line_id ? 'second' : 'first';
-  await q("UPDATE appraisals SET state=$2, signoff_returned=$3, hr_signoff_at=NULL, dir_signoff_at=NULL WHERE id=$1", [id, to, `${by}: ${note}`]);
-  const who = to === 'second' ? { email: a.second_email, name: a.second_name } : { email: a.first_email, name: a.first_name };
-  await send({
-    to: who.email, template: 'signoff_returned', appraisalId: id, dedupe: `sbreturn:${id}:${Date.now()}`,
-    subject: `${a.name}'s appraisal was sent back for a change`, greeting: `Hello ${first(who.name)},`,
-    lines: [`${by} sent <b>${a.name}</b>'s ${a.cycle_name} appraisal back to you with this note:`, `“${note}”`, 'Please review it and submit again.'],
-    cta: { label: 'Open the appraisal', path: `/team/review/${id}` },
-  });
-  return true;
+/** Forms left waiting under the old per-form sign-off are made final. */
+export async function finishOldSignoffs() {
+  for (const { id } of await q<{ id: number }>("SELECT id FROM appraisals WHERE state IN ('hr_signoff','dir_signoff')")) await finalize(id, 'managers finished');
 }
 
 async function finalize(id: number, how: string) {
@@ -369,8 +333,7 @@ export async function closeCycle(cycleId: number) {
   if (!c || c.status === 'closed') return;
   // anything still waiting only on the employee's response is finalised as it stands; the rest is marked not completed
   for (const { id } of await q<{ id: number }>("SELECT id FROM appraisals WHERE cycle_id=$1 AND state='confirm2'", [cycleId])) await managersDone(id, 'closed with appraisal');
-  // forms waiting for HR or director sign-off stay open for sign-off after the appraisal closes
-  const DONE = "('final','hr_signoff','dir_signoff')";
+  const DONE = "('final')";
   const open = await q<Row>(`SELECT a.id, a.state, s.name, s.staff_id FROM appraisals a JOIN staff s ON s.id=a.staff_pk WHERE a.cycle_id=$1 AND a.state NOT IN ${DONE}`, [cycleId]);
   await q(`UPDATE appraisals SET state='incomplete' WHERE cycle_id=$1 AND state NOT IN ${DONE}`, [cycleId]);
   await q("UPDATE cycles SET status='closed' WHERE id=$1", [cycleId]);

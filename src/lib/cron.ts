@@ -3,7 +3,8 @@ import { q, one, Row } from './db';
 import { send, setBudget } from './mail';
 import { formProblems, problemText } from './forms';
 import { getSettings } from './data';
-import { openCycle, processTimeouts, closeCycle, sendInvites } from './workflow';
+import { openCycle, processTimeouts, closeCycle, sendInvites, finishOldSignoffs } from './workflow';
+import { signoffReminders } from './signoff';
 import { fmtDate, fmtDateTime } from './util';
 
 // Called every hour by the free scheduler (cron-job.org) → GET /api/cron with the CRON_SECRET.
@@ -83,6 +84,7 @@ export async function tick(now = new Date()) {
   // 2b. Finish sending invitations for appraisals opened in the last 3 days (large teams take more than one run).
   for (const c of await q<Row>("SELECT id FROM cycles WHERE status='open' AND opens_on >= $1::date", [addDays(today, -3)])) await sendInvites(c.id);
 
+  await finishOldSignoffs();
   // 3. The 48-hour rule.
   const moved = await processTimeouts();
   if (moved) log.push(`${moved} moved on after the response window`);
@@ -90,7 +92,7 @@ export async function tick(now = new Date()) {
   // 4. Reminders — once a day, from 08:00 Lagos time.
   if (hour >= 8 && !(settings.skipWeekends && ['Sat', 'Sun'].includes(lagosWeekday(now)))) {
     const sent = await reminders(today, settings.gentleEveryDays, settings.dailyLastDays);
-    const so = await signoffDigest(today);
+    const so = await signoffReminders(today);
     if (so) log.push(`sign-off reminders: ${so}`);
     if (sent) log.push(`${sent} reminder emails`);
   }
@@ -203,31 +205,6 @@ async function reminders(today: string, gentle: number, daily: number) {
       lines: [`<b>${overdue.length}</b> appraisal step(s) are overdue today. Reminders have been sent and managers copied where needed.`],
       cta: { label: 'Open the overview', path: '/hr' },
     });
-  }
-  return n;
-}
-
-/** One email a day to HR and to each director while appraisals wait for their sign-off. */
-async function signoffDigest(today: string) {
-  let n = 0;
-  const hrWait = (await one<{ n: number }>("SELECT COUNT(*)::int AS n FROM appraisals WHERE state='hr_signoff'"))?.n || 0;
-  if (hrWait) for (const hr of hrEmails()) {
-    const r = await send({ bulk: true, to: hr, template: 'signoff_hr', dedupe: `sohr:${today}:${hr}`,
-      subject: `${hrWait} appraisal(s) waiting for HR sign-off`, greeting: 'Hello HR,',
-      lines: [`<b>${hrWait}</b> appraisal(s) have been completed by the managers and are waiting for your sign-off.`],
-      cta: { label: 'Open sign-off', path: '/signoff' } });
-    if (r === 'sent' || r === 'not configured') n++;
-  }
-  const dirs = await q<{ id: number | null; email: string | null; name: string | null; n: number }>(
-    `SELECT d.id, d.email, d.name, COUNT(*)::int AS n FROM appraisals a LEFT JOIN staff d ON d.id=a.director_id
-      WHERE a.state='dir_signoff' GROUP BY d.id, d.email, d.name`);
-  const general = (process.env.DIRECTOR_EMAILS || '').split(',').map((x) => x.trim()).filter(Boolean);
-  for (const d of dirs) for (const to of d.email ? [d.email] : general) {
-    const r = await send({ bulk: true, to, template: 'signoff_director', dedupe: `sodir:${today}:${to}`,
-      subject: `${d.n} appraisal(s) waiting for your sign-off`, greeting: `Hello ${d.name ? firstName(d.name) : 'Director'},`,
-      lines: [`<b>${d.n}</b> appraisal(s) have been signed off by HR and now need your approval.`],
-      cta: { label: 'Open sign-off', path: '/signoff' } });
-    if (r === 'sent' || r === 'not configured') n++;
   }
   return n;
 }

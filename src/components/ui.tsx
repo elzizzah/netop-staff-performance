@@ -18,7 +18,7 @@ export function Bar({ label, value, max, text, color }: { label: string; value: 
       <span className="v">{text ?? value}</span></div>
   );
 }
-export const STEPS = ['Self-assessment', 'First-line rating', 'You confirm (48h)', 'Second-line rating', 'You confirm (48h)', 'HR & director sign-off', 'Final'];
+export const STEPS = ['Self-assessment', 'First-line rating', 'You confirm (48h)', 'Second-line rating', 'You confirm (48h)', 'Final'];
 export function Steps({ step }: { step: number }) {
   return (
     <ol className="steps">

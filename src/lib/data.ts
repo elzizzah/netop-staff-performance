@@ -15,13 +15,15 @@ export type Settings = {
   yearEndStart: string;        // MM-DD the year-end appraisal opens
   weeklyHrSummary: boolean;
   orgName: string;
-  signoff: 'none' | 'hr' | 'hr+director'; // approval steps after the managers finish
+  edStaff: number | null;                  // Executive Director (signs off the whole appraisal after HR)
+  mdStaff: number | null;                  // Managing Director (last sign-off)
   headOfSupport: number | null;            // joint reviewer for FSO appraisals (staff id)
+  lagosFsoLead: number | null;             // Lagos FSO team lead (rates Lagos FSOs first)
 };
 const DEFAULTS: Settings = {
   bands: DEFAULT_BANDS, gentleEveryDays: 3, dailyLastDays: 3, skipWeekends: false, autoCreate: true,
   midStart: '04-24', yearEndStart: '11-20', weeklyHrSummary: true, orgName: 'NETOP Business Systems',
-  signoff: 'hr+director', headOfSupport: null,
+  edStaff: null, mdStaff: null, headOfSupport: null, lagosFsoLead: null,
 };
 export async function getSettings(): Promise<Settings> {
   const rows = await q<{ key: string; value: string }>('SELECT key, value FROM settings');
@@ -155,4 +157,4 @@ export const STATE_LABEL: Record<string, string> = {
   second: 'Second-line rating', confirm2: 'Waiting for employee (48h)', hr_signoff: 'Waiting for HR sign-off', dir_signoff: 'Waiting for director sign-off',
   final: 'Final', incomplete: 'Not completed',
 };
-export const STATE_STEP: Record<string, number> = { self: 0, first: 1, handshake: 1, confirm1: 2, reply1: 2, second: 3, confirm2: 4, hr_signoff: 5, dir_signoff: 5, final: 6, incomplete: 6 };
+export const STATE_STEP: Record<string, number> = { self: 0, first: 1, handshake: 1, confirm1: 2, reply1: 2, second: 3, confirm2: 4, hr_signoff: 5, dir_signoff: 5, final: 5, incomplete: 5 };

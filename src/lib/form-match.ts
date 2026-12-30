@@ -24,7 +24,7 @@ export function normTitle(s: string | null | undefined) {
     .map((w) => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w))
     .join(' ');
 }
-const UPCOUNTRY_REGIONS = new Set(['North', 'South-West', 'South-South & South-East']);
+const UPCOUNTRY_REGIONS = new Set(['North', 'South-West', 'South-East', 'South-South', 'South-South & South-East']);
 
 /** Best form for a job title. Returns null when nothing is a clear match (HR then picks by hand). */
 export function matchForm(jobTitle: string | null | undefined, region: string | null | undefined, forms: Tpl[]) {
