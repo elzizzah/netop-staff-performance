@@ -127,6 +127,8 @@ export default async function Manage({ searchParams }: { searchParams: Promise<{
             <option value="">— not set —</option>{allStaff.map((m) => <option key={m.id} value={m.id}>{m.name}{m.job_title ? ` · ${m.job_title}` : ''}</option>)}</select></label>
           <label className="f">Head of Business Development (rates BDMs)<select name="headOfBD" defaultValue={st.headOfBD ?? ''}>
             <option value="">— not set —</option>{allStaff.map((m) => <option key={m.id} value={m.id}>{m.name}{m.job_title ? ` · ${m.job_title}` : ''}</option>)}</select></label>
+          <label className="f">Head of Finance (rates everyone in finance)<select name="headOfFinance" defaultValue={st.headOfFinance ?? ''}>
+            <option value="">— not set —</option>{allStaff.map((m) => <option key={m.id} value={m.id}>{m.name}{m.job_title ? ` · ${m.job_title}` : ''}</option>)}</select></label>
           <label className="f">Repairs team lead<select name="repairsLead" defaultValue={st.repairsLead ?? ''}>
             <option value="">— not set —</option>{allStaff.map((m) => <option key={m.id} value={m.id}>{m.name}{m.job_title ? ` · ${m.job_title}` : ''}</option>)}</select></label>
         </div>
@@ -137,7 +139,7 @@ export default async function Manage({ searchParams }: { searchParams: Promise<{
           Repairs officers: repairs team lead → HOO. Call centre and configuration officers: their team lead → HOO.<br />
           Team leads (call centre, configuration, repairs) and the Head of Support: HOO. Drivers and admin officers: HOO.<br />
           Lagos front desk: HR Manager. Upcountry front desk: regional manager → HR Manager.<br />
-          BDMs: Head of Business Development. Managers and heads: Executive Director.<br />
+          Finance staff: Head of Finance. BDMs and BDOs: Head of Business Development. Managers and heads: Executive Director.<br />
           Where one person rates, they do both steps (team lead and line manager).</p>
         <div className="actions" style={{ marginTop: 12 }}><button className="btn" type="submit">Save approvals</button></div>
       </form>

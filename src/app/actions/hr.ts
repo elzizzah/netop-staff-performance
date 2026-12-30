@@ -380,7 +380,7 @@ export async function saveApprovals(fd: FormData) {
   await setSetting('mdStaff', int(fd, 'mdStaff') || null);
   const hs = int(fd, 'headOfSupport');
   await setSetting('headOfSupport', hs || null);
-  for (const k of ['lagosFsoLead', 'headOfOps', 'hrManagerStaff', 'headOfBD', 'repairsLead'] as const) await setSetting(k, int(fd, k) || null);
+  for (const k of ['lagosFsoLead', 'headOfOps', 'hrManagerStaff', 'headOfBD', 'repairsLead', 'headOfFinance'] as const) await setSetting(k, int(fd, k) || null);
   const r = await applyAllRoutes();
   await audit('hr_manager', 'approvals_saved', `ED ${int(fd, 'edStaff') || '-'}; MD ${int(fd, 'mdStaff') || '-'}; head of support ${hs || '-'}; FSOs: ${r.lagos} Lagos, ${r.upcountry} upcountry`);
   go('/hr/manage', `Saved.${hs ? ` FSO routes set: ${r.lagos} Lagos FSOs (team lead → Head of Support → HOO), ${r.upcountry} upcountry FSOs (regional manager → Head of Support → HOO)${r.moved ? `, of which ${r.moved} moved from the Head of Support to their regional manager` : ''}.` : ''}`);

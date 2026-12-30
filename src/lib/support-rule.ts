@@ -59,7 +59,7 @@ export async function applyRouteRules(): Promise<number> {
  *  they do both steps (team lead and line manager). Later lines override earlier ones. */
 export async function applyStructure(): Promise<number> {
   const st = await getSettings();
-  const { headOfOps: hoo, hrManagerStaff: hrm, headOfBD: bd, edStaff: ed, mdStaff: md, headOfSupport: hs, lagosFsoLead: lead, repairsLead: rep } = st;
+  const { headOfOps: hoo, hrManagerStaff: hrm, headOfBD: bd, edStaff: ed, mdStaff: md, headOfSupport: hs, lagosFsoLead: lead, repairsLead: rep, headOfFinance: fin } = st;
   const top = [ed ?? -1, md ?? -1];
   let n = 0;
   /** Route matching staff. `where` uses $1, $2… for args. first: a person or 'keep'; second: a person, 'same' (= first) or 'keep'. */
@@ -74,7 +74,8 @@ export async function applyStructure(): Promise<number> {
   // managers and heads → ED at both steps
   if (ed) await set(`job_title ~* '(manager|head|chief|director)' AND job_title !~* 'bus.*dev'`, [], ed, 'same');
   // BDMs / regional managers → Head of BD at both steps
-  if (bd) await set(`job_title ~* 'bus.*dev.*manager' AND id <> $1`, [bd], bd, 'same');
+  // BDMs / regional managers and BDOs → Head of BD at both steps
+  if (bd) await set(`job_title ~* 'bus.*dev' AND id <> $1`, [bd], bd, 'same');
   // team leads (call centre, configuration, repairs, Head of Support) → HOO at both steps
   if (hoo) await set(`id <> $1 AND (id IN ($2,$3) OR (job_title ~* '(call cent|configuration)' AND id IN (SELECT first_line_id FROM staff WHERE active AND first_line_id IS NOT NULL)))`,
     [hoo, hs ?? -1, rep ?? -1], hoo, 'same', ', co_reviewer_id=NULL');
@@ -87,6 +88,8 @@ export async function applyStructure(): Promise<number> {
     // drivers and admin officers → HOO at both steps
     await set(`job_title ~* '(driver|administrative officer)'`, [], hoo, 'same');
   }
+  // finance: the Head of Finance rates everyone in finance, at both steps
+  if (fin) await set(`id <> $1 AND (job_title ~* '(accountant|finance|account officer)' OR unit ~* 'finance|account')`, [fin], fin, 'same');
   if (hrm) {
     // front desk: upcountry (team lead is a regional manager) → regional manager, then the HR Manager;
     // Lagos (no team lead, or HOO/HR in the headcount) → HR Manager at both steps

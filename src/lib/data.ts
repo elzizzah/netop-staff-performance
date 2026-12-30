@@ -25,12 +25,13 @@ export type Settings = {
   hrManagerStaff: number | null;           // the HR Manager's own staff record (rates Lagos front desk)
   headOfBD: number | null;                 // Head of Customer Experience & Merchant Acquisition (rates BDMs)
   repairsLead: number | null;              // repairs team lead
+  headOfFinance: number | null;            // rates everyone in finance
   routeRules: RouteRule[];                 // HR's routing rules by job title (applied after every headcount upload)
 };
 const DEFAULTS: Settings = {
   bands: DEFAULT_BANDS, gentleEveryDays: 3, dailyLastDays: 3, skipWeekends: false, autoCreate: true,
   midStart: '04-24', yearEndStart: '11-20', weeklyHrSummary: true, orgName: 'NETOP Business Systems',
-  edStaff: null, mdStaff: null, headOfSupport: null, lagosFsoLead: null, headOfOps: null, hrManagerStaff: null, headOfBD: null, repairsLead: null, routeRules: [],
+  edStaff: null, mdStaff: null, headOfSupport: null, lagosFsoLead: null, headOfOps: null, hrManagerStaff: null, headOfBD: null, repairsLead: null, headOfFinance: null, routeRules: [],
 };
 export async function getSettings(): Promise<Settings> {
   const rows = await q<{ key: string; value: string }>('SELECT key, value FROM settings');
