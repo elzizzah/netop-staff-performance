@@ -4,10 +4,12 @@ import { q } from '@/lib/db';
 import { allPeople, currentCycle, STATE_LABEL } from '@/lib/data';
 import { onProbation, pct, REGIONS } from '@/lib/rules';
 import TableSearch from '@/components/TableSearch';
-import { Shell, Head, Tag, FrameworkCheck } from '@/components/ui';
+import { Shell, Head, Tag, FrameworkCheck, Flash } from '@/components/ui';
+import { findDuplicates } from '@/lib/duplicates';
+import { mergeDuplicate, notDuplicate } from '@/app/actions/hr';
 
 export const dynamic = 'force-dynamic';
-type SP = { q?: string; region?: string; conf?: string; status?: string };
+type SP = { q?: string; region?: string; conf?: string; status?: string; ok?: string; err?: string };
 
 export default async function StaffRecords({ searchParams }: { searchParams: Promise<SP> }) {
   const s = await requireHRorDirector();
@@ -29,11 +31,26 @@ export default async function StaffRecords({ searchParams }: { searchParams: Pro
       default: return p.s.active;
     }
   });
+  const dups = s.role === 'hr_manager' && sp.status !== 'inactive' ? await findDuplicates() : [];
   const qs = new URLSearchParams(Object.entries(sp).filter(([, v]) => v) as [string, string][]).toString();
   return (
     <Shell session={s} active="/hr/staff">
       <Head kicker={`Signed in: ${s.role === 'hr_manager' ? 'HR Manager (full access)' : 'Director (view-only access)'}`} title="Staff records"
         right={<><a className="btn o" href={`/api/export/staff?${qs}`}>Download details (CSV)</a>{s.role === 'hr_manager' && <Link className="btn" href="/hr/staff/new">+ Add employee</Link>}</>} />
+      <Flash ok={sp.ok} err={sp.err} />
+      {dups.length > 0 && <section className="card" id="duplicates">
+        <h2>Possible duplicates ({dups.length})</h2>
+        <p className="sub">These look like the same person entered twice (for example a short name in the headcount and the full name from the ID card list). Merge keeps the record with the real Staff ID and results, and takes the job title, email and managers from the other one.</p>
+        <div className="tw"><table className="t"><thead><tr><th>Keep</th><th>Merge into it</th><th></th></tr></thead><tbody>
+          {dups.map((d) => <tr key={`${d.keep.id}-${d.drop.id}`}>
+            <td><b>{d.keep.name}</b><div className="small muted">{d.keep.staff_id} · {d.keep.job_title || 'no job title'}</div></td>
+            <td><b>{d.drop.name}</b><div className="small muted">{d.drop.staff_id} · {d.drop.job_title || 'no job title'}</div>{d.sure && <Tag tone="ok">likely the same</Tag>}</td>
+            <td><div className="actions">
+              <form action={mergeDuplicate}><input type="hidden" name="keep" value={d.keep.id} /><input type="hidden" name="drop" value={d.drop.id} /><button className="btn sm" type="submit">Merge</button></form>
+              <form action={notDuplicate}><input type="hidden" name="a" value={d.keep.id} /><input type="hidden" name="b" value={d.drop.id} /><button className="btn o sm" type="submit">Not the same</button></form>
+            </div></td></tr>)}
+        </tbody></table></div>
+      </section>}
       <form className="card" style={{ padding: 16 }}>
         <div className="actions" style={{ alignItems: 'flex-end', gap: 12 }}>
           <label className="f" style={{ flex: '1 1 200px' }}>Search<input type="search" name="q" defaultValue={sp.q} placeholder="Search name or Staff ID" /></label>

@@ -31,7 +31,9 @@ export default async function Templates({ searchParams }: { searchParams: Promis
     </nav>
   );
   if (sp.tab === 'who') return <WhoGetsWhich session={s} sp={sp} tabs={tabs} list={list} def={def} choices={choices} bad={bad} />;
+  // HR: every form counts as 100%. A total like 99.5% or 115% (as in HR's Excel files) is scaled to 100% when scoring.
   const okW = (w: number) => Math.abs(w - 100) < 0.01;
+  const scaled = list.filter((f) => f.w > 0 && !okW(f.w));
 
   // ---------- create a new form ----------
   if (sp.new) return (
@@ -137,11 +139,12 @@ export default async function Templates({ searchParams }: { searchParams: Promis
         <div><b>3</b><span>Each person gets the form for their <b>job title</b> automatically. Check it in <a href="/hr/templates?tab=who">Who gets which form</a>.</span></div>
       </div>
       {tabs}
-      {bad.length > 0 && <div className="msg bad">Fix before the next appraisal — KPI weights must total 100%: {bad.map((b, i) => <span key={b.id}>{i ? ', ' : ''}<a href={`/hr/templates?t=${b.id}`}>{b.name}</a> ({Math.round(b.w * 100) / 100}%)</span>)}.</div>}
+      {bad.length > 0 && <div className="msg bad">Fix before the next appraisal — these forms have no KPI weights: {bad.map((b, i) => <span key={b.id}>{i ? ', ' : ''}<a href={`/hr/templates?t=${b.id}`}>{b.name}</a></span>)}.</div>}
+      {scaled.length > 0 && <div className="msg">Every form counts as 100%. These forms’ KPI weights add up to a different total in the Excel file, so the portal scales them to 100% when it works out the score (each KPI keeps its share): {scaled.map((f, i) => <span key={f.id}>{i ? ', ' : ''}<a href={`/hr/templates?t=${f.id}`}>{f.name}</a> ({Math.round(f.w * 100) / 100}%)</span>)}.</div>}
       <div className="grid g4">
         <Kpi v={list.length} label="Forms" />
         <Kpi v={units.length} label="Units" />
-        <Kpi v={list.filter((f) => !okW(f.w)).length} label="Forms to fix" tone={list.some((f) => !okW(f.w)) ? 'bad' : 'ok'} />
+        <Kpi v={list.filter((f) => f.w <= 0).length} label="Forms to fix" tone={list.some((f) => f.w <= 0) ? 'bad' : 'ok'} />
         <Kpi v={none.length} label="Staff with no form" tone={none.length ? 'bad' : 'ok'} />
       </div>
       <div className="between"><span /><TableSearch scope="page" placeholder="Search forms (job role or unit)" /></div>
@@ -158,7 +161,7 @@ export default async function Templates({ searchParams }: { searchParams: Promis
             <tbody>{forms.map((f) => <tr key={f.id}>
               <td><a className="form-link" href={`/hr/templates?t=${f.id}`}><b>{f.name}</b></a>{f.id === def && <div className="small muted">Default form</div>}</td>
               <td>{f.k}</td>
-              <td>{okW(f.w) ? <Tag tone="ok">100% ✓</Tag> : <Tag tone="bad">{Math.round(f.w * 100) / 100}% — fix</Tag>}</td>
+              <td>{okW(f.w) ? <Tag tone="ok">100% ✓</Tag> : f.w > 0 ? <Tag tone="go">{Math.round(f.w * 100) / 100}% → 100%</Tag> : <Tag tone="bad">no weights — fix</Tag>}</td>
               <td>{usedBy.get(f.id) || 0}</td>
               <td style={{ textAlign: 'right' }}><a className="btn o sm" href={`/hr/templates?t=${f.id}`}>Open & edit</a></td>
             </tr>)}</tbody></table></div>
@@ -178,7 +181,7 @@ export default async function Templates({ searchParams }: { searchParams: Promis
   );
 }
 
-const VIA = { own: ['Set by HR', 'p'], title: ['By job title', 'ok'], default: ['Default form', 'go'], none: ['No form', 'bad'] } as const;
+const VIA = { own: ['Set by HR', 'p'], title: ['By job title', 'ok'], default: ['Default form', 'go'], none: ['No form', 'bad'], exempt: ['Not appraised (ED/MD)', 'go'] } as const;
 
 async function WhoGetsWhich({ session, sp, tabs, list, def, choices, bad }: {
   session: Awaited<ReturnType<typeof requireHR>>; sp: { ok?: string; err?: string; show?: string }; tabs: React.ReactNode;

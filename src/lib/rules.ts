@@ -92,7 +92,7 @@ export function onProbation(st: Standing | null, cf: Confirmation | null) {
 }
 
 // ---------- scoring of the online form ----------
-// Section A: each KPI measure scored 0 / 1 / 3 / 5, weighted; weights must total 100%.  A = Σ(w × s) ÷ 5 × 70
+// Section A: each KPI measure scored 0 / 1 / 3 / 5, weighted; weights are scaled to 100% (HR: every form is 100%).  A = Σ(w × s) ÷ Σw ÷ 5 × 70
 // Section B: each behaviour Never 0 … Always 5.                                         B = Σ ratings ÷ (n × 5) × 30
 export const KPI_SCORES = [0, 1, 3, 5];
 export const BEHAVIOUR_SCALE = ['Never', 'Rarely', 'Sometimes', 'Often', 'Almost Always', 'Always'];

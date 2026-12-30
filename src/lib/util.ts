@@ -43,3 +43,24 @@ export const csvSafe = (v: unknown) => {
 };
 export const toCsv = (header: string[], rows: unknown[][]) =>
   '﻿' + [header, ...rows].map((r) => r.map((c) => `"${csvSafe(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+
+/** Same person written differently: every word of the shorter name matches a different word of the longer one,
+ *  allowing spelling slips (Geoffrey/Geophery) and short forms (Sola for a longer name ending in -sola, Dare/Oludare).
+ *  "Jackson Usman" ~ "JACKSON ENEOJO USMAN". Needs at least two words on each side. Returns 1 or 0. */
+export function nameMatch(a: string, b: string) {
+  let A = tok(a), B = tok(b);
+  if (A.length < 2 || B.length < 2) return 0;
+  if (A.length > B.length) [A, B] = [B, A];
+  const word = (x: string, y: string) => {
+    if (ratio(x, y) >= 0.84) return true;
+    const [s, l] = x.length <= y.length ? [x, y] : [y, x];
+    return s.length >= 4 && ratio(s, l.slice(-(s.length + 1))) >= 0.84;
+  };
+  const used = new Set<number>();
+  for (const x of A) {
+    const j = B.findIndex((y, i) => !used.has(i) && word(x, y));
+    if (j < 0) return 0;
+    used.add(j);
+  }
+  return 1;
+}

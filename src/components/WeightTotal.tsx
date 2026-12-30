@@ -26,7 +26,7 @@ export default function WeightTotal({ initial }: { initial: number }) {
   const ok = Math.abs(w - 100) < 0.01;
   return (
     <div ref={ref} className={`msg ${ok ? 'ok' : 'bad'}`} role="status">
-      Weights total <b>{w}%</b>{ok ? ' — correct.' : ` — must be exactly 100% (${w > 100 ? `remove ${Math.round((w - 100) * 100) / 100}` : `add ${Math.round((100 - w) * 100) / 100}`}).`}
+      Weights total <b>{w}%</b>{ok ? ' — correct.' : ` — the portal scales it to 100% when scoring. To make it exactly 100%, ${w > 100 ? `remove ${Math.round((w - 100) * 100) / 100}` : `add ${Math.round((100 - w) * 100) / 100}`}.`}
     </div>
   );
 }

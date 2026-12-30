@@ -1,4 +1,5 @@
 'use server';
+import { mergeStaff, ignoreDuplicate } from '@/lib/duplicates';
 import { applySupportRule, applyAllRoutes, applyRouteRules } from '@/lib/support-rule';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
@@ -12,8 +13,11 @@ import { parseWorkbook, importYear, parseIdLog, importIdLog, confirmIdMatch, imp
 import { normId } from '@/lib/util';
 import { REGIONS } from '@/lib/rules';
 
-const go = (path: string, ok?: string, err?: string): never =>
-  redirect(path + (ok ? `${path.includes('?') ? '&' : '?'}ok=${encodeURIComponent(ok)}` : err ? `${path.includes('?') ? '&' : '?'}err=${encodeURIComponent(err)}` : ''));
+const go = (path: string, ok?: string, err?: string): never => {
+  const [base, hash] = path.split('#');
+  const msg = ok ? `ok=${encodeURIComponent(ok)}` : err ? `err=${encodeURIComponent(err)}` : '';
+  return redirect(base + (msg ? `${base.includes('?') ? '&' : '?'}${msg}` : '') + (hash ? `#${hash}` : ''));
+};
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? '').trim();
 const int = (fd: FormData, k: string) => { const n = Number(fd.get(k)); return Number.isFinite(n) && fd.get(k) !== '' && fd.get(k) !== null ? n : null; };
 const isDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
@@ -407,4 +411,20 @@ export async function deleteRouteRule(fd: FormData) {
   await setSetting('routeRules', (st.routeRules || []).filter((r) => r.id !== id));
   await audit('hr_manager', 'route_rule_deleted', id);
   go('/hr/manage#routes', 'Rule removed. Staff records keep their current managers until the next headcount upload.');
+}
+
+// ---------- duplicate staff records ----------
+export async function mergeDuplicate(fd: FormData) {
+  await requireHR();
+  const keep = int(fd, 'keep')!, drop = int(fd, 'drop')!;
+  const names = await q<{ id: number; name: string }>('SELECT id, name FROM staff WHERE id IN ($1,$2)', [keep, drop]);
+  const err = await mergeStaff(keep, drop);
+  if (err) go('/hr/staff#duplicates', undefined, err);
+  await audit('hr_manager', 'staff_merged', names.map((n) => n.name).join(' + '));
+  go('/hr/staff#duplicates', `Merged: ${names.find((n) => n.id === drop)?.name} → ${names.find((n) => n.id === keep)?.name}.`);
+}
+export async function notDuplicate(fd: FormData) {
+  await requireHR();
+  await ignoreDuplicate(int(fd, 'a')!, int(fd, 'b')!);
+  go('/hr/staff#duplicates', 'Marked as different people.');
 }

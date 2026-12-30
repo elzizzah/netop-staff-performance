@@ -1,7 +1,7 @@
 import 'server-only';
 import * as XLSX from '@e965/xlsx';
 import { q, one } from './db';
-import { norm, normId, sim, tok, ratio } from './util';
+import { norm, normId, sim, tok, ratio, nameMatch } from './util';
 
 // ---------- the yearly appraisal workbook (same layout the HR portal reads) ----------
 const FSO: Record<string, string> = {
@@ -325,6 +325,9 @@ export async function importDirectory(rows: DirRow[], opts: { addMissing?: boole
     if (exact.length > 1) return null;
     const sc = everyone.map((p) => ({ p, s: sim(name, p.name) })).sort((x, y) => y.s - x.s);
     if (sc[0] && sc[0].s >= 0.9 && sc[0].s - (sc[1]?.s ?? 0) >= 0.1) return { id: sc[0].p.id, fuzzy: sc[0].p.name };
+    // the same person with a word missing or a short form: "Jackson Usman" ~ "JACKSON ENEOJO USMAN", "Dare" ~ "Oludare"
+    const nm = everyone.filter((p) => nameMatch(name, p.name));
+    if (nm.length === 1) return { id: nm[0].id, fuzzy: nm[0].name };
     // a surname alone ("Bello") → the only manager-level person with it
     const t = tok(name);
     if (t.length === 1) {
@@ -372,6 +375,8 @@ export async function importDirectory(rows: DirRow[], opts: { addMissing?: boole
     // the old combined region is split by the person's location
     const reg = r.location ? regionOf(r.location) : null;
     if (reg === 'South-East' || reg === 'South-South') await q("UPDATE staff SET region=$2 WHERE id=$1 AND region='South-South & South-East'", [pk, reg]);
+    // someone the old files had at Head Office but the headcount places upcountry (e.g. a regional manager in Port Harcourt)
+    if (reg && !['Lagos', 'Head Office'].includes(reg)) await q("UPDATE staff SET region=$2 WHERE id=$1 AND region='Head Office'", [pk, reg]);
     updated++;
   }
   return { updated, added, missing, unclear: [...unclear], fuzzy };
