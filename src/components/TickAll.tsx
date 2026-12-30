@@ -8,7 +8,7 @@ export default function TickAll() {
     const on = (e: Event) => {
       const head = e.target as HTMLInputElement;
       head.closest('table')?.querySelectorAll<HTMLInputElement>('tbody tr').forEach((tr) => {
-        const cb = tr.querySelector<HTMLInputElement>('input[type=checkbox][name=pick]');
+        const cb = tr.querySelector<HTMLInputElement>('input[type=checkbox][name]');
         if (cb) cb.checked = tr.style.display !== 'none' && head.checked;
       });
     };

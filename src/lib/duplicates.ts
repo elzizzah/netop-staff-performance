@@ -63,6 +63,9 @@ export async function mergeStaff(keepId: number, dropId: number) {
   // the dropped record's name is remembered, so the next upload finds the kept record
   const dn = await one<{ name: string; region: string }>('SELECT name, region FROM staff WHERE id=$1', [dropId]);
   await q('DELETE FROM staff WHERE id=$1', [dropId]);
+  // the kept record now stands for the dropped one in the last headcount upload
+  const rep = await one<{ value: string }>("SELECT value FROM settings WHERE key='directory_report'");
+  if (rep) { const r = JSON.parse(rep.value); if (Array.isArray(r.seen)) { r.seen = [...new Set(r.seen.map((x: number) => (x === dropId ? keepId : x)))]; await q("UPDATE settings SET value=$1 WHERE key='directory_report'", [JSON.stringify(r)]); } }
   if (dn) await q("INSERT INTO alias(norm,region,staff_pk) SELECT $1,$2,$3 WHERE NOT EXISTS (SELECT 1 FROM alias WHERE norm=$1 AND region=$2)", [dn.name.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean).sort().join(' '), dn.region, keepId]).catch(() => undefined);
   return null;
 }

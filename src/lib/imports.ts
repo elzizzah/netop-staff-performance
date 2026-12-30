@@ -379,5 +379,5 @@ export async function importDirectory(rows: DirRow[], opts: { addMissing?: boole
     if (reg && !['Lagos', 'Head Office'].includes(reg)) await q("UPDATE staff SET region=$2 WHERE id=$1 AND region='Head Office'", [pk, reg]);
     updated++;
   }
-  return { updated, added, missing, unclear: [...unclear], fuzzy };
+  return { updated, added, missing, unclear: [...unclear], fuzzy, seen: [...seen] };
 }

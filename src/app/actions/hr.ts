@@ -428,3 +428,13 @@ export async function notDuplicate(fd: FormData) {
   await ignoreDuplicate(int(fd, 'a')!, int(fd, 'b')!);
   go('/hr/staff#duplicates', 'Marked as different people.');
 }
+
+/** Staff not in HR's headcount who have left: inactive (kept with their history). */
+export async function markLeft(fd: FormData) {
+  await requireHR();
+  const ids = fd.getAll('left').map(Number).filter(Boolean);
+  if (!ids.length) go('/hr/manage#not-in-headcount', undefined, 'Tick at least one person.');
+  const done = await q<{ name: string }>('UPDATE staff SET active=FALSE WHERE id = ANY($1::int[]) AND active RETURNING name', [ids]);
+  await audit('hr_manager', 'staff_marked_left', done.map((d) => d.name).join(', '));
+  go('/hr/manage#not-in-headcount', `${done.length} staff marked as left.`);
+}

@@ -1,3 +1,4 @@
+import TickAll from '@/components/TickAll';
 import Link from 'next/link';
 import { requireHR } from '@/lib/auth';
 import { one, q } from '@/lib/db';
@@ -6,7 +7,7 @@ import { idSuggestions } from '@/lib/imports';
 import { Shell, Head, Flash } from '@/components/ui';
 import { demoOn, demoPeople, DEMO_ROLES } from '@/lib/demo';
 import { loadDemo, demoLogin } from '@/app/actions/demo';
-import { uploadWorkbook, uploadIdLog, confirmIds, uploadLegacy, uploadDirectory, changeCode, saveRules, saveApprovals , addRouteRule, deleteRouteRule } from '@/app/actions/hr';
+import { uploadWorkbook, uploadIdLog, confirmIds, uploadLegacy, uploadDirectory, changeCode, saveRules, saveApprovals , addRouteRule, deleteRouteRule , markLeft } from '@/app/actions/hr';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60; // imports can take a while on the hosted database
@@ -18,6 +19,11 @@ export default async function Manage({ searchParams }: { searchParams: Promise<{
   const sug = prov ? await idSuggestions() : [];
   const st = await getSettings();
   const rep = await one<{ value: string }>("SELECT value FROM settings WHERE key='directory_report'");
+  const seenIds: number[] | null = (() => { try { const r = rep ? JSON.parse(rep.value) : null; return Array.isArray(r?.seen) ? r.seen : null; } catch { return null; } })();
+  // active staff not in the last headcount (older uploads did not record who was in them: then, staff with no job title)
+  const notInHeadcount = rep ? await q<{ id: number; name: string; staff_id: string; region: string; last_year: number | null }>(
+    `SELECT s.id, s.name, s.staff_id, s.region, (SELECT MAX(year) FROM results r WHERE r.staff_pk=s.id) AS last_year FROM staff s
+      WHERE s.active AND ${seenIds ? 'NOT (s.id = ANY($1::int[]))' : 's.job_title IS NULL'} AND s.staff_id NOT LIKE 'DEMO-%' ORDER BY lower(s.name)`, seenIds ? [seenIds] : []) : [];
   const report = rep ? (JSON.parse(rep.value) as { at: string; updated: number; added: number; missing: string[]; unclear: string[]; fuzzy: string[] }) : null;
   const allStaff = await q<{ id: number; name: string; job_title: string | null }>('SELECT id, name, job_title FROM staff WHERE active ORDER BY lower(name)');
   const nameOf = (id: number | null) => (id ? allStaff.find((x) => x.id === id)?.name || '—' : '—');
@@ -90,6 +96,14 @@ export default async function Manage({ searchParams }: { searchParams: Promise<{
           {report.unclear.length > 0 && <div className="msg bad" style={{ marginTop: 8 }}><b>Managers not recognised:</b> {report.unclear.join(' · ')}. Use the full name or Staff ID.</div>}
         </details>}
       </form>
+      {notInHeadcount.length > 0 && <form className="card" action={markLeft} id="not-in-headcount">
+        <h2>Not in the headcount ({notInHeadcount.length})</h2>
+        <p className="sub">These active staff are in the portal (mostly from the old HR portal) but not in HR’s last headcount upload. Untick anyone who still works at NETOP, then mark the rest as left. They will not get an appraisal form; their past results are kept, and HR can make them active again in Staff records.</p>
+        <div className="tw"><table className="t"><thead><tr><th style={{ width: 40 }}><input type="checkbox" data-tickall="left" defaultChecked aria-label="Tick all" /></th><th>Name</th><th>Staff ID</th><th>Region</th><th>Last year-end</th></tr></thead>
+          <tbody>{notInHeadcount.map((p) => <tr key={p.id}><td><input type="checkbox" name="left" value={p.id} defaultChecked data-tick="left" aria-label={`${p.name} has left`} /></td><td><b>{p.name}</b></td><td>{p.staff_id}</td><td>{p.region}</td><td>{p.last_year || '—'}</td></tr>)}</tbody></table></div>
+        <div className="actions" style={{ marginTop: 10 }}><button className="btn" type="submit">Mark ticked staff as left</button></div>
+        <TickAll />
+      </form>}
 
       <section className="card" id="routes">
         <h2>Routing rules</h2>
