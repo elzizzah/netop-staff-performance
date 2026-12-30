@@ -6,7 +6,7 @@ import { idSuggestions } from '@/lib/imports';
 import { Shell, Head, Flash } from '@/components/ui';
 import { demoOn, demoPeople, DEMO_ROLES } from '@/lib/demo';
 import { loadDemo, demoLogin } from '@/app/actions/demo';
-import { uploadWorkbook, uploadIdLog, confirmIds, uploadLegacy, uploadDirectory, changeCode, saveRules, saveApprovals } from '@/app/actions/hr';
+import { uploadWorkbook, uploadIdLog, confirmIds, uploadLegacy, uploadDirectory, changeCode, saveRules, saveApprovals , addRouteRule, deleteRouteRule } from '@/app/actions/hr';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60; // imports can take a while on the hosted database
@@ -20,6 +20,7 @@ export default async function Manage({ searchParams }: { searchParams: Promise<{
   const rep = await one<{ value: string }>("SELECT value FROM settings WHERE key='directory_report'");
   const report = rep ? (JSON.parse(rep.value) as { at: string; updated: number; added: number; missing: string[]; unclear: string[]; fuzzy: string[] }) : null;
   const allStaff = await q<{ id: number; name: string; job_title: string | null }>('SELECT id, name, job_title FROM staff WHERE active ORDER BY lower(name)');
+  const nameOf = (id: number | null) => (id ? allStaff.find((x) => x.id === id)?.name || '—' : '—');
   const managers = await q<{ id: number; name: string; job_title: string | null }>(
     "SELECT id, name, job_title FROM staff WHERE active AND (job_title ~* '(manager|head|director|lead|chief)' OR id IN (SELECT first_line_id FROM staff WHERE first_line_id IS NOT NULL)) ORDER BY lower(name)");
   const fsoCount = (await one<{ n: number }>("SELECT COUNT(*)::int AS n FROM staff WHERE active AND (job_title ILIKE '%field support%' OR job_title ILIKE '%fso%')"))?.n || 0;
@@ -90,6 +91,24 @@ export default async function Manage({ searchParams }: { searchParams: Promise<{
         </details>}
       </form>
 
+      <section className="card" id="routes">
+        <h2>Routing rules</h2>
+        <p className="sub">Use a rule when the headcount report does not show the right team lead or reviewer. Example: everyone whose job title contains “Repairs” is rated first by the repairs team lead, then reviewed by the Head of Operations. Rules run again after every headcount upload. The person named in a rule keeps their own route.</p>
+        {st.routeRules.length > 0 && <div className="tw"><table className="t">
+          <thead><tr><th>Job title contains</th><th>Where</th><th>Rates first</th><th>Agrees</th><th>Second review</th><th></th></tr></thead>
+          <tbody>{st.routeRules.map((r) => <tr key={r.id}><td><b>{r.title}</b></td><td>{r.region === 'lagos' ? 'Lagos only' : r.region === 'outside' ? 'Outside Lagos' : 'Everywhere'}</td>
+            <td>{nameOf(r.first)}</td><td>{nameOf(r.co)}</td><td>{nameOf(r.second)}</td>
+            <td><form action={deleteRouteRule}><input type="hidden" name="id" value={r.id} /><button className="btn o sm" type="submit">Remove</button></form></td></tr>)}</tbody></table></div>}
+        <form action={addRouteRule} className="grid g3" style={{ marginTop: 12 }}>
+          <label className="f">Job title contains<input name="title" placeholder="e.g. Repairs, Driver, Front Desk" /></label>
+          <label className="f">Where<select name="region" defaultValue="any"><option value="any">Everywhere</option><option value="lagos">Lagos only</option><option value="outside">Outside Lagos</option></select></label>
+          <label className="f">Rates first<select name="first" defaultValue=""><option value="">— keep from headcount —</option>{allStaff.map((m) => <option key={m.id} value={m.id}>{m.name}{m.job_title ? ` · ${m.job_title}` : ''}</option>)}</select></label>
+          <label className="f">Agrees (joint review)<select name="co" defaultValue=""><option value="">— none / keep —</option>{allStaff.map((m) => <option key={m.id} value={m.id}>{m.name}{m.job_title ? ` · ${m.job_title}` : ''}</option>)}</select></label>
+          <label className="f">Second review<select name="second" defaultValue=""><option value="">— keep from headcount —</option>{allStaff.map((m) => <option key={m.id} value={m.id}>{m.name}{m.job_title ? ` · ${m.job_title}` : ''}</option>)}</select></label>
+          <div className="actions" style={{ alignSelf: 'end' }}><button className="btn" type="submit">Add rule</button></div>
+        </form>
+      </section>
+
       <form className="card" action={saveApprovals} id="approvals">
         <h2>Approvals and joint reviews</h2>
         <p className="sub">When every form in an appraisal is finished, the HR Manager signs off the whole exercise, then the Executive Director, then the Managing Director. The ED and MD log in with their own Staff ID and name, and see a “Sign-off” menu.</p>
@@ -102,11 +121,24 @@ export default async function Manage({ searchParams }: { searchParams: Promise<{
             <option value="">— not set —</option>{managers.map((m) => <option key={m.id} value={m.id}>{m.name}{m.job_title ? ` · ${m.job_title}` : ''}</option>)}</select></label>
           <label className="f">Lagos FSO team lead (rates Lagos FSOs first)<select name="lagosFsoLead" defaultValue={st.lagosFsoLead ?? ''}>
             <option value="">— not set —</option>{allStaff.map((m) => <option key={m.id} value={m.id}>{m.name}{m.job_title ? ` · ${m.job_title}` : ''}</option>)}</select></label>
+          <label className="f">Head of Operations (HOO)<select name="headOfOps" defaultValue={st.headOfOps ?? ''}>
+            <option value="">— not set —</option>{allStaff.map((m) => <option key={m.id} value={m.id}>{m.name}{m.job_title ? ` · ${m.job_title}` : ''}</option>)}</select></label>
+          <label className="f">HR Manager (as staff; rates front desk)<select name="hrManagerStaff" defaultValue={st.hrManagerStaff ?? ''}>
+            <option value="">— not set —</option>{allStaff.map((m) => <option key={m.id} value={m.id}>{m.name}{m.job_title ? ` · ${m.job_title}` : ''}</option>)}</select></label>
+          <label className="f">Head of Business Development (rates BDMs)<select name="headOfBD" defaultValue={st.headOfBD ?? ''}>
+            <option value="">— not set —</option>{allStaff.map((m) => <option key={m.id} value={m.id}>{m.name}{m.job_title ? ` · ${m.job_title}` : ''}</option>)}</select></label>
+          <label className="f">Repairs team lead<select name="repairsLead" defaultValue={st.repairsLead ?? ''}>
+            <option value="">— not set —</option>{allStaff.map((m) => <option key={m.id} value={m.id}>{m.name}{m.job_title ? ` · ${m.job_title}` : ''}</option>)}</select></label>
         </div>
         <p className="small muted" style={{ marginTop: 10 }}>Saving sets the routes for all {fsoCount} Field Support staff, and they are set again after every headcount upload:<br />
           Upcountry FSOs: regional manager → Head of Support agrees → Head of Operations.<br />
           Lagos FSOs: Lagos FSO team lead → Head of Support agrees → Head of Operations.<br />
-          Support officers and the Lagos FSO team lead: Head of Support → Head of Operations.</p>
+          Support officers and the Lagos FSO team lead: Head of Support → Head of Operations.<br />
+          Repairs officers: repairs team lead → HOO. Call centre and configuration officers: their team lead → HOO.<br />
+          Team leads (call centre, configuration, repairs) and the Head of Support: HOO. Drivers and admin officers: HOO.<br />
+          Lagos front desk: HR Manager. Upcountry front desk: regional manager → HR Manager.<br />
+          BDMs: Head of Business Development. Managers and heads: Executive Director.<br />
+          Where one person rates, they do both steps (team lead and line manager).</p>
         <div className="actions" style={{ marginTop: 12 }}><button className="btn" type="submit">Save approvals</button></div>
       </form>
 

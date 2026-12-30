@@ -5,6 +5,8 @@ import {
 } from './rules';
 
 // ---------- settings ----------
+/** "Everyone whose job title contains X (in region Y) is rated first by A, agreed by B, reviewed by C." null = keep what the headcount says. */
+export type RouteRule = { id: string; title: string; region: 'any' | 'lagos' | 'outside'; first: number | null; co: number | null; second: number | null };
 export type Settings = {
   bands: Bands;
   gentleEveryDays: number;     // gentle reminder every N days
@@ -19,11 +21,16 @@ export type Settings = {
   mdStaff: number | null;                  // Managing Director (last sign-off)
   headOfSupport: number | null;            // joint reviewer for FSO appraisals (staff id)
   lagosFsoLead: number | null;             // Lagos FSO team lead (rates Lagos FSOs first)
+  headOfOps: number | null;                // Head of Operations (HOO)
+  hrManagerStaff: number | null;           // the HR Manager's own staff record (rates Lagos front desk)
+  headOfBD: number | null;                 // Head of Customer Experience & Merchant Acquisition (rates BDMs)
+  repairsLead: number | null;              // repairs team lead
+  routeRules: RouteRule[];                 // HR's routing rules by job title (applied after every headcount upload)
 };
 const DEFAULTS: Settings = {
   bands: DEFAULT_BANDS, gentleEveryDays: 3, dailyLastDays: 3, skipWeekends: false, autoCreate: true,
   midStart: '04-24', yearEndStart: '11-20', weeklyHrSummary: true, orgName: 'NETOP Business Systems',
-  edStaff: null, mdStaff: null, headOfSupport: null, lagosFsoLead: null,
+  edStaff: null, mdStaff: null, headOfSupport: null, lagosFsoLead: null, headOfOps: null, hrManagerStaff: null, headOfBD: null, repairsLead: null, routeRules: [],
 };
 export async function getSettings(): Promise<Settings> {
   const rows = await q<{ key: string; value: string }>('SELECT key, value FROM settings');

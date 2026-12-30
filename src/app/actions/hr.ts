@@ -1,10 +1,10 @@
 'use server';
-import { applySupportRule } from '@/lib/support-rule';
+import { applySupportRule, applyAllRoutes, applyRouteRules } from '@/lib/support-rule';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { q, one } from '@/lib/db';
 import { requireHR, audit, setCode } from '@/lib/auth';
-import { setSetting } from '@/lib/data';
+import { setSetting, getSettings, RouteRule } from '@/lib/data';
 import { openCycle, closeCycle } from '@/lib/workflow';
 import { setBudget } from '@/lib/mail';
 import { formProblems, problemText, parseRoleForm, upsertForm } from '@/lib/forms';
@@ -201,7 +201,7 @@ export async function uploadDirectory(fd: FormData) {
   try { rows = f ? parseDirectory(f.buf) : []; } catch { rows = []; }
   if (!rows.length) go('/hr/manage', undefined, 'No rows found. The sheet needs a "Staff ID" or "Employee Name" column (the pre-filled list or HR\'s headcount report).');
   const r = await importDirectory(rows, { addMissing: fd.get('add_missing') === 'on' });
-  await applySupportRule(); // keep the FSO routes after the headcount resets team leads
+  await applyAllRoutes(); // keep the FSO routes and HR's routing rules after the headcount resets team leads
   // the full report is kept for the Manage page (too long for a message)
   await q("INSERT INTO settings(key,value) VALUES('directory_report',$1) ON CONFLICT (key) DO UPDATE SET value=excluded.value",
     [JSON.stringify({ at: new Date().toISOString(), ...r })]);
@@ -380,8 +380,31 @@ export async function saveApprovals(fd: FormData) {
   await setSetting('mdStaff', int(fd, 'mdStaff') || null);
   const hs = int(fd, 'headOfSupport');
   await setSetting('headOfSupport', hs || null);
-  await setSetting('lagosFsoLead', int(fd, 'lagosFsoLead') || null);
-  const r = hs ? await applySupportRule() : { lagos: 0, upcountry: 0, moved: 0 };
+  for (const k of ['lagosFsoLead', 'headOfOps', 'hrManagerStaff', 'headOfBD', 'repairsLead'] as const) await setSetting(k, int(fd, k) || null);
+  const r = await applyAllRoutes();
   await audit('hr_manager', 'approvals_saved', `ED ${int(fd, 'edStaff') || '-'}; MD ${int(fd, 'mdStaff') || '-'}; head of support ${hs || '-'}; FSOs: ${r.lagos} Lagos, ${r.upcountry} upcountry`);
   go('/hr/manage', `Saved.${hs ? ` FSO routes set: ${r.lagos} Lagos FSOs (team lead → Head of Support → HOO), ${r.upcountry} upcountry FSOs (regional manager → Head of Support → HOO)${r.moved ? `, of which ${r.moved} moved from the Head of Support to their regional manager` : ''}.` : ''}`);
+}
+
+// ---------- routing rules ----------
+export async function addRouteRule(fd: FormData) {
+  await requireHR();
+  const title = str(fd, 'title').slice(0, 80);
+  const region = (['any', 'lagos', 'outside'].includes(str(fd, 'region')) ? str(fd, 'region') : 'any') as RouteRule['region'];
+  const rule: RouteRule = { id: Math.random().toString(36).slice(2, 10), title, region, first: int(fd, 'first') || null, co: int(fd, 'co') || null, second: int(fd, 'second') || null };
+  if (!title) go('/hr/manage#routes', undefined, 'Write the job title the rule is for, e.g. "Repairs".');
+  if (!rule.first && !rule.co && !rule.second) go('/hr/manage#routes', undefined, 'Choose at least one person for the rule.');
+  const st = await getSettings();
+  await setSetting('routeRules', [...(st.routeRules || []), rule]);
+  const n = await applyRouteRules();
+  await audit('hr_manager', 'route_rule_added', `${title} (${region})`);
+  go('/hr/manage#routes', `Rule saved. ${n} staff record(s) now follow your rules.`);
+}
+export async function deleteRouteRule(fd: FormData) {
+  await requireHR();
+  const id = str(fd, 'id');
+  const st = await getSettings();
+  await setSetting('routeRules', (st.routeRules || []).filter((r) => r.id !== id));
+  await audit('hr_manager', 'route_rule_deleted', id);
+  go('/hr/manage#routes', 'Rule removed. Staff records keep their current managers until the next headcount upload.');
 }
