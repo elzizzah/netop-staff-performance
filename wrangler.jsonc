@@ -9,5 +9,7 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "netop-performance-management" }],
   "observability": { "enabled": true },
+  // keep the variables set in the Cloudflare dashboard (Settings → Variables and secrets) when a new version deploys
+  "keep_vars": true,
   "previews": {}
 }
