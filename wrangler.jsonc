@@ -1,0 +1,14 @@
+{
+  "name": "netop-performance-management",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "build": {
+    "command": "npm install --no-save --no-audit --no-fund next@15.5.31 @opennextjs/cloudflare@1.21.2 wrangler@4.177.0 && npx opennextjs-cloudflare build"
+  },
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "netop-performance-management" }
+  ],
+  "previews": {}
+}
