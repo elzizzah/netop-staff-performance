@@ -36,7 +36,8 @@ async function connect(): Promise<Runner> {
   if (onWorkers) {
     const postgres = (await import('postgres')).default;
     const once = async <T,>(fn: (sql: ReturnType<typeof postgres>) => Promise<T>) => {
-      const target = await workersUrl();
+      // Cloudflare cannot do Postgres "channel binding" (Neon's links add channel_binding=require); TLS stays on via sslmode.
+      const target = (await workersUrl()).replace(/([?&])channel_binding=[^&]*&?/, '$1').replace(/[?&]$/, '');
       if (!/^postgres(ql)?:\/\//.test(target)) throw new Error('DATABASE_URL is missing or is not a postgres:// link. Add it in Cloudflare → Workers → netop-performance-management → Settings → Variables and Secrets, then redeploy.');
       const sql = postgres(target, { max: 1, prepare: false, fetch_types: false, onnotice: () => {} });
       try { return await fn(sql); }
