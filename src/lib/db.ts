@@ -44,8 +44,32 @@ async function connect(): Promise<Runner> {
       catch (e) { const x = e as { message?: string; code?: string }; console.error('[db] query failed:', x?.code || '', x?.message || String(e)); throw e; }
       finally { await sql.end({ timeout: 1 }).catch(() => undefined); }
     };
+    // Queries go over Neon's HTTP endpoint: one quick web request each, no new database connection.
+    // (Opening a Postgres connection per query from Cloudflare is slow; Hyperdrive would fix that but is not on the free plan.)
+    // The table setup (many statements at once) and any non-Neon database still use a normal connection.
+    const { neon } = await import('@neondatabase/serverless');
+    let http: ReturnType<typeof neon> | null = null;
+    let httpBroken = false;
+    const viaHttp = async (text: string, params: unknown[]) => {
+      if (!http) {
+        const target = (await workersUrl()).replace(/([?&])channel_binding=[^&]*&?/, '$1').replace(/[?&]$/, '');
+        http = neon(target);
+      }
+      return (await http.query(text, params as any[])) as unknown as Row[];
+    };
     return {
-      query: (text, params = []) => once(async (sql) => (await sql.unsafe(text, params as any[])) as unknown as Row[]),
+      query: async (text, params = []) => {
+        if (!httpBroken && /neon\.tech/.test(dbUrl())) {
+          try { return await viaHttp(text, params); }
+          catch (e) {
+            const code = (e as { code?: string })?.code;
+            if (code && /^[0-9A-Z]{5}$/.test(code)) { console.error('[db] query failed:', code, (e as Error).message); throw e; } // a real SQL error
+            console.error('[db] Neon HTTP not usable, using a normal connection:', (e as Error)?.message);
+            httpBroken = true;
+          }
+        }
+        return once(async (sql) => (await sql.unsafe(text, params as any[])) as unknown as Row[]);
+      },
       exec: (text) => once(async (sql) => { await sql.unsafe(text); }),
     };
   }

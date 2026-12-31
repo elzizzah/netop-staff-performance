@@ -11,5 +11,7 @@
   "observability": { "enabled": true },
   // keep the variables set in the Cloudflare dashboard (Settings → Variables and secrets) when a new version deploys
   "keep_vars": true,
+  // run the Worker near the database (Neon, USA) instead of near each visitor: fewer slow round trips
+  "placement": { "mode": "smart" },
   "previews": {}
 }
