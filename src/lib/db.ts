@@ -10,11 +10,42 @@ type Runner = { query: (text: string, params?: unknown[]) => Promise<Row[]>; exe
 
 const g = globalThis as unknown as { __db?: Promise<Runner>; __ready?: Promise<void>; __readyFor?: string };
 
-async function connect(): Promise<Runner> {
+// On Cloudflare Workers a database connection cannot be shared between requests, so there each query
+// opens its own short connection (fast with Cloudflare Hyperdrive in front of the database).
+const onWorkers = typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers';
+
+function dbUrl() {
   // forgive common paste mistakes: quotes, spaces, or the name pasted twice ("DATABASE_URL=DATABASE_URL=postgresql://…")
-  const url = (process.env.DATABASE_URL || '').trim().replace(/^(DATABASE_URL=)+/, '').replace(/^["']|["']$/g, '');
+  return (process.env.DATABASE_URL || '').trim().replace(/^(DATABASE_URL=)+/, '').replace(/^["']|["']$/g, '');
+}
+
+/** Cloudflare: Hyperdrive's connection string if the HYPERDRIVE binding exists, else DATABASE_URL. */
+async function workersUrl() {
+  try {
+    const { getCloudflareContext } = await import('@opennextjs/cloudflare');
+    const env = (await getCloudflareContext({ async: true })).env as { HYPERDRIVE?: { connectionString: string } };
+    if (env.HYPERDRIVE?.connectionString) return env.HYPERDRIVE.connectionString;
+  } catch { /* not running under OpenNext */ }
+  return dbUrl();
+}
+
+async function connect(): Promise<Runner> {
+  const url = dbUrl();
   if (process.env.VERCEL && !/^postgres(ql)?:\/\//.test(url))
     throw new Error('DATABASE_URL is missing or is not a postgres:// link. Fix it in Vercel → Settings → Environment Variables, then redeploy.');
+  if (onWorkers) {
+    const postgres = (await import('postgres')).default;
+    const once = async <T,>(fn: (sql: ReturnType<typeof postgres>) => Promise<T>) => {
+      const target = await workersUrl();
+      if (!/^postgres(ql)?:\/\//.test(target)) throw new Error('DATABASE_URL is missing or is not a postgres:// link. Add it in Cloudflare → Workers → netop-performance-management → Settings → Variables and Secrets, then redeploy.');
+      const sql = postgres(target, { max: 1, prepare: false, fetch_types: false, onnotice: () => {} });
+      try { return await fn(sql); } finally { await sql.end({ timeout: 1 }).catch(() => undefined); }
+    };
+    return {
+      query: (text, params = []) => once(async (sql) => (await sql.unsafe(text, params as any[])) as unknown as Row[]),
+      exec: (text) => once(async (sql) => { await sql.unsafe(text); }),
+    };
+  }
   if (url && /^postgres(ql)?:\/\//.test(url)) {
     const postgres = (await import('postgres')).default;
     const sql = postgres(url, { max: 5, idle_timeout: 20, prepare: false, onnotice: () => {} });
@@ -23,7 +54,9 @@ async function connect(): Promise<Runner> {
       exec: async (text) => { await sql.unsafe(text); },
     };
   }
-  const { PGlite } = await import('@electric-sql/pglite');
+  // local development only: kept out of the Cloudflare bundle
+  const pgliteName = '@electric-sql/pglite';
+  const { PGlite } = await import(/* webpackIgnore: true */ pgliteName);
   const dir = process.env.PGLITE_DIR || './data/pg';
   // PGlite does not create missing parent folders (Windows fails with ENOENT)
   const { mkdirSync } = await import('node:fs');

@@ -148,3 +148,17 @@ See `.env.example`. Required: `SESSION_SECRET`, `HR_MANAGER_CODE`, `DIRECTOR_COD
 - **Search** box on every list.
 - **Headcount report import:** Manage → Staff directory accepts HR's headcount report (.xlt/.xls/.xlsx/.csv) and shows a report of names it could not match.
 - **Demo:** set `DEMO_MODE=1` on the test site only, then Manage → "Load / reset the demo team".
+
+## Hosting on Cloudflare Workers
+
+The app runs on Cloudflare Workers through OpenNext (`wrangler.jsonc`, `open-next.config.ts`).
+
+- Cloudflare → Workers & Pages → the Worker → Settings → Build:
+  - Build command: `npx opennextjs-cloudflare build`
+  - Deploy command: `npx opennextjs-cloudflare deploy`
+- Settings → Variables and Secrets: the same values as `.env.example` (DATABASE_URL, SESSION_SECRET, HR_MANAGER_CODE, DIRECTOR_CODE, CRON_SECRET, APP_URL, SMTP_USER, SMTP_PASS, MAIL_FROM, HR_EMAILS, GROQ_API_KEY). Mark secrets as "Secret".
+- On Workers each database query opens its own connection. For speed, put Cloudflare Hyperdrive in front of the Neon database and add its binding to `wrangler.jsonc`:
+  `"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<your Hyperdrive id>" }]`
+- The Workers Free plan allows 10 ms of CPU per request, which is too little for a Next.js app. Use Workers Paid ($5/month).
+- The scheduler (cron-job.org) calls `https://<worker address>/api/cron` as before.
+- The old-portal import (sql.js) does not run on Workers; it was a one-time step.

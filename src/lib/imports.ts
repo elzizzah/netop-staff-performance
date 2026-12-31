@@ -209,7 +209,10 @@ export async function confirmIdMatch(pk: number, sid: string) {
 
 // ---------- the old HR portal's database (data/appraisal.db) ----------
 export async function importLegacyDb(buf: Buffer) {
-  const initSqlJs = (await import('sql.js')).default;
+  if (typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers')
+    throw new Error('The old-portal import is not available on Cloudflare. It was a one-time step and is already done.');
+  const sqlJsName = 'sql.js';
+  const initSqlJs = (await import(/* webpackIgnore: true */ sqlJsName)).default;
   // Load the SQLite engine file directly: on Vercel it is not next to the code, so sql.js cannot find it by itself.
   const { readFile } = await import('node:fs/promises');
   const { join } = await import('node:path');
