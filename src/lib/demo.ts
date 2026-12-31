@@ -26,7 +26,7 @@ export const DEMO_ROLES: Record<string, string> = {
   'DEMO-04': 'Executive Director — signs off the whole appraisal after HR',
   'DEMO-05': 'FSO — self-assessment done, waiting for the regional manager',
   'DEMO-06': 'FSO — finished: rated, agreed, reviewed and accepted',
-  'DEMO-07': 'Admin Officer — has a dotted line to HR',
+  'DEMO-07': 'Admin Officer — rated once by the Head of Operations; dotted line to HR',
   'DEMO-08': 'HR Manager (as staff) — dotted-line manager for Admin',
   'DEMO-09': 'Managing Director — last sign-off of the whole appraisal',
 };
@@ -61,7 +61,7 @@ export async function seedDemo() {
     q(`UPDATE staff SET ${Object.keys(f).map((k, i) => `${k}=$${i + 2}`).join(', ')} WHERE id=$1`, [pk[sid], ...Object.values(f)]);
   for (const fso of ['DEMO-05', 'DEMO-06'])
     await set(fso, { first_line_id: pk['DEMO-01'], co_reviewer_id: pk['DEMO-02'], second_line_id: pk['DEMO-03'], director_id: pk['DEMO-04'] });
-  await set('DEMO-07', { first_line_id: pk['DEMO-03'], dotted_line_id: pk['DEMO-08'], second_line_id: pk['DEMO-04'], director_id: pk['DEMO-04'] });
+  await set('DEMO-07', { first_line_id: pk['DEMO-03'], dotted_line_id: pk['DEMO-08'], second_line_id: pk['DEMO-03'], director_id: pk['DEMO-04'] }); // one rater: the HOO
   for (const m of ['DEMO-01', 'DEMO-02', 'DEMO-03', 'DEMO-04', 'DEMO-08', 'DEMO-09']) await set(m, { template_id: safe?.id ?? null, director_id: m === 'DEMO-04' || m === 'DEMO-09' ? null : pk['DEMO-04'] });
   // the demo ED and MD sign off the whole appraisal (test site only)
   await setSetting('edStaff', pk['DEMO-04']); await setSetting('mdStaff', pk['DEMO-09']);

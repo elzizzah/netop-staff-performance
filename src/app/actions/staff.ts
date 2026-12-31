@@ -94,7 +94,7 @@ export async function saveManagerReview(intent: string, fd: FormData) {
       if (!reply) go(`/team/review/${id}`, undefined, 'Please reply to the employee’s disagreement.');
       await firstReplied(id, fd.get('kept') === '1', reply!);
       await audit(`staff:${s.pk}`, 'first_replied', String(id));
-      go('/team', 'Reply saved. The appraisal has gone to the second-line manager.');
+      go('/team', !a!.second_line_id || a!.second_line_id === a!.first_line_id ? 'Review saved. The appraisal is now final.' : 'Reply saved. The appraisal has gone to the second-line manager.');
     }
     go(`/team/review/${id}`, 'Saved.');
   }

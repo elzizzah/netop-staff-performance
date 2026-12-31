@@ -15,6 +15,7 @@ export default async function Confirm({ params, searchParams }: { params: Promis
   const { id } = await params; const sp = await searchParams;
   const a = await getAppraisal(Number(id));
   if (!a || a.staff_pk !== s.pk) notFound();
+  const single = !a.second_line_id || a.second_line_id === a.first_line_id;
   const waiting = a.state === 'confirm1' || a.state === 'confirm2';
   const due = new Date(a.state === 'confirm2' ? a.confirm2_due : a.confirm1_due);
   const hoursLeft = Math.max(0, Math.round((due.getTime() - Date.now()) / 3600000));
@@ -29,7 +30,7 @@ export default async function Confirm({ params, searchParams }: { params: Promis
       <Head kicker={<><Link href="/me">← My appraisals</Link> · {a.cycle_name}</>} title={waiting ? `Your ${who} manager has rated you` : 'Your rating'}
         sub={waiting ? `Rated on ${fmtDateTime(a.state === 'confirm2' ? a.second_rated_at : a.first_rated_at)}` : undefined} />
       <Flash ok={sp.ok} err={sp.err} />
-      {waiting && <div className="msg go"><b style={{ fontSize: 18 }}>{hoursLeft} hours left</b> to respond (by {fmtDateTime(due)}). If you don’t respond, {a.state === 'confirm1' ? 'your appraisal moves to your second-line manager' : 'the appraisal becomes final'} automatically.</div>}
+      {waiting && <div className="msg go"><b style={{ fontSize: 18 }}>{hoursLeft} hours left</b> to respond (by {fmtDateTime(due)}). If you don’t respond, {a.state === 'confirm1' && !single ? 'your appraisal moves to your second-line manager' : 'the appraisal becomes final'} automatically.</div>}
       <section className="card"><Steps step={STATE_STEP[a.state]} /></section>
       <div className="row">
         <section className="card" style={{ flex: '3 1 440px' }}>
@@ -53,7 +54,7 @@ export default async function Confirm({ params, searchParams }: { params: Promis
             <label className="f">Or disagree and give your reason<textarea name="reason" rows={4} placeholder="What do you disagree with, and why?" /></label>
           </div>
           <button className="btn o" type="submit" style={{ width: '100%', marginTop: 10 }}>Disagree and send</button>
-          <p className="small muted" style={{ marginTop: 10 }}>{a.state === 'confirm1' ? 'Your manager may change the rating or keep it. Either way it then goes to your second-line manager, with your comment attached.' : 'Your disagreement is recorded on the final appraisal for HR to see.'}</p>
+          <p className="small muted" style={{ marginTop: 10 }}>{a.state === 'confirm1' ? (single ? 'Your manager reviews it once: they may change the rating or keep it, and that review is final.' : 'Your manager may change the rating or keep it. Either way it then goes to your second-line manager, with your comment attached.') : 'Your disagreement is recorded on the final appraisal for HR to see.'}</p>
         </form>}
       </div>
     </Shell>

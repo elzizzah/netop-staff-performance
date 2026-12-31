@@ -168,7 +168,8 @@ export async function respond(id: number, stage: 1 | 2, accept: boolean, reason:
   if (stage === 1 && a.state === 'confirm1') {
     if (accept) {
       await q("UPDATE appraisals SET confirm1='accepted' WHERE id=$1", [id]);
-      await toSecond(id, 'accepted');
+      if (singleRater(a)) await managersDone(id, 'accepted by employee');
+      else await toSecond(id, 'accepted');
     } else {
       await q("UPDATE appraisals SET confirm1='disagreed', disagree1=$2, state='reply1' WHERE id=$1", [id, reason]);
       await send({
@@ -176,7 +177,8 @@ export async function respond(id: number, stage: 1 | 2, accept: boolean, reason:
         subject: `${a.name} disagreed with your rating — please reply`,
         greeting: `Hello ${first(a.first_name)},`,
         lines: [`<b>${a.name}</b> disagreed with your ${a.cycle_name} rating and wrote:`, `“${reason}”`,
-          'You can change the rating or keep it. Either way, it then goes to the second-line manager with both comments attached.'],
+          singleRater(a) ? 'Please review it once: change the rating or keep it, with a short reply. Your review is final.'
+            : 'You can change the rating or keep it. Either way, it then goes to the second-line manager with both comments attached.'],
         cta: { label: 'Reply to the disagreement', path: `/team/review/${id}` },
       });
     }
@@ -185,6 +187,10 @@ export async function respond(id: number, stage: 1 | 2, accept: boolean, reason:
     await managersDone(id, accept ? 'accepted by employee' : 'employee disagreed');
   }
 }
+
+/** One person rates (no second-line manager, or the same person at both levels): the process runs once.
+ *  The employee accepts (final) or disagrees; on disagreement the rater reviews once, then it is final. */
+const singleRater = (a: Row) => !a.second_line_id || a.second_line_id === a.first_line_id;
 
 async function toSecond(id: number, how: string) {
   const a = await getAppraisal(id);
@@ -236,7 +242,7 @@ async function toConfirm1(id: number, total: number) {
     lines: [`Your first-line manager has rated your ${a.cycle_name} appraisal: <b>${total.toFixed(2)}%</b>.`,
       `Please accept it or tell us why you disagree by <b>${fmtDateTime(due)}</b>.`],
     cta: { label: 'Accept or disagree', path: `/me/confirm/${id}` },
-    foot: `If you don't respond in time, it moves to your second-line manager automatically.`,
+    foot: singleRater(a) ? `If you don't respond in time, the appraisal becomes final automatically. If you disagree, your manager reviews it once and that review is final.` : `If you don't respond in time, it moves to your second-line manager automatically.`,
   });
 }
 
@@ -284,7 +290,8 @@ export async function firstReplied(id: number, kept: boolean, reply: string) {
   const s = await compute(a, 'first');
   await q('UPDATE appraisals SET reply1=$2, reply1_kept=$3, reply1_at=now(), first_a=$4, first_b=$5, first_total=$6, a_score=$4, b_score=$5, total=$6 WHERE id=$1',
     [id, reply, kept, s.a, s.b, s.total]);
-  await toSecond(id, kept ? 'disagreed; first-line kept the rating' : 'disagreed; first-line changed the rating');
+  if (singleRater(a)) await managersDone(id, kept ? 'employee disagreed; manager reviewed and kept the rating' : 'employee disagreed; manager reviewed and changed the rating');
+  else await toSecond(id, kept ? 'disagreed; first-line kept the rating' : 'disagreed; first-line changed the rating');
 }
 
 // ---------- second-line manager ----------
@@ -311,6 +318,7 @@ export async function processTimeouts() {
   for (const { id } of t1) {
     const a = await getAppraisal(id);
     await q("UPDATE appraisals SET confirm1='timeout' WHERE id=$1", [id]);
+    if (a && singleRater(a)) { await managersDone(id, 'no employee response in time'); continue; }
     await q("INSERT INTO audit(actor,action,detail) VALUES('system','moved_after_48h',$1)", [`${a?.staff_id} → second-line review (no reply in ${a?.response_hours}h)`]);
     await send({
       to: a?.email, cc: [a?.second_email], template: 'moved_after_timeout', appraisalId: id, dedupe: `timeout1:${id}`,

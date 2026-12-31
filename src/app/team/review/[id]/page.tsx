@@ -47,6 +47,7 @@ export default async function Review({ params, searchParams }: { params: Promise
             <h2>Employee’s disagreement</h2><div className="msg bad" style={{ marginTop: 6 }}>“{a.disagree1}”</div>
             {isSecond && a.reply1 && <><div className="small muted" style={{ marginTop: 12 }}>First-line manager’s reply ({a.reply1_kept ? 'kept the rating' : 'changed the rating'})</div><div className="msg" style={{ background: 'var(--bg)' }}>“{a.reply1}”</div></>}
             {a.state === 'reply1' && <>
+              {(!a.second_line_id || a.second_line_id === a.first_line_id) && <p className="small" style={{ marginTop: 10 }}><b>You are the only rater for this person.</b> Review the rating once; when you submit, the appraisal is final.</p>}
               <label className="f" style={{ marginTop: 12 }}>Your reply to the employee<textarea name="reply1" rows={3} required /></label>
               <div className="actions" style={{ marginTop: 8 }}><label className="check"><input type="radio" name="kept" value="1" defaultChecked /> Keep my rating</label>
                 <label className="check"><input type="radio" name="kept" value="0" /> I changed some scores below</label></div></>}
