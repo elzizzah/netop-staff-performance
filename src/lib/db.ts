@@ -39,7 +39,9 @@ async function connect(): Promise<Runner> {
       const target = await workersUrl();
       if (!/^postgres(ql)?:\/\//.test(target)) throw new Error('DATABASE_URL is missing or is not a postgres:// link. Add it in Cloudflare → Workers → netop-performance-management → Settings → Variables and Secrets, then redeploy.');
       const sql = postgres(target, { max: 1, prepare: false, fetch_types: false, onnotice: () => {} });
-      try { return await fn(sql); } finally { await sql.end({ timeout: 1 }).catch(() => undefined); }
+      try { return await fn(sql); }
+      catch (e) { const x = e as { message?: string; code?: string }; console.error('[db] query failed:', x?.code || '', x?.message || String(e)); throw e; }
+      finally { await sql.end({ timeout: 1 }).catch(() => undefined); }
     };
     return {
       query: (text, params = []) => once(async (sql) => (await sql.unsafe(text, params as any[])) as unknown as Row[]),
